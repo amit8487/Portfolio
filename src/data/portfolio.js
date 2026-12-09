@@ -1,0 +1,286 @@
+/**
+ * Centralized portfolio data source for Amit Kumar.
+ * Kept strictly decoupled from UI components so services/api.js can
+ * later swap local imports for live FastAPI endpoints seamlessly.
+ */
+
+export const PROFILE_DATA = {
+  name: 'Amit Kumar',
+  handle: 'amit8487',
+  role: 'Backend & Systems Developer',
+  stackSummary: ['Python', 'FastAPI', 'C++', 'SQL', 'Redis', 'DSA'],
+  positioning:
+    'Designing low-latency APIs, deterministic caching layers, and fault-tolerant backend pipelines.',
+  location: 'India (IST / UTC+5:30)',
+  availability: 'Open to backend & systems engineering roles',
+  email: 'amitpal8487@gmail.com',
+  links: {
+    github: 'https://github.com/amit8487',
+    leetcode: 'https://leetcode.com/u/amit8487',
+    linkedin: 'https://linkedin.com/in/amit1608',
+    resume: '/Amit_Kumar_Resume.pdf',
+  },
+  hero: {
+    headline: ['BACKEND', 'SYSTEMS', 'ENGINEER'],
+    portraitUrl: '', // Drop a photo URL (e.g. '/portrait.jpg') here anytime
+    portraitAlt: 'Amit Kumar — Backend & Systems Engineer',
+    railText: 'AMIT KUMAR — PYTHON · C++ · FASTAPI · DSA',
+    pitch:
+      'Building fast APIs, reliable backend systems, and algorithmically sound software in Python & C++.',
+    ctaLabel: 'VIEW WORK',
+    stats: [
+      { value: 300, suffix: '+', label: 'DSA PROBLEMS SOLVED' },
+      { value: 10, suffix: '+', label: 'SYSTEMS BUILT' },
+    ],
+  },
+};
+
+export const ABOUT_DATA = {
+  badge: 'ABOUT ME',
+  headingPrefix: 'BUILDING FAST',
+  headingAccent: 'BACKEND',
+  headingSuffix: 'SYSTEMS & CLEAN ALGORITHMS',
+  paragraphs: [
+    'I focus on designing low-latency REST services and resilient backend pipelines in Python and FastAPI—handling binary payload validation, Redis TTL caching, atomic rate limiting, and structured SQL data modeling.',
+    'Alongside backend architecture, I sharpen core systems thinking through Data Structures and Algorithms in C++, turning asymptotic complexity invariants into predictable, maintainable production code.',
+  ],
+  imageUrl: '', // Optional editorial image URL (renders terminal topology card when empty)
+  imageAlt: 'Amit Kumar — Backend engineering topology and code workspace',
+  codePreview: [
+    '@app.post("/api/v1/share", status_code=201)',
+    'async def create_share(file: UploadFile):',
+    '    head = await file.read(2048)',
+    '    mime = magic.from_buffer(head, mime=True)',
+    '    key = secrets.token_urlsafe(12)',
+    '    await redis.setex(f"share:{key}", 900, mime)',
+    '    return {"token": key, "ttl": 900}',
+  ],
+  focusCard: {
+    tag: '// CURRENT FOCUS',
+    title: 'BACKEND & DSA',
+    stack: 'Python · FastAPI · C++ · SQL · Redis',
+  },
+  focusBars: [
+    {
+      label: 'BACKEND & API ARCHITECTURE (FASTAPI / PYTHON)',
+      value: 90,
+    },
+    {
+      label: 'DSA & PROBLEM SOLVING (C++ / LEETCODE)',
+      value: 85,
+    },
+    {
+      label: 'DATABASES, CACHING & SYSTEMS (SQL / REDIS / LINUX)',
+      value: 80,
+    },
+  ],
+  primaryCtaLabel: 'EXPLORE PROJECTS',
+  secondaryCtaLabel: 'RESUME PDF',
+  resumeUrl: PROFILE_DATA.links.resume,
+};
+
+export const PROJECTS_DATA = [
+  {
+    id: 'sharelabs',
+    index: '01',
+    category: 'BACKEND',
+    title: 'ShareLabs',
+    summary:
+      'No-login file sharing via 6-char codes, QR, and atomic Redis download sessions.',
+    tagline:
+      'No-login file sharing via 6-char codes, QR, and atomic Redis download sessions.',
+    imageUrl: '', // Drop an optional project preview image URL here later
+    problemSolved:
+      'Eliminates account friction and stale storage bloat for temporary document exchanges by combining no-login 6-character/QR sharing with optional bcrypt password protection, strict download limits, and automated cleanup.',
+    architecture:
+      'Async FastAPI + SQLModel backend paired with Redis session tracking and a React + Vite frontend with status-based error handling—built for secure uploads up to 100 MB with chunked streaming.',
+    stack: ['FastAPI', 'Redis', 'SQLModel', 'Python', 'React', 'Vite'],
+    metrics: [
+      { label: 'Max Upload', value: '100 MB Chunked' },
+      { label: 'Sessions', value: 'Redis SET NX' },
+      { label: 'Expiry', value: '1–5 Days + TTL' },
+    ],
+    highlights: [
+      'Built an async REST API (FastAPI, SQLModel) supporting document uploads up to 100 MB shared via 6-character codes or backend-generated QR codes, with optional bcrypt-hashed passwords and 1–5 day expiry.',
+      'Designed Redis-backed download sessions (20-minute TTL, atomic SET NX) so multi-item downloads count once against the 1–5 download limit, alongside MIME validation, UUID-based filenames, and chunked streaming.',
+      'Implemented an hourly background cleanup task to purge expired and download-limit-reached shares along with their uploaded files, integrated with a React + Vite frontend featuring status-based error handling.',
+    ],
+    githubUrl: 'https://github.com/amit8487/ShareLabs',
+    liveUrl: null,
+  },
+  {
+    id: 'automated-x-bot',
+    index: '02',
+    category: 'AUTOMATION',
+    title: 'Automated X (Twitter) Bot',
+    summary: 'Scheduled content ingestion and automated X API publishing.',
+    tagline: 'Scheduled content ingestion and publishing worker with rate-limit guards.',
+    imageUrl: '',
+    problemSolved:
+      'Eliminates manual publishing overhead and duplicate-post failures by automating fetch, sanitization, and backoff-aware posting on fixed Windows Task Scheduler runs.',
+    architecture:
+      'Python automation runner polling JokeAPI over HTTPS, filtering payload constraints, and dispatching authenticated posts through Tweepy on scheduled Windows Task Scheduler intervals.',
+    stack: ['Python', 'Tweepy', 'JokeAPI', 'Windows Task Scheduler'],
+    metrics: [
+      { label: 'Execution', value: 'Task Scheduler' },
+      { label: 'Client', value: 'Tweepy v2' },
+      { label: 'Source', value: 'JokeAPI' },
+    ],
+    highlights: [
+      'Fetches and filters clean payloads from JokeAPI, enforcing character limits and safe formatting before publish.',
+      'Integrates Tweepy OAuth credentials with defensive exception handling for transient network and API rate limits.',
+      'Runs unattended on deterministic Windows Task Scheduler triggers with structured run logs.',
+    ],
+    githubUrl: 'https://github.com/amit8487/X-Post-bot',
+    liveUrl: null,
+  },
+  {
+    id: 'atm-cli-systems-suite',
+    index: '03',
+    category: 'SYSTEMS',
+    title: 'ATM & CLI Systems Suite',
+    summary: 'Modular OOP state-machine simulation with ledger persistence.',
+    tagline: 'Modular state-machine simulation and persistent CLI transaction suite.',
+    imageUrl: '',
+    problemSolved:
+      'Enforces deterministic state transitions, PIN validation locks, and atomic account balance invariants without coupling core domain rules to terminal I/O.',
+    architecture:
+      'Object-oriented C++ and Python architecture separating finite-state session management, account validation policies, and file-backed ledger persistence.',
+    stack: ['C++', 'Python', 'OOP'],
+    metrics: [
+      { label: 'Architecture', value: 'State Machine' },
+      { label: 'Paradigm', value: 'Modular OOP' },
+      { label: 'Storage', value: 'File Ledger' },
+    ],
+    highlights: [
+      'Models authentication, withdrawal guards, and session timeouts as explicit finite-state transitions.',
+      'Decouples account entities and ledger persistence behind clean OOP interfaces in C++ and Python.',
+      'Persists serialized account balances and transaction logs reliably across CLI executions.',
+    ],
+    githubUrl: 'https://github.com/amit8487/atm-cli-systems-suite',
+    liveUrl: null,
+  },
+];
+
+export const CAPABILITIES_DATA = [
+  {
+    id: 'backend-fastapi',
+    index: '01',
+    title: 'BACKEND & FASTAPI',
+    summary: 'High-throughput REST APIs, typed schemas, and clean service layers.',
+    tags: ['Python', 'FastAPI', 'Pydantic', 'REST'],
+    highlights: [
+      'Async request handling & clean dependency injection',
+      'Strict input validation with Pydantic models',
+      'Modular service & repository architecture',
+    ],
+    previewImage: '',
+  },
+  {
+    id: 'dsa-algorithms',
+    index: '02',
+    title: 'DSA & ALGORITHMS',
+    summary: 'Complexity-first problem solving and optimized data structures.',
+    tags: ['C++', 'Graphs', 'Dynamic Programming', 'Trees'],
+    highlights: [
+      'Consistent LeetCode practice & complexity analysis',
+      'Time/space trade-off optimization',
+      'Clean, minimal algorithmic debugging',
+    ],
+    previewImage: '',
+  },
+  {
+    id: 'databases-caching',
+    index: '03',
+    title: 'DATABASES & CACHING',
+    summary: 'Relational modeling, ORM pipelines, and low-latency caching.',
+    tags: ['SQL', 'SQLAlchemy', 'SQLModel', 'Redis'],
+    highlights: [
+      'Normalized relational schema design',
+      'Redis caching & ephemeral state management',
+      'Query profiling & indexing fundamentals',
+    ],
+    previewImage: '',
+  },
+  {
+    id: 'applied-ai-rag',
+    index: '04',
+    title: 'APPLIED AI & RAG',
+    summary: 'Document ingestion, chunking pipelines, and retrieval workflows.',
+    tags: ['LangChain', 'Python', 'Document Loaders', 'Retrieval'],
+    highlights: [
+      'Structured document parsing & chunking pipelines',
+      'Context retrieval & grounding workflows',
+      'Backend-ready API integration patterns',
+    ],
+    previewImage: '',
+  },
+];
+
+export const DSA_NOTES_DATA = [
+  {
+    id: 'rotate-array',
+    index: '01',
+    title: 'Rotate Array (In-Place Reversal)',
+    category: 'Arrays / Two Pointers',
+    difficulty: 'Medium',
+    leetcodeSlug: 'rotate-array',
+    timeComplexity: 'O(n)',
+    spaceComplexity: 'O(1)',
+    intuition:
+      'Rotating an array right by k steps moves the last k elements to the front while preserving relative order. Normalizing k = k % n and applying three consecutive two-pointer reversals—reverse [0..n-1], reverse [0..k-1], then reverse [k..n-1]—achieves exact cyclic placement with zero extra heap allocation.',
+    keyInvariant: 'Double reversal restores internal element ordering within each partition.',
+    pattern: 'Three-step in-place segment reversal',
+    codeSnippet: `def rotate(nums: list[int], k: int) -> None:
+    n = len(nums)
+    k %= n
+    def rev(l: int, r: int) -> None:
+        while l < r:
+            nums[l], nums[r] = nums[r], nums[l]
+            l += 1; r -= 1
+    rev(0, n - 1)
+    rev(0, k - 1)
+    rev(k, n - 1)`,
+  },
+  {
+    id: 'lru-cache',
+    index: '02',
+    title: 'LRU Cache',
+    category: 'Hash Map + Doubly Linked List',
+    difficulty: 'Medium',
+    leetcodeSlug: 'lru-cache',
+    timeComplexity: 'O(1)',
+    spaceComplexity: 'O(capacity)',
+    intuition:
+      'Neither a hash map nor a linked list alone supports both constant-time lookup and constant-time recency reordering. Combining a key-to-node dictionary with sentinel head/tail pointers on a doubly linked list lets get() and put() unlink and re-insert nodes at MRU position in strict O(1) without scanning.',
+    keyInvariant: 'Sentinel head/tail nodes eliminate null-pointer edge cases on eviction.',
+    pattern: 'Intrusive DLL node pointers indexed by hash table',
+    codeSnippet: `// Core O(1) node promotion invariant (C++)
+void moveToFront(Node* node) {
+    unlink(node);          // prev->next = next; next->prev = prev
+    insertAfterHead(node); // place right after dummy head sentinel
+}`,
+  },
+  {
+    id: 'dijkstra-shortest-path',
+    index: '03',
+    title: 'Shortest Path (Dijkstra Min-Heap)',
+    category: 'Graphs / Priority Queue',
+    difficulty: 'Medium',
+    leetcodeSlug: 'network-delay-time',
+    timeComplexity: 'O((V + E) log V)',
+    spaceComplexity: 'O(V + E)',
+    intuition:
+      'For non-negative edge weights, maintaining a min-heap ordered by cumulative distance guarantees that the popped vertex has already reached its globally optimal path. Pushing updated distances lazily and discarding stale entries where d > dist[u] avoids expensive decrease-key heap bookkeeping.',
+    keyInvariant: 'Lazy deletion skips outdated (dist, node) pairs upon pop.',
+    pattern: 'Adjacency list + binary min-heap greedy relaxation',
+    codeSnippet: `while pq:
+    d, u = heapq.heappop(pq)
+    if d > dist[u]:
+        continue  # skip stale heap entry
+    for v, w in graph[u]:
+        if d + w < dist[v]:
+            dist[v] = d + w
+            heapq.heappush(pq, (dist[v], v))`,
+  },
+];
