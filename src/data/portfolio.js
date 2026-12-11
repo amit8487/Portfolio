@@ -33,6 +33,64 @@ export const PROFILE_DATA = {
       { value: 10, suffix: '+', label: 'SYSTEMS BUILT' },
     ],
   },
+  contactCards: [
+    {
+      id: 'linkedin',
+      microLabel: 'PLATFORM',
+      title: 'LinkedIn',
+      handlePill: 'in/amit1608',
+      subheading: 'Professional network',
+      description:
+        'Reach out for software engineering opportunities, backend architecture discussions, or professional networking.',
+      ctaLabel: 'Connect on LinkedIn',
+      hrefKey: 'linkedin',
+    },
+    {
+      id: 'github',
+      microLabel: 'CODE & OSS',
+      title: 'GitHub',
+      handlePill: '@amit8487',
+      subheading: 'Open-source & repositories',
+      description:
+        'Explore my backend systems, FastAPI projects, ShareLabs source code, and active repositories.',
+      ctaLabel: 'Explore GitHub',
+      hrefKey: 'github',
+    },
+    {
+      id: 'leetcode',
+      microLabel: 'ALGORITHMS',
+      title: 'LeetCode',
+      handlePill: '@amit8487',
+      subheading: 'Problem solving & DSA',
+      description:
+        'View my C++ and Python algorithmic solutions, complexity breakdowns, and coding streaks.',
+      ctaLabel: 'View LeetCode',
+      hrefKey: 'leetcode',
+    },
+    {
+      id: 'email',
+      type: 'email',
+      microLabel: 'DIRECT INBOX',
+      title: 'Email',
+      handlePill: 'amitpal8487@gmail.com',
+      subheading: 'Direct communication',
+      description:
+        'Send a direct email for backend internships, freelance engineering work, or technical collaborations.',
+      ctaLabel: 'Copy Email',
+      copiedLabel: 'Copied ✓',
+    },
+    {
+      id: 'resume',
+      microLabel: 'CURRICULUM VITAE',
+      title: 'Resume PDF',
+      handlePill: 'PDF',
+      subheading: 'Experience & credentials',
+      description:
+        'Download my latest resume covering my B.Tech CSE background, core stack, and featured backend builds.',
+      ctaLabel: 'Download Resume',
+      hrefKey: 'resume',
+    },
+  ],
 };
 
 export const ABOUT_DATA = {
