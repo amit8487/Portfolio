@@ -162,6 +162,7 @@ const FileIcon = (
 export default function Navbar({ profile }) {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [arrowOpen, setArrowOpen] = useState(false);
   const [activeNav, setActiveNav] = useState('home');
   const [menuSession, setMenuSession] = useState(0);
 
@@ -195,6 +196,7 @@ export default function Navbar({ profile }) {
     (onAfterUnlock = null) => {
       if (!menuOpen || isClosingRef.current) return;
       isClosingRef.current = true;
+      setArrowOpen(false);
 
       tlRef.current?.kill();
       tlRef.current = null;
@@ -207,6 +209,7 @@ export default function Navbar({ profile }) {
 
       if (!overlay) {
         setMenuOpen(false);
+        setArrowOpen(false);
         isClosingRef.current = false;
         return;
       }
@@ -215,6 +218,7 @@ export default function Navbar({ profile }) {
 
       const finish = () => {
         setMenuOpen(false);
+        setArrowOpen(false);
         isClosingRef.current = false;
       };
 
@@ -340,6 +344,7 @@ export default function Navbar({ profile }) {
     setActiveNav(detectActiveSection());
     setMenuSession(prev => prev + 1);
     setMenuOpen(true);
+    setArrowOpen(true);
   };
 
   const branchedItems = useMemo(() => {
@@ -461,19 +466,43 @@ export default function Navbar({ profile }) {
               {displayName}
             </span>
           </button>
+        </div>
+      </header>
 
+      {/* Top-Right Rotating Navigation Pointer Toggle */}
+      <div
+        className={`pointer-events-none fixed inset-x-0 top-0 h-20 px-6 md:px-12 ${
+          menuOpen ? 'z-[70]' : 'z-40'
+        }`}
+      >
+        <div className="mx-auto flex h-full max-w-7xl items-center justify-end">
           <button
             type="button"
             data-cursor="hover"
-            onClick={handleOpenMenu}
-            aria-label="Open navigation menu"
+            onClick={() => (menuOpen ? closeMenu() : handleOpenMenu())}
+            aria-label={
+              menuOpen ? 'Close navigation menu' : 'Open navigation menu'
+            }
             aria-expanded={menuOpen}
-            className="group flex h-12 w-12 items-center justify-center rounded-full border border-white/25 transition-colors duration-200 hover:border-[#FF7425] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF7425]"
+            className={`group pointer-events-auto flex h-12 w-12 items-center justify-center rounded-full border transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF7425] ${
+              arrowOpen
+                ? 'border-[#FF7425] bg-black/40 text-[#FF7425] hover:bg-[#FF7425]/15'
+                : 'border-white/25 text-white hover:border-[#FF7425] hover:text-[#FF7425]'
+            }`}
           >
-            <span className="h-1.5 w-1.5 rounded-full bg-white transition-colors duration-200 group-hover:bg-[#FF7425]" />
+            <svg
+              viewBox="0 0 24 24"
+              className={`h-4 w-4 origin-center transition-transform duration-300 ease-out motion-reduce:transition-none ${
+                arrowOpen ? 'rotate-[135deg]' : 'rotate-0'
+              }`}
+              fill="currentColor"
+              aria-hidden="true"
+            >
+              <path d="M20.6 3.4a.8.8 0 0 0-.86-.18L3.48 9.95a.8.8 0 0 0 .05 1.5l6.72 2.24 2.24 6.72a.8.8 0 0 0 1.5.05l6.73-16.26a.8.8 0 0 0-.12-.8Z" />
+            </svg>
           </button>
         </div>
-      </header>
+      </div>
 
       {menuOpen && (
         <div
@@ -504,28 +533,6 @@ export default function Navbar({ profile }) {
                 <span className="font-display text-sm leading-none font-extrabold tracking-[0.18em] whitespace-nowrap text-white uppercase sm:text-base">
                   {displayName}
                 </span>
-              </button>
-
-              <button
-                type="button"
-                data-cursor="hover"
-                onClick={e => {
-                  e.stopPropagation();
-                  closeMenu();
-                }}
-                aria-label="Close navigation menu"
-                className="group flex h-12 w-12 items-center justify-center rounded-full border border-white/25 bg-black/40 text-white transition-colors duration-200 hover:border-[#FF7425] hover:text-[#FF7425] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF7425]"
-              >
-                <svg
-                  viewBox="0 0 16 16"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.5"
-                  className="h-4 w-4"
-                  aria-hidden="true"
-                >
-                  <path d="M4 4L12 12M12 4L4 12" strokeLinecap="round" />
-                </svg>
               </button>
             </div>
           </div>
