@@ -10,6 +10,7 @@ export default defineConfig({
     apply: 'serve',
   },
   plugins: [react(), tailwindcss()],
+  assetsInclude: ['**/*.glb'],
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),

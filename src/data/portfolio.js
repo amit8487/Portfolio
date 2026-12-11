@@ -36,45 +36,29 @@ export const PROFILE_DATA = {
 };
 
 export const ABOUT_DATA = {
-  badge: 'ABOUT ME',
-  headingPrefix: 'BUILDING FAST',
-  headingAccent: 'BACKEND',
-  headingSuffix: 'SYSTEMS & CLEAN ALGORITHMS',
+  badgeTag: 'ABOUT ME',
+  headingPrefix: 'ABOUT',
+  headingAccent: 'ME',
   paragraphs: [
-    'I focus on designing low-latency REST services and resilient backend pipelines in Python and FastAPI—handling binary payload validation, Redis TTL caching, atomic rate limiting, and structured SQL data modeling.',
-    'Alongside backend architecture, I sharpen core systems thinking through Data Structures and Algorithms in C++, turning asymptotic complexity invariants into predictable, maintainable production code.',
+    "Hi, I'm Amit Kumar, a second-year B.Tech CSE student at RJIT Gwalior (class of 2028), originally from Orai, Uttar Pradesh. I build backends with Python and FastAPI, I'm exploring RAG, and I'm looking for internships.",
   ],
-  imageUrl: '', // Optional editorial image URL (renders terminal topology card when empty)
-  imageAlt: 'Amit Kumar — Backend engineering topology and code workspace',
-  codePreview: [
-    '@app.post("/api/v1/share", status_code=201)',
-    'async def create_share(file: UploadFile):',
-    '    head = await file.read(2048)',
-    '    mime = magic.from_buffer(head, mime=True)',
-    '    key = secrets.token_urlsafe(12)',
-    '    await redis.setex(f"share:{key}", 900, mime)',
-    '    return {"token": key, "ttl": 900}',
-  ],
-  focusCard: {
-    tag: '// CURRENT FOCUS',
-    title: 'BACKEND & DSA',
-    stack: 'Python · FastAPI · C++ · SQL · Redis',
+  photoUrl: '/profile.jpg', // Drop your portrait into public/profile.jpg to map onto the 3D badge
+  photoAlt: 'Amit Kumar — Backend & Systems Engineer',
+  stageHint: 'DRAG OR THROW BADGE',
+  badgeCard: {
+    serial: 'AK // 01',
+    name: PROFILE_DATA.name.toUpperCase(),
+    handle: `@${PROFILE_DATA.handle}`,
+    role: 'BACKEND & SYSTEMS',
+    stack: 'PYTHON · FASTAPI · C++ · REDIS',
+    location: PROFILE_DATA.location.toUpperCase(),
   },
-  focusBars: [
-    {
-      label: 'BACKEND & API ARCHITECTURE (FASTAPI / PYTHON)',
-      value: 90,
-    },
-    {
-      label: 'DSA & PROBLEM SOLVING (C++ / LEETCODE)',
-      value: 85,
-    },
-    {
-      label: 'DATABASES, CACHING & SYSTEMS (SQL / REDIS / LINUX)',
-      value: 80,
-    },
+  highlights: [
+    { label: 'PRIMARY STACK', value: 'Python · FastAPI · C++' },
+    { label: 'DATA & SYSTEMS', value: 'SQLModel · Redis · Linux' },
+    { label: 'LOCATION', value: PROFILE_DATA.location },
   ],
-  primaryCtaLabel: 'EXPLORE PROJECTS',
+  primaryCtaLabel: 'VIEW PROJECTS',
   secondaryCtaLabel: 'RESUME PDF',
   resumeUrl: PROFILE_DATA.links.resume,
 };
