@@ -98,7 +98,7 @@ export const ABOUT_DATA = {
   headingPrefix: 'ABOUT',
   headingAccent: 'ME',
   paragraphs: [
-    "Hi, I'm Amit Kumar, a second-year B.Tech CSE student at RJIT Gwalior (class of 2028), originally from Orai, Uttar Pradesh. I build backends with Python and FastAPI, I'm exploring RAG, and I'm looking for internships.",
+    "Hi, I'm Amit Kumar, a 3rd year B.Tech CSE student at RJIT Gwalior (class of 2028), originally from Orai, Uttar Pradesh. I build backends with Python and FastAPI, I'm exploring RAG, and I'm looking for internships.",
   ],
   photoUrl: '/profile.jpg', // Drop your portrait into public/profile.jpg to map onto the 3D badge
   photoAlt: 'Amit Kumar — Backend & Systems Engineer',
