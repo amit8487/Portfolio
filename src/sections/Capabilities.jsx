@@ -53,15 +53,7 @@ export default function Capabilities({ capabilities = [] }) {
         {/* Left Column: Sticky Intro & CTA */}
         <div className="min-w-0 lg:sticky lg:top-28 lg:col-span-5">
           <div className="w-full min-w-0 [container-type:inline-size]">
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#FF7425]/40 bg-[#FF7425]/10 px-4 py-1.5 font-mono text-xs tracking-widest text-[#FF7425] uppercase">
-              <span
-                className="h-1.5 w-1.5 rounded-full bg-[#FF7425]"
-                aria-hidden="true"
-              />
-              <span>CAPABILITIES</span>
-            </div>
-
-            <h2 className="font-display mt-6 text-[clamp(1.2rem,7.4cqw,2.75rem)] leading-[1.05] font-extrabold tracking-tight text-white uppercase lg:text-[clamp(1.9rem,7.8cqw,3.5rem)]">
+            <h2 className="font-display text-[clamp(1.2rem,7.4cqw,2.75rem)] leading-[1.05] font-extrabold tracking-tight text-white uppercase lg:text-[clamp(1.9rem,7.8cqw,3.5rem)]">
               <span className="block">CORE</span>
               <span className="text-outline-orange block">ENGINEERING</span>
               <span className="block">STACK</span>

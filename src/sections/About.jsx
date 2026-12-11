@@ -105,15 +105,7 @@ export default function About({ about }) {
 
         {/* Right Column: Editorial About Me Content */}
         <div className="min-w-0 [container-type:inline-size] lg:col-span-7">
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#FF7425]/40 bg-[#FF7425]/10 px-4 py-1.5 font-mono text-xs tracking-widest text-[#FF7425] uppercase">
-            <span
-              className="h-1.5 w-1.5 rounded-full bg-[#FF7425]"
-              aria-hidden="true"
-            />
-            <span>{about.badgeTag ?? 'ABOUT ME'}</span>
-          </div>
-
-          <h2 className="font-display mt-6 text-[clamp(1.75rem,7.4cqw,2.75rem)] leading-[1.06] font-extrabold tracking-tight text-white uppercase lg:text-[clamp(2rem,7.4cqw,3.5rem)]">
+          <h2 className="font-display text-[clamp(1.75rem,7.4cqw,2.75rem)] leading-[1.06] font-extrabold tracking-tight text-white uppercase lg:text-[clamp(2rem,7.4cqw,3.5rem)]">
             {about.headingPrefix ?? 'ABOUT'}{' '}
             <span className="text-outline-orange">
               {about.headingAccent ?? 'ME'}

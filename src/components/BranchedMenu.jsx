@@ -1,6 +1,6 @@
 'use client';
 
-import { isValidElement, useLayoutEffect, useRef, useState } from 'react';
+import { isValidElement, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { HugeiconsIcon } from '@hugeicons/react';
 import {
   CursorPointer01Icon,
@@ -69,8 +69,11 @@ export default function BranchedMenu({
   const navRef = useRef(null);
   const heads = useRef([]);
   const markerRef = useRef(null);
-  const latest = useRef({});
-  latest.current = { onSelect, onToggle };
+  const latest = useRef({ onSelect, onToggle });
+
+  useEffect(() => {
+    latest.current = { onSelect, onToggle };
+  }, [onSelect, onToggle]);
 
   const activeSection = items.findIndex(it => it.children?.some(kid => kid.value === active));
   const markerShown = activeSection >= 0 && open.has(activeSection);
@@ -154,6 +157,7 @@ export default function BranchedMenu({
                 heads.current[i] = el;
               }}
               type="button"
+              data-cursor="hover"
               className="branched-menu__head"
               aria-expanded={kids ? isOpen : undefined}
               aria-current={leafActive ? 'true' : undefined}
@@ -187,6 +191,7 @@ export default function BranchedMenu({
                       <button
                         key={kid.value}
                         type="button"
+                        data-cursor="hover"
                         className="branched-menu__item"
                         aria-current={kid.value === active ? 'true' : undefined}
                         data-active={kid.value === active ? '' : undefined}

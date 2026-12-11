@@ -1,17 +1,175 @@
-import { useEffect, useState } from 'react';
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
+import gsap from 'gsap';
 import { useLenis } from 'lenis/react';
+import BranchedMenu from '@/components/BranchedMenu';
 
-const MENU_ITEMS = [
-  { num: '01.', label: 'HOME', target: '#hero', fallback: '#hero' },
-  { num: '02.', label: 'ABOUT', target: '#about', fallback: '#hero' },
-  { num: '03.', label: 'PROJECTS', target: '#work', fallback: '#work' },
-  { num: '04.', label: 'CAPABILITIES', target: '#capabilities', fallback: '#work' },
-  { num: '05.', label: 'CONTACT', target: '#contact', fallback: '#contact' },
-];
+const NAV_SECTION_IDS = ['home', 'about', 'projects', 'capabilities', 'contact'];
+
+function detectActiveSection() {
+  if (typeof window === 'undefined') return 'home';
+  const doc = document.documentElement;
+  if (window.scrollY + window.innerHeight >= doc.scrollHeight - 40) {
+    if (document.getElementById('contact')) return 'contact';
+  }
+  const triggerY = window.innerHeight * 0.4;
+  let current = 'home';
+  for (const id of NAV_SECTION_IDS) {
+    const el = document.getElementById(id);
+    if (!el) continue;
+    if (el.getBoundingClientRect().top <= triggerY) {
+      current = id;
+    }
+  }
+  return current;
+}
+
+function prefersReducedMotion() {
+  return (
+    typeof window !== 'undefined' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  );
+}
+
+const HomeIcon = (
+  <svg
+    viewBox="0 0 16 16"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.5"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    className="h-4 w-4"
+  >
+    <path d="M2.5 6.8L8 2.2l5.5 4.6V13.5a.8.8 0 0 1-.8.8H3.3a.8.8 0 0 1-.8-.8V6.8Z" />
+    <path d="M6.2 14.3V9.2h3.6v5.1" />
+  </svg>
+);
+
+const UserIcon = (
+  <svg
+    viewBox="0 0 16 16"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.5"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    className="h-4 w-4"
+  >
+    <circle cx="8" cy="5.2" r="2.6" />
+    <path d="M3 13.8c.7-2.4 2.6-3.6 5-3.6s4.3 1.2 5 3.6" />
+  </svg>
+);
+
+const TerminalIcon = (
+  <svg
+    viewBox="0 0 16 16"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.5"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    className="h-4 w-4"
+  >
+    <rect x="2" y="2.8" width="12" height="10.4" rx="1.8" />
+    <path d="m4.8 6.3 2 1.8-2 1.8M8.4 9.9h2.8" />
+  </svg>
+);
+
+const LayersIcon = (
+  <svg
+    viewBox="0 0 16 16"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.5"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    className="h-4 w-4"
+  >
+    <path d="M8 2 14 5.2 8 8.4 2 5.2 8 2Z" />
+    <path d="M2 8.2 8 11.4 14 8.2" />
+    <path d="M2 11.1 8 14.3 14 11.1" />
+  </svg>
+);
+
+const MailIcon = (
+  <svg
+    viewBox="0 0 16 16"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.5"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    className="h-4 w-4"
+  >
+    <rect x="2" y="3.2" width="12" height="9.6" rx="1.5" />
+    <path d="m2.5 4.4 5.5 4 5.5-4" />
+  </svg>
+);
+
+const GithubIcon = (
+  <svg viewBox="0 0 16 16" fill="currentColor" className="h-4 w-4">
+    <path
+      fillRule="evenodd"
+      clipRule="evenodd"
+      d="M8 1.5a6.5 6.5 0 0 0-2.055 12.667c.325.06.444-.14.444-.312 0-.154-.006-.665-.009-1.207-1.807.393-2.188-.766-2.188-.766-.295-.75-.721-.95-.721-.95-.59-.403.045-.395.045-.395.652.046.995.67.995.67.58.994 1.522.707 1.893.54.059-.42.227-.707.413-.87-1.443-.164-2.96-.721-2.96-3.21 0-.71.254-1.29.67-1.744-.067-.164-.29-.826.064-1.72 0 0 .546-.175 1.788.666a6.24 6.24 0 0 1 3.256 0c1.241-.841 1.786-.666 1.786-.666.355.894.132 1.556.065 1.72.417.454.669 1.034.669 1.744 0 2.495-1.52 3.044-2.967 3.205.233.2.441.596.441 1.202 0 .868-.008 1.568-.008 1.781 0 .173.117.376.447.312A6.501 6.501 0 0 0 8 1.5Z"
+    />
+  </svg>
+);
+
+const LinkedinIcon = (
+  <svg viewBox="0 0 16 16" fill="currentColor" className="h-4 w-4">
+    <path d="M3.7 5.9H1.8v7.6h1.9V5.9ZM2.75 2.4a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2ZM14.2 9.1c0-2-.95-3.3-2.65-3.3-1.1 0-1.75.58-2.05 1.1V5.9H7.6v7.6h1.9V9.7c0-.95.48-1.6 1.35-1.6.82 0 1.2.62 1.2 1.6v3.8h1.9V9.1h.25Z" />
+  </svg>
+);
+
+const LeetcodeIcon = (
+  <svg
+    viewBox="0 0 16 16"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.5"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    className="h-4 w-4"
+  >
+    <path d="M9.6 2.6 5.2 7a2.8 2.8 0 0 0 0 4l1.9 1.9a2.8 2.8 0 0 0 4 0l1.1-1.1" />
+    <path d="M7.6 9h5.6" />
+  </svg>
+);
+
+const FileIcon = (
+  <svg
+    viewBox="0 0 16 16"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.5"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    className="h-4 w-4"
+  >
+    <path d="M4.2 2h4.9L12.5 5.4V13a1 1 0 0 1-1 1H4.2a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1Z" />
+    <path d="M9 2v3.5h3.5M5.6 8.5h4.8M5.6 11h3.2" />
+  </svg>
+);
 
 export default function Navbar({ profile }) {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [activeNav, setActiveNav] = useState('home');
+  const [menuSession, setMenuSession] = useState(0);
+
+  const overlayRef = useRef(null);
+  const panelRef = useRef(null);
+  const tlRef = useRef(null);
+  const isClosingRef = useRef(false);
+  const prevOverflowRef = useRef('');
 
   const lenis = useLenis(({ scroll }) => {
     const next = scroll > 40;
@@ -28,41 +186,252 @@ export default function Navbar({ profile }) {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
+  const unlockScroll = useCallback(() => {
+    document.body.style.overflow = prevOverflowRef.current;
+    lenis?.start();
+  }, [lenis]);
+
+  const closeMenu = useCallback(
+    (onAfterUnlock = null) => {
+      if (!menuOpen || isClosingRef.current) return;
+      isClosingRef.current = true;
+
+      tlRef.current?.kill();
+      tlRef.current = null;
+
+      unlockScroll();
+      onAfterUnlock?.();
+
+      const overlay = overlayRef.current;
+      const panel = panelRef.current;
+
+      if (!overlay) {
+        setMenuOpen(false);
+        isClosingRef.current = false;
+        return;
+      }
+
+      overlay.style.pointerEvents = 'none';
+
+      const finish = () => {
+        setMenuOpen(false);
+        isClosingRef.current = false;
+      };
+
+      if (prefersReducedMotion()) {
+        const tl = gsap.timeline({ onComplete: finish });
+        tl.to(overlay, { opacity: 0, duration: 0.15, ease: 'power1.in' }, 0);
+        tlRef.current = tl;
+        return;
+      }
+
+      const tl = gsap.timeline({ onComplete: finish });
+      if (panel) {
+        tl.to(
+          panel,
+          { opacity: 0, y: 10, scale: 0.98, duration: 0.22, ease: 'power2.in' },
+          0
+        );
+      }
+      tl.to(
+        overlay,
+        { opacity: 0, duration: 0.24, ease: 'power2.in' },
+        0
+      );
+      tlRef.current = tl;
+    },
+    [menuOpen, unlockScroll]
+  );
+
+  useLayoutEffect(() => {
+    if (!menuOpen) return undefined;
+    const overlay = overlayRef.current;
+    const panel = panelRef.current;
+    if (!overlay) return undefined;
+
+    isClosingRef.current = false;
+
+    const ctx = gsap.context(() => {
+      if (prefersReducedMotion()) {
+        const tl = gsap.timeline();
+        tl.fromTo(
+          overlay,
+          { opacity: 0 },
+          { opacity: 1, duration: 0.15, ease: 'power1.out' },
+          0
+        );
+        tlRef.current = tl;
+        return;
+      }
+
+      const tl = gsap.timeline();
+      tl.fromTo(
+        overlay,
+        { opacity: 0 },
+        { opacity: 1, duration: 0.26, ease: 'power2.out' },
+        0
+      );
+      if (panel) {
+        tl.fromTo(
+          panel,
+          { opacity: 0, y: 16, scale: 0.97 },
+          {
+            opacity: 1,
+            y: 0,
+            scale: 1,
+            duration: 0.34,
+            ease: 'power3.out',
+            clearProps: 'transform',
+          },
+          0.04
+        );
+      }
+      tlRef.current = tl;
+    });
+
+    return () => {
+      tlRef.current?.kill();
+      tlRef.current = null;
+      ctx.revert();
+    };
+  }, [menuOpen]);
+
   useEffect(() => {
     if (!menuOpen) return undefined;
     lenis?.stop();
-    const prevOverflow = document.body.style.overflow;
+    prevOverflowRef.current = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
 
     const onKeyDown = e => {
-      if (e.key === 'Escape') setMenuOpen(false);
+      if (e.key === 'Escape') closeMenu();
     };
     window.addEventListener('keydown', onKeyDown);
 
     return () => {
       window.removeEventListener('keydown', onKeyDown);
-      document.body.style.overflow = prevOverflow;
+      document.body.style.overflow = prevOverflowRef.current;
       lenis?.start();
     };
-  }, [menuOpen, lenis]);
+  }, [menuOpen, lenis, closeMenu]);
 
-  const scrollToTarget = (selector, fallbackSelector) => {
-    const el =
-      document.querySelector(selector) ||
-      (fallbackSelector ? document.querySelector(fallbackSelector) : null);
+  const scrollToTarget = useCallback(
+    (selector, fallbackSelector) => {
+      const el =
+        document.querySelector(selector) ||
+        (fallbackSelector ? document.querySelector(fallbackSelector) : null);
 
-    setMenuOpen(false);
+      if (!el) return;
+      if (lenis) {
+        lenis.start();
+        requestAnimationFrame(() => {
+          lenis.scrollTo(el, {
+            duration: 1.1,
+            offset: el.id === 'home' || el.id === 'hero' ? 0 : -80,
+          });
+        });
+        return;
+      }
+      el.scrollIntoView({ behavior: 'smooth' });
+    },
+    [lenis]
+  );
 
-    if (!el) return;
-    if (lenis) {
-      lenis.start();
-      requestAnimationFrame(() => {
-        lenis.scrollTo(el, { duration: 1.0, offset: el.id === 'hero' ? 0 : -80 });
-      });
-      return;
-    }
-    el.scrollIntoView({ behavior: 'smooth' });
+  const handleOpenMenu = () => {
+    setActiveNav(detectActiveSection());
+    setMenuSession(prev => prev + 1);
+    setMenuOpen(true);
   };
+
+  const branchedItems = useMemo(() => {
+    const links = profile?.links ?? {};
+    return [
+      {
+        label: 'Navigation',
+        children: [
+          {
+            value: 'home',
+            label: 'Home',
+            icon: HomeIcon,
+            target: '#home',
+            fallback: '#hero',
+          },
+          {
+            value: 'about',
+            label: 'About Me',
+            icon: UserIcon,
+            target: '#about',
+            fallback: '#about',
+          },
+          {
+            value: 'projects',
+            label: 'Projects',
+            icon: TerminalIcon,
+            target: '#projects',
+            fallback: '#work',
+          },
+          {
+            value: 'capabilities',
+            label: 'Capabilities',
+            icon: LayersIcon,
+            target: '#capabilities',
+            fallback: '#capabilities',
+          },
+          {
+            value: 'contact',
+            label: 'Contact',
+            icon: MailIcon,
+            target: '#contact',
+            fallback: '#contact',
+          },
+        ],
+      },
+      {
+        label: 'Connect',
+        children: [
+          {
+            value: 'github',
+            label: 'GitHub',
+            icon: GithubIcon,
+            href: links.github ?? 'https://github.com/amit8487',
+          },
+          {
+            value: 'linkedin',
+            label: 'LinkedIn',
+            icon: LinkedinIcon,
+            href: links.linkedin ?? 'https://linkedin.com/in/amit1608',
+          },
+          {
+            value: 'leetcode',
+            label: 'LeetCode',
+            icon: LeetcodeIcon,
+            href: links.leetcode ?? 'https://leetcode.com/u/amit8487',
+          },
+          {
+            value: 'resume',
+            label: 'Resume PDF',
+            icon: FileIcon,
+            href: links.resume ?? '/Amit_Kumar_Resume.pdf',
+          },
+        ],
+      },
+    ];
+  }, [profile]);
+
+  const handleBranchSelect = useCallback(
+    (value, item) => {
+      if (item?.href) {
+        window.open(item.href, '_blank', 'noopener,noreferrer');
+        closeMenu();
+        return;
+      }
+
+      if (item?.target) {
+        setActiveNav(value);
+        closeMenu(() => scrollToTarget(item.target, item.fallback));
+      }
+    },
+    [closeMenu, scrollToTarget]
+  );
 
   const displayName = (profile?.name ?? 'Amit Kumar').toUpperCase();
 
@@ -78,10 +447,11 @@ export default function Navbar({ profile }) {
         <div className="mx-auto flex h-full max-w-7xl items-center justify-between">
           <button
             type="button"
-            onClick={() => scrollToTarget('#hero')}
+            data-cursor="hover"
+            onClick={() => scrollToTarget('#home', '#hero')}
             className="group flex items-center gap-3.5 text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF7425]"
           >
-            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#FF7425] font-display text-xs font-extrabold tracking-tight text-black transition-transform duration-200 group-hover:scale-105">
+            <span className="font-display flex h-9 w-9 items-center justify-center rounded-full bg-[#FF7425] text-xs font-extrabold tracking-tight text-black transition-transform duration-200 group-hover:scale-105">
               AK
             </span>
             <span
@@ -94,7 +464,8 @@ export default function Navbar({ profile }) {
 
           <button
             type="button"
-            onClick={() => setMenuOpen(true)}
+            data-cursor="hover"
+            onClick={handleOpenMenu}
             aria-label="Open navigation menu"
             aria-expanded={menuOpen}
             className="group flex h-12 w-12 items-center justify-center rounded-full border border-white/25 transition-colors duration-200 hover:border-[#FF7425] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF7425]"
@@ -106,28 +477,44 @@ export default function Navbar({ profile }) {
 
       {menuOpen && (
         <div
+          ref={overlayRef}
           data-lenis-prevent
           role="dialog"
           aria-modal="true"
           aria-label="Site navigation"
-          className="fixed inset-0 z-[60] overflow-y-auto bg-black px-6 py-6 md:px-12"
+          onClick={() => closeMenu()}
+          style={{ WebkitBackdropFilter: 'blur(24px)' }}
+          className="fixed inset-0 z-[60] flex flex-col bg-black/55 backdrop-blur-xl"
         >
-          <div className="mx-auto flex min-h-full max-w-7xl flex-col justify-between">
-            <div className="flex h-14 items-center justify-between">
-              <div className="flex items-center gap-3.5">
-                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#FF7425] font-display text-xs font-extrabold tracking-tight text-black">
+          {/* Aligned Top Bar */}
+          <div className="h-20 shrink-0 px-6 md:px-12">
+            <div className="mx-auto flex h-full max-w-7xl items-center justify-between">
+              <button
+                type="button"
+                data-cursor="hover"
+                onClick={e => {
+                  e.stopPropagation();
+                  closeMenu(() => scrollToTarget('#home', '#hero'));
+                }}
+                className="group flex items-center gap-3.5 text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF7425]"
+              >
+                <span className="font-display flex h-9 w-9 items-center justify-center rounded-full bg-[#FF7425] text-xs font-extrabold tracking-tight text-black">
                   AK
                 </span>
-                <span className="font-display text-sm font-bold tracking-[0.14em] text-white uppercase sm:text-base">
+                <span className="font-display text-sm leading-none font-extrabold tracking-[0.18em] whitespace-nowrap text-white uppercase sm:text-base">
                   {displayName}
                 </span>
-              </div>
+              </button>
 
               <button
                 type="button"
-                onClick={() => setMenuOpen(false)}
+                data-cursor="hover"
+                onClick={e => {
+                  e.stopPropagation();
+                  closeMenu();
+                }}
                 aria-label="Close navigation menu"
-                className="group flex h-12 w-12 items-center justify-center rounded-full border border-white/25 text-white transition-colors duration-200 hover:border-[#FF7425] hover:text-[#FF7425] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF7425]"
+                className="group flex h-12 w-12 items-center justify-center rounded-full border border-white/25 bg-black/40 text-white transition-colors duration-200 hover:border-[#FF7425] hover:text-[#FF7425] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF7425]"
               >
                 <svg
                   viewBox="0 0 16 16"
@@ -141,31 +528,45 @@ export default function Navbar({ profile }) {
                 </svg>
               </button>
             </div>
+          </div>
 
-            <nav aria-label="Fullscreen menu" className="my-12">
-              <ul className="flex flex-col border-t border-white/10">
-                {MENU_ITEMS.map(item => (
-                  <li key={item.label} className="border-b border-white/10">
-                    <button
-                      type="button"
-                      onClick={() => scrollToTarget(item.target, item.fallback)}
-                      className="group flex w-full items-baseline gap-5 py-4 text-left transition-colors sm:py-5"
-                    >
-                      <span className="font-mono text-sm font-medium text-[#FF7425] sm:text-base">
-                        {item.num}
-                      </span>
-                      <span className="font-display text-3xl font-extrabold tracking-tight text-white uppercase transition-all duration-200 group-hover:translate-x-2 group-hover:text-[#FF7425] sm:text-5xl">
-                        {item.label}
-                      </span>
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            </nav>
+          {/* Glassmorphism Branched Menu Panel */}
+          <div className="mx-auto flex min-h-0 w-full max-w-7xl flex-1 items-center justify-center px-6 pt-1 pb-6 sm:justify-end sm:pt-2 sm:pb-10 md:px-12">
+            <div
+              ref={panelRef}
+              data-lenis-prevent
+              onClick={e => e.stopPropagation()}
+              style={{
+                WebkitBackdropFilter: 'blur(40px)',
+                scrollbarWidth: 'thin',
+                scrollbarColor: 'rgba(255, 255, 255, 0.2) transparent',
+              }}
+              className="max-h-[calc(100dvh-6.25rem)] w-full max-w-md overflow-y-auto border border-white/10 bg-[#0B0B0D]/70 p-6 shadow-2xl backdrop-blur-2xl will-change-transform sm:max-h-[calc(100vh-7.5rem)] sm:p-10"
+            >
+              <BranchedMenu
+                key={menuSession}
+                items={branchedItems}
+                defaultOpen={[0, 1]}
+                defaultActive={activeNav}
+                onSelect={handleBranchSelect}
+                color="#FFFFFF"
+                accentColor="#FF7425"
+                lineColor="rgba(255, 255, 255, 0.18)"
+                width={340}
+                rowHeight={38}
+                indent={42}
+                trunk={14}
+                radius={10}
+                lineWidth={1.6}
+                fontSize={15}
+                drawDuration={380}
+                foldDuration={280}
+              />
 
-            <div className="flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-6 font-mono text-xs text-[#9A9A9A]">
-              <span>{profile?.role ?? 'Backend & Systems Developer'}</span>
-              <span>ESC TO CLOSE</span>
+              <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-4 font-mono text-[11px] text-[#9A9A9A] sm:mt-8 sm:pt-5">
+                <span>{profile?.role ?? 'Backend & Systems Developer'}</span>
+                <span>ESC TO CLOSE</span>
+              </div>
             </div>
           </div>
         </div>

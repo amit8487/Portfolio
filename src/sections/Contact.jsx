@@ -186,15 +186,7 @@ export default function Contact({ profile }) {
       <div className="mx-auto max-w-[1520px] px-6 pt-24 pb-12 md:px-12 xl:px-16">
         {/* Header Row */}
         <div>
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#FF7425]/40 bg-[#FF7425]/10 px-4 py-1.5 font-mono text-xs tracking-widest text-[#FF7425] uppercase">
-            <span
-              className="h-1.5 w-1.5 rounded-full bg-[#FF7425]"
-              aria-hidden="true"
-            />
-            <span>CONTACT</span>
-          </div>
-
-          <h2 className="font-display mt-6 text-4xl leading-[1.05] font-extrabold tracking-tight text-white uppercase sm:text-5xl md:text-6xl">
+          <h2 className="font-display text-4xl leading-[1.05] font-extrabold tracking-tight text-white uppercase sm:text-5xl md:text-6xl">
             LET&apos;S BUILD{' '}
             <span className="text-outline-orange">RELIABLE</span> SYSTEMS
           </h2>
