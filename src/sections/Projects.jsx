@@ -1,10 +1,269 @@
-import { useEffect, useState } from 'react';
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from 'react';
+import { createPortal } from 'react-dom';
+import gsap from 'gsap';
 import { useLenis } from 'lenis/react';
 import MarqueeBanner from '@/components/MarqueeBanner';
 
+function prefersReducedMotion() {
+  return (
+    typeof window !== 'undefined' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  );
+}
+
+function computeFlipDelta(sourceRect, targetRect) {
+  if (
+    !sourceRect ||
+    !targetRect ||
+    targetRect.width <= 0 ||
+    targetRect.height <= 0
+  ) {
+    return { dx: 0, dy: 16, scaleX: 0.94, scaleY: 0.94 };
+  }
+
+  return {
+    dx:
+      sourceRect.left +
+      sourceRect.width / 2 -
+      (targetRect.left + targetRect.width / 2),
+    dy:
+      sourceRect.top +
+      sourceRect.height / 2 -
+      (targetRect.top + targetRect.height / 2),
+    scaleX: sourceRect.width / targetRect.width,
+    scaleY: sourceRect.height / targetRect.height,
+  };
+}
+
 export default function Projects({ projects = [], githubUrl }) {
   const [selectedProject, setSelectedProject] = useState(null);
+  const [dimmedProjectId, setDimmedProjectId] = useState(null);
+  const [isModalScrollable, setIsModalScrollable] = useState(false);
+
+  const activeTileRef = useRef(null);
+  const fallbackRectRef = useRef(null);
+  const backdropRef = useRef(null);
+  const modalCardRef = useRef(null);
+  const contentRef = useRef(null);
+  const timelineRef = useRef(null);
+  const isClosingRef = useRef(false);
+
   const lenis = useLenis();
+
+  const getSourceRect = useCallback(() => {
+    const tileEl = activeTileRef.current;
+    if (tileEl?.isConnected) {
+      return tileEl.getBoundingClientRect();
+    }
+    return fallbackRectRef.current;
+  }, []);
+
+  const handleOpenProject = (project, event) => {
+    if (selectedProject || isClosingRef.current) return;
+    const tileEl = event.currentTarget;
+    activeTileRef.current = tileEl;
+    fallbackRectRef.current = tileEl.getBoundingClientRect();
+    isClosingRef.current = false;
+    setIsModalScrollable(false);
+    setDimmedProjectId(project.id);
+    setSelectedProject(project);
+  };
+
+  const handleClose = useCallback(() => {
+    if (isClosingRef.current) return;
+    isClosingRef.current = true;
+    setIsModalScrollable(false);
+    setDimmedProjectId(null);
+
+    timelineRef.current?.kill();
+    timelineRef.current = null;
+
+    const finishClose = () => {
+      setSelectedProject(null);
+      isClosingRef.current = false;
+      lenis?.start();
+    };
+
+    const backdrop = backdropRef.current;
+    const card = modalCardRef.current;
+    const content = contentRef.current;
+
+    if (!backdrop || !card) {
+      finishClose();
+      return;
+    }
+
+    if (prefersReducedMotion()) {
+      const tl = gsap.timeline({ onComplete: finishClose });
+      tl.to(card, { opacity: 0, duration: 0.15, ease: 'power1.in' }, 0);
+      tl.to(backdrop, { opacity: 0, duration: 0.15, ease: 'power1.in' }, 0);
+      timelineRef.current = tl;
+      return;
+    }
+
+    // Read current mid-flight transform in case close was triggered before open settled
+    const curX = Number(gsap.getProperty(card, 'x')) || 0;
+    const curY = Number(gsap.getProperty(card, 'y')) || 0;
+    const curScaleX = Number(gsap.getProperty(card, 'scaleX')) || 1;
+    const curScaleY = Number(gsap.getProperty(card, 'scaleY')) || 1;
+
+    gsap.set(card, { clearProps: 'transform' });
+    const targetRect = card.getBoundingClientRect();
+    const sourceRect = getSourceRect();
+    const { dx, dy, scaleX, scaleY } = computeFlipDelta(
+      sourceRect,
+      targetRect
+    );
+
+    gsap.set(card, {
+      x: curX,
+      y: curY,
+      scaleX: curScaleX,
+      scaleY: curScaleY,
+      transformOrigin: 'center center',
+    });
+
+    const tl = gsap.timeline({ onComplete: finishClose });
+
+    if (content) {
+      tl.to(content, { opacity: 0, duration: 0.12, ease: 'power1.in' }, 0);
+    }
+
+    tl.to(
+      card,
+      {
+        x: dx,
+        y: dy,
+        scaleX,
+        scaleY,
+        opacity: 0,
+        duration: 0.36,
+        ease: 'power3.inOut',
+        transformOrigin: 'center center',
+      },
+      0.04
+    );
+
+    tl.to(
+      backdrop,
+      {
+        opacity: 0,
+        duration: 0.32,
+        ease: 'power2.inOut',
+      },
+      0
+    );
+
+    timelineRef.current = tl;
+  }, [getSourceRect, lenis]);
+
+  useLayoutEffect(() => {
+    if (!selectedProject) return undefined;
+    const backdrop = backdropRef.current;
+    const card = modalCardRef.current;
+    const content = contentRef.current;
+    if (!backdrop || !card) return undefined;
+
+    const ctx = gsap.context(() => {
+      if (prefersReducedMotion()) {
+        const tl = gsap.timeline({
+          onComplete: () => {
+            setIsModalScrollable(true);
+          },
+        });
+        tl.fromTo(
+          backdrop,
+          { opacity: 0 },
+          { opacity: 1, duration: 0.15, ease: 'power1.out' },
+          0
+        );
+        tl.fromTo(
+          card,
+          { opacity: 0 },
+          { opacity: 1, duration: 0.15, ease: 'power1.out' },
+          0
+        );
+        if (content) {
+          gsap.set(content, { opacity: 1, y: 0 });
+        }
+        timelineRef.current = tl;
+        return;
+      }
+
+      const targetRect = card.getBoundingClientRect();
+      const sourceRect = getSourceRect();
+      const { dx, dy, scaleX, scaleY } = computeFlipDelta(
+        sourceRect,
+        targetRect
+      );
+
+      const tl = gsap.timeline({
+        onComplete: () => {
+          setIsModalScrollable(true);
+        },
+      });
+
+      tl.fromTo(
+        backdrop,
+        { opacity: 0 },
+        { opacity: 1, duration: 0.32, ease: 'power2.out' },
+        0
+      );
+
+      tl.fromTo(
+        card,
+        {
+          x: dx,
+          y: dy,
+          scaleX,
+          scaleY,
+          opacity: 0.65,
+          transformOrigin: 'center center',
+        },
+        {
+          x: 0,
+          y: 0,
+          scaleX: 1,
+          scaleY: 1,
+          opacity: 1,
+          duration: 0.45,
+          ease: 'power3.out',
+          transformOrigin: 'center center',
+          clearProps: 'transform',
+        },
+        0
+      );
+
+      if (content) {
+        tl.fromTo(
+          content,
+          { opacity: 0, y: 12 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.28,
+            ease: 'power2.out',
+            clearProps: 'transform',
+          },
+          0.14
+        );
+      }
+
+      timelineRef.current = tl;
+    });
+
+    return () => {
+      timelineRef.current?.kill();
+      timelineRef.current = null;
+      ctx.revert();
+    };
+  }, [selectedProject, getSourceRect]);
 
   useEffect(() => {
     if (!selectedProject) return undefined;
@@ -13,7 +272,7 @@ export default function Projects({ projects = [], githubUrl }) {
     document.body.style.overflow = 'hidden';
 
     const onKeyDown = e => {
-      if (e.key === 'Escape') setSelectedProject(null);
+      if (e.key === 'Escape') handleClose();
     };
     window.addEventListener('keydown', onKeyDown);
 
@@ -22,7 +281,7 @@ export default function Projects({ projects = [], githubUrl }) {
       document.body.style.overflow = prevOverflow;
       lenis?.start();
     };
-  }, [selectedProject, lenis]);
+  }, [selectedProject, lenis, handleClose]);
 
   const featuredProjects = projects.slice(0, 3);
   const repoHome = githubUrl || 'https://github.com/amit8487';
@@ -39,15 +298,20 @@ export default function Projects({ projects = [], githubUrl }) {
       <MarqueeBanner text="SELECTED SYSTEMS" arrow="↘" />
 
       <div className="grid w-full grid-cols-1 divide-y divide-white/10 border-b border-white/10 sm:grid-cols-2 sm:divide-x sm:divide-y-0 sm:[&>*:nth-child(n+3)]:border-t sm:[&>*:nth-child(n+3)]:border-white/10 lg:grid-cols-4 lg:[&>*:nth-child(n+3)]:border-t-0">
-        {featuredProjects.map(project => (
-          <button
-            key={project.id}
-            type="button"
-            onClick={() => setSelectedProject(project)}
-            data-cursor="hover"
-            aria-label={`Inspect ${project.title}`}
-            className="group relative flex aspect-[3/4] cursor-pointer flex-col justify-between overflow-hidden bg-[#0E0E0E] p-6 text-left focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#FF7425]"
-          >
+        {featuredProjects.map(project => {
+          const isDimmed = dimmedProjectId === project.id;
+
+          return (
+            <button
+              key={project.id}
+              type="button"
+              onClick={e => handleOpenProject(project, e)}
+              data-cursor="hover"
+              aria-label={`Inspect ${project.title}`}
+              className={`group relative flex aspect-[3/4] cursor-pointer flex-col justify-between overflow-hidden bg-[#0E0E0E] p-6 text-left transition-opacity duration-300 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#FF7425] ${
+                isDimmed ? 'opacity-25' : 'opacity-100'
+              }`}
+            >
             {/* Visual Layer */}
             {project.imageUrl ? (
               <>
@@ -128,7 +392,8 @@ export default function Projects({ projects = [], githubUrl }) {
               </div>
             </div>
           </button>
-        ))}
+          );
+        })}
 
         {/* Column 4: VIEW ALL WORK Tile */}
         <a
@@ -154,139 +419,164 @@ export default function Projects({ projects = [], githubUrl }) {
       </div>
 
       {/* Project Detail Modal */}
-      {selectedProject && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="brick4-modal-title"
-          onClick={() => setSelectedProject(null)}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
-        >
+      {selectedProject &&
+        typeof document !== 'undefined' &&
+        createPortal(
           <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="brick4-modal-title"
+            className="fixed inset-0 z-50 flex items-center justify-center p-4"
+          >
+          <div
+            ref={backdropRef}
+            aria-hidden="true"
+            onClick={handleClose}
+            className="absolute inset-0 bg-black/80 backdrop-blur-sm"
+          />
+
+          <div
+            ref={modalCardRef}
             data-lenis-prevent
             onClick={e => e.stopPropagation()}
-            className="max-h-[85vh] w-full max-w-2xl overflow-y-auto border border-white/15 bg-[#0E0E0E] p-6 md:p-8"
+            className="relative z-10 flex max-h-[85vh] w-full max-w-2xl flex-col overflow-hidden border border-white/15 bg-[#0E0E0E] will-change-transform"
           >
-            <div className="flex items-start justify-between gap-4 border-b border-white/10 pb-5">
-              <div>
-                <div className="inline-flex items-center gap-2 font-mono text-xs tracking-widest text-[#FF7425] uppercase">
-                  <span>{selectedProject.index}</span>
-                  <span>//</span>
-                  <span>{selectedProject.category ?? 'SYSTEMS'}</span>
+            <div
+              ref={contentRef}
+              className="flex max-h-[calc(85vh-2px)] min-h-0 flex-col"
+            >
+              {/* Non-scrolling Top Bar: Category + Pinned Close Button */}
+              <div className="flex shrink-0 items-center justify-between gap-4 bg-[#0E0E0E] px-5 pt-5 pb-3 sm:px-8 sm:pt-7">
+                <div className="inline-flex min-w-0 items-center gap-2 font-mono text-xs tracking-widest text-[#FF7425] uppercase">
+                  <span className="shrink-0">{selectedProject.index}</span>
+                  <span className="shrink-0">//</span>
+                  <span className="truncate">
+                    {selectedProject.category ?? 'SYSTEMS'}
+                  </span>
                 </div>
+
+                <button
+                  type="button"
+                  onClick={handleClose}
+                  data-cursor="hover"
+                  aria-label="Close project modal"
+                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/20 text-white transition-colors hover:border-[#FF7425] hover:text-[#FF7425] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF7425]"
+                >
+                  <svg
+                    viewBox="0 0 16 16"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                    className="h-4 w-4"
+                    aria-hidden="true"
+                  >
+                    <path d="M4 4L12 12M12 4L4 12" strokeLinecap="round" />
+                  </svg>
+                </button>
+              </div>
+
+              {/* Scrollable Body Container */}
+              <div
+                data-lenis-prevent
+                className={`min-h-0 flex-1 overflow-x-hidden px-5 pb-6 sm:px-8 sm:pb-8 ${
+                  isModalScrollable ? 'overflow-y-auto' : 'overflow-y-hidden'
+                }`}
+              >
                 <h3
                   id="brick4-modal-title"
-                  className="font-display mt-2 text-2xl font-extrabold tracking-tight text-white uppercase sm:text-3xl"
+                  className="font-display border-b border-white/10 pb-5 text-[clamp(1.35rem,6vw,2.25rem)] leading-[1.1] font-extrabold tracking-tight break-words text-white uppercase"
                 >
                   {selectedProject.title}
                 </h3>
-              </div>
 
-              <button
-                type="button"
-                onClick={() => setSelectedProject(null)}
-                data-cursor="hover"
-                aria-label="Close project modal"
-                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/20 text-white transition-colors hover:border-[#FF7425] hover:text-[#FF7425] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF7425]"
-              >
-                <svg
-                  viewBox="0 0 16 16"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.5"
-                  className="h-4 w-4"
-                  aria-hidden="true"
-                >
-                  <path d="M4 4L12 12M12 4L4 12" strokeLinecap="round" />
-                </svg>
-              </button>
-            </div>
+                <div className="mt-6 space-y-6">
+                  <div>
+                    <h4 className="font-mono text-xs tracking-widest text-[#9A9A9A] uppercase">
+                      Problem Solved
+                    </h4>
+                    <p className="mt-2 text-sm leading-relaxed text-white/90">
+                      {selectedProject.problemSolved}
+                    </p>
+                  </div>
 
-            <div className="mt-6 space-y-6">
-              <div>
-                <h4 className="font-mono text-xs tracking-widest text-[#9A9A9A] uppercase">
-                  Problem Solved
-                </h4>
-                <p className="mt-2 text-sm leading-relaxed text-white/90">
-                  {selectedProject.problemSolved}
-                </p>
-              </div>
+                  <div>
+                    <h4 className="font-mono text-xs tracking-widest text-[#9A9A9A] uppercase">
+                      Architecture &amp; Highlights
+                    </h4>
+                    {selectedProject.architecture && (
+                      <p className="mt-2 text-sm leading-relaxed text-[#9A9A9A]">
+                        {selectedProject.architecture}
+                      </p>
+                    )}
+                    <ul className="mt-3 space-y-2.5">
+                      {(selectedProject.highlights ?? []).slice(0, 3).map(bullet => (
+                        <li
+                          key={bullet}
+                          className="flex items-start gap-2.5 text-sm leading-relaxed text-white/85"
+                        >
+                          <span
+                            aria-hidden="true"
+                            className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#FF7425]"
+                          />
+                          <span>{bullet}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
 
-              <div>
-                <h4 className="font-mono text-xs tracking-widest text-[#9A9A9A] uppercase">
-                  Architecture &amp; Highlights
-                </h4>
-                {selectedProject.architecture && (
-                  <p className="mt-2 text-sm leading-relaxed text-[#9A9A9A]">
-                    {selectedProject.architecture}
-                  </p>
-                )}
-                <ul className="mt-3 space-y-2.5">
-                  {(selectedProject.highlights ?? []).slice(0, 3).map(bullet => (
-                    <li
-                      key={bullet}
-                      className="flex items-start gap-2.5 text-sm leading-relaxed text-white/85"
-                    >
-                      <span
-                        aria-hidden="true"
-                        className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#FF7425]"
-                      />
-                      <span>{bullet}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+                  <div>
+                    <h4 className="font-mono text-xs tracking-widest text-[#9A9A9A] uppercase">
+                      Tech Stack
+                    </h4>
+                    <div className="mt-3 flex flex-wrap gap-2">
+                      {(selectedProject.stack ?? []).map(tech => (
+                        <span
+                          key={tech}
+                          className="border border-white/15 bg-black px-3 py-1 font-mono text-xs text-white"
+                        >
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </div>
 
-              <div>
-                <h4 className="font-mono text-xs tracking-widest text-[#9A9A9A] uppercase">
-                  Tech Stack
-                </h4>
-                <div className="mt-3 flex flex-wrap gap-2">
-                  {(selectedProject.stack ?? []).map(tech => (
-                    <span
-                      key={tech}
-                      className="border border-white/15 bg-black px-3 py-1 font-mono text-xs text-white"
-                    >
-                      {tech}
-                    </span>
-                  ))}
+                <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-5">
+                  <div className="flex flex-wrap items-center gap-3">
+                    {selectedProject.githubUrl && (
+                      <a
+                        href={selectedProject.githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        data-cursor="hover"
+                        className="rounded-full bg-[#FF7425] px-6 py-2.5 text-xs font-semibold tracking-widest text-black uppercase transition-colors hover:bg-white"
+                      >
+                        GitHub Repo &#8599;
+                      </a>
+                    )}
+                    {selectedProject.liveUrl && (
+                      <a
+                        href={selectedProject.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        data-cursor="hover"
+                        className="rounded-full border border-white/25 px-6 py-2.5 text-xs font-semibold tracking-widest text-white uppercase transition-colors hover:border-[#FF7425] hover:text-[#FF7425]"
+                      >
+                        Live Demo &#8599;
+                      </a>
+                    )}
+                  </div>
+
+                  <span className="font-mono text-[11px] text-[#9A9A9A]">
+                    ESC TO CLOSE
+                  </span>
                 </div>
               </div>
             </div>
-
-            <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-5">
-              <div className="flex flex-wrap items-center gap-3">
-                {selectedProject.githubUrl && (
-                  <a
-                    href={selectedProject.githubUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    data-cursor="hover"
-                    className="rounded-full bg-[#FF7425] px-6 py-2.5 text-xs font-semibold tracking-widest text-black uppercase transition-colors hover:bg-white"
-                  >
-                    GitHub Repo &#8599;
-                  </a>
-                )}
-                {selectedProject.liveUrl && (
-                  <a
-                    href={selectedProject.liveUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    data-cursor="hover"
-                    className="rounded-full border border-white/25 px-6 py-2.5 text-xs font-semibold tracking-widest text-white uppercase transition-colors hover:border-[#FF7425] hover:text-[#FF7425]"
-                  >
-                    Live Demo &#8599;
-                  </a>
-                )}
-              </div>
-
-              <span className="font-mono text-[11px] text-[#9A9A9A]">
-                ESC TO CLOSE
-              </span>
-            </div>
           </div>
-        </div>
-      )}
+        </div>,
+          document.body
+        )}
     </section>
   );
 }
