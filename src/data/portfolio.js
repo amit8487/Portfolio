@@ -102,13 +102,13 @@ export const ABOUT_DATA = {
   ],
   photoUrl: '/profile.jpg', // Drop your portrait into public/profile.jpg to map onto the 3D badge
   photoAlt: 'Amit Kumar — Backend & Systems Engineer',
-  stageHint: 'DRAG OR THROW BADGE',
+  stageHint: 'DRAG BADGE',
   badgeCard: {
     serial: 'AK // 01',
     name: PROFILE_DATA.name.toUpperCase(),
     handle: `@${PROFILE_DATA.handle}`,
     role: 'BACKEND & SYSTEMS',
-    stack: 'PYTHON · FASTAPI · C++ · REDIS',
+    stack: 'PYTHON · FASTAPI · C++ · DSA',
     location: PROFILE_DATA.location.toUpperCase(),
   },
   highlights: [
