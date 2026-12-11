@@ -8,7 +8,7 @@ function LinkedInMark() {
     <svg
       viewBox="0 0 24 24"
       fill="currentColor"
-      className="h-[13px] w-[13px]"
+      className="h-7 w-7 sm:h-8 sm:w-8"
       aria-hidden="true"
     >
       <path d="M6.94 8.5H3.56V19.5H6.94V8.5ZM5.25 3.5C4.14 3.5 3.25 4.39 3.25 5.5C3.25 6.6 4.14 7.5 5.25 7.5C6.35 7.5 7.25 6.6 7.25 5.5C7.25 4.39 6.35 3.5 5.25 3.5ZM20.44 13.02C20.44 9.88 18.76 8.22 16.16 8.22C14.37 8.22 13.48 9.2 13.02 9.93V8.5H9.65C9.7 9.45 9.65 19.5 9.65 19.5H13.02V13.36C13.02 13.02 13.05 12.69 13.15 12.45C13.42 11.78 14.03 11.09 15.07 11.09C16.41 11.09 17.06 12.11 17.06 13.6V19.5H20.44V13.02Z" />
@@ -21,7 +21,7 @@ function GitHubMark() {
     <svg
       viewBox="0 0 24 24"
       fill="currentColor"
-      className="h-[13px] w-[13px]"
+      className="h-7 w-7 sm:h-8 sm:w-8"
       aria-hidden="true"
     >
       <path
@@ -38,7 +38,7 @@ function LeetCodeMark() {
     <svg
       viewBox="0 0 24 24"
       fill="currentColor"
-      className="h-[13px] w-[13px]"
+      className="h-7 w-7 sm:h-8 sm:w-8"
       aria-hidden="true"
     >
       <path d="M13.483 0a1.374 1.374 0 0 0-.961.438L7.116 6.226l-3.854 4.126a5.266 5.266 0 0 0-1.209 2.104 5.35 5.35 0 0 0-.125.513 5.527 5.527 0 0 0 .062 2.362 5.83 5.83 0 0 0 .349 1.017 5.938 5.938 0 0 0 1.271 1.818l4.277 4.193.039.038c2.248 2.165 5.852 2.133 8.063-.074l2.396-2.392c.54-.54.54-1.414.003-1.955a1.378 1.378 0 0 0-1.951-.003l-2.396 2.392a3.021 3.021 0 0 1-4.205.038l-.02-.019-4.276-4.193c-.652-.64-.972-1.469-.948-2.263a2.68 2.68 0 0 1 .066-.523 2.545 2.545 0 0 1 .619-1.164L9.13 8.114c1.058-1.134 3.204-1.27 4.43-.278l3.501 2.831c.593.48 1.461.387 1.94-.207a1.384 1.384 0 0 0-.207-1.943l-3.5-2.831c-.8-.647-1.766-1.045-2.774-1.202l2.015-2.158A1.384 1.384 0 0 0 13.483 0zm-2.866 12.815a1.38 1.38 0 0 0-1.38 1.382 1.38 1.38 0 0 0 1.38 1.382H20.79a1.38 1.38 0 0 0 1.38-1.382 1.38 1.38 0 0 0-1.38-1.382z" />
@@ -53,7 +53,7 @@ function MailMark() {
       fill="none"
       stroke="currentColor"
       strokeWidth="1.75"
-      className="h-[13px] w-[13px]"
+      className="h-7 w-7 sm:h-8 sm:w-8"
       aria-hidden="true"
     >
       <rect x="3" y="5" width="18" height="14" rx="2" />
@@ -73,7 +73,7 @@ function ResumeMark() {
       fill="none"
       stroke="currentColor"
       strokeWidth="1.75"
-      className="h-[13px] w-[13px]"
+      className="h-7 w-7 sm:h-8 sm:w-8"
       aria-hidden="true"
     >
       <path
@@ -98,7 +98,7 @@ function ExternalLinkIcon({ className = '' }) {
       strokeWidth="1.6"
       strokeLinecap="round"
       strokeLinejoin="round"
-      className={`h-3 w-3 text-white/35 transition-all duration-200 group-hover:text-[#FF7425] motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5 motion-reduce:transition-none ${className}`}
+      className={`h-5 w-5 text-white/35 transition-all duration-200 group-hover:text-[#FF7425] motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5 motion-reduce:transition-none ${className}`}
       aria-hidden="true"
     >
       <path d="M15 11.2V15a1.8 1.8 0 0 1-1.8 1.8H5A1.8 1.8 0 0 1 3.2 15V6.8A1.8 1.8 0 0 1 5 5h3.8" />
@@ -122,9 +122,6 @@ const DEFAULT_CONTACT_CARDS = [
     microLabel: 'PLATFORM',
     title: 'LinkedIn',
     handlePill: 'in/amit1608',
-    subheading: 'Professional network',
-    description:
-      'Reach out for software engineering opportunities, backend architecture discussions, or professional networking.',
     ctaLabel: 'Connect on LinkedIn',
     hrefKey: 'linkedin',
   },
@@ -133,9 +130,6 @@ const DEFAULT_CONTACT_CARDS = [
     microLabel: 'CODE & OSS',
     title: 'GitHub',
     handlePill: '@amit8487',
-    subheading: 'Open-source & repositories',
-    description:
-      'Explore my backend systems, FastAPI projects, ShareLabs source code, and active repositories.',
     ctaLabel: 'Explore GitHub',
     hrefKey: 'github',
   },
@@ -144,9 +138,6 @@ const DEFAULT_CONTACT_CARDS = [
     microLabel: 'ALGORITHMS',
     title: 'LeetCode',
     handlePill: '@amit8487',
-    subheading: 'Problem solving & DSA',
-    description:
-      'View my C++ and Python algorithmic solutions, complexity breakdowns, and coding streaks.',
     ctaLabel: 'View LeetCode',
     hrefKey: 'leetcode',
   },
@@ -156,9 +147,6 @@ const DEFAULT_CONTACT_CARDS = [
     microLabel: 'DIRECT INBOX',
     title: 'Email',
     handlePill: 'amitpal8487@gmail.com',
-    subheading: 'Direct communication',
-    description:
-      'Send a direct email for backend internships, freelance engineering work, or technical collaborations.',
     ctaLabel: 'Copy Email',
     copiedLabel: 'Copied ✓',
   },
@@ -167,9 +155,6 @@ const DEFAULT_CONTACT_CARDS = [
     microLabel: 'CURRICULUM VITAE',
     title: 'Resume PDF',
     handlePill: 'PDF',
-    subheading: 'Experience & credentials',
-    description:
-      'Download my latest resume covering my B.Tech CSE background, core stack, and featured backend builds.',
     ctaLabel: 'Download Resume',
     hrefKey: 'resume',
   },
@@ -192,53 +177,41 @@ function ContactCardInner({
         }`}
         style={{
           background:
-            'radial-gradient(280px circle at 32px 32px, rgba(255, 116, 37, 0.16), transparent 72%)',
+            'radial-gradient(280px circle at 44px 44px, rgba(255, 116, 37, 0.16), transparent 72%)',
         }}
       />
 
       <div className="relative z-10 flex h-full flex-col justify-between">
-        <div>
-          {/* Top Header Row */}
-          <div className="flex flex-wrap items-start justify-between gap-2.5">
-            <div className="flex min-w-0 items-center gap-3">
-              <span
-                className={`flex h-[29px] w-[29px] shrink-0 items-center justify-center rounded-lg border transition-all duration-300 motion-reduce:transition-none ${
-                  highlighted
-                    ? 'border-[#FF7425] bg-[#FF7425] text-black shadow-[0_0_24px_rgba(255,116,37,0.35)] motion-safe:scale-105'
-                    : 'border-white/15 bg-[#161616] text-white group-hover:border-[#FF7425] group-hover:bg-[#FF7425] group-hover:text-black group-hover:shadow-[0_0_24px_rgba(255,116,37,0.35)] motion-safe:group-hover:scale-105'
-                }`}
-              >
-                {icon}
-              </span>
+        {/* Top Header Row */}
+        <div className="flex flex-wrap items-start justify-between gap-2 lg:gap-3">
+          <div className="flex min-w-0 items-center gap-3 lg:gap-3.5">
+            <span
+              className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border transition-all duration-300 motion-reduce:transition-none sm:h-16 sm:w-16 ${
+                highlighted
+                  ? 'border-[#FF7425] bg-[#FF7425] text-black shadow-[0_0_24px_rgba(255,116,37,0.35)] motion-safe:scale-105'
+                  : 'border-white/15 bg-[#161616] text-white group-hover:border-[#FF7425] group-hover:bg-[#FF7425] group-hover:text-black group-hover:shadow-[0_0_24px_rgba(255,116,37,0.35)] motion-safe:group-hover:scale-105'
+              }`}
+            >
+              {icon}
+            </span>
 
-              <div className="min-w-0">
-                <div className="font-mono text-[10px] tracking-widest text-[#9A9A9A] uppercase">
-                  {card.microLabel}
-                </div>
-                <div className="mt-0.5 text-lg leading-tight font-extrabold text-white">
-                  {card.title}
-                </div>
+            <div className="min-w-0">
+              <div className="font-mono text-[10px] tracking-widest text-[#9A9A9A] uppercase">
+                {card.microLabel}
+              </div>
+              <div className="mt-0.5 text-xl leading-tight font-extrabold text-white">
+                {card.title}
               </div>
             </div>
-
-            <span className="max-w-full rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 font-mono text-[11px] whitespace-nowrap text-[#9A9A9A] transition-colors group-hover:border-[#FF7425]/40 group-hover:text-white">
-              {card.handlePill}
-            </span>
           </div>
 
-          {/* Middle Body */}
-          <div className="mt-6">
-            <h3 className="text-base font-bold tracking-tight text-white sm:text-lg">
-              {card.subheading}
-            </h3>
-            <p className="mt-2 text-sm leading-relaxed text-[#9A9A9A]">
-              {card.description}
-            </p>
-          </div>
+          <span className="max-w-full rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-1 font-mono text-[11px] whitespace-nowrap text-[#9A9A9A] transition-colors group-hover:border-[#FF7425]/40 group-hover:text-white lg:px-3">
+            {card.handlePill}
+          </span>
         </div>
 
         <div>
-          <div className="my-6 border-t border-white/10" />
+          <div className="my-5 border-t border-white/10" />
 
           {/* Bottom Action Row */}
           <div className="flex items-center justify-between gap-4">
@@ -311,7 +284,7 @@ export default function Contact({ profile }) {
   }));
 
   const cardShellClass =
-    'group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-white/10 bg-[#0E0E0E] p-6 transition-all duration-300 ease-out hover:border-[#FF7425]/50 hover:shadow-[0_14px_36px_rgba(255,116,37,0.12)] motion-safe:hover:-translate-y-1.5 motion-safe:active:scale-[0.985] motion-reduce:transition-none sm:p-7';
+    'group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-white/10 bg-[#0E0E0E] p-5 transition-all duration-300 ease-out hover:border-[#FF7425]/50 hover:shadow-[0_14px_36px_rgba(255,116,37,0.12)] motion-safe:hover:-translate-y-1.5 motion-safe:active:scale-[0.985] motion-reduce:transition-none sm:p-6';
 
   const ctaButtonClass =
     'group/btn inline-flex items-center gap-2 rounded-xl bg-[#FF7425] px-5 py-2.5 text-xs font-semibold tracking-wide text-black shadow-[0_6px_20px_rgba(255,116,37,0.22)] transition-all duration-200 hover:bg-[#ff8540] hover:shadow-[0_8px_28px_rgba(255,116,37,0.38)] motion-safe:active:scale-95 motion-reduce:transition-none sm:text-sm';
@@ -333,8 +306,8 @@ export default function Contact({ profile }) {
           </p>
         </div>
 
-        {/* Rich Editorial Contact Cards Grid */}
-        <div className="mt-14 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {/* Compact Contact Cards Grid */}
+        <div className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
           {cards.map(card => {
             const icon = CARD_ICONS[card.id] ?? <MailMark />;
 
