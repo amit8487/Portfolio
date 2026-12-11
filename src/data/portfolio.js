@@ -104,7 +104,7 @@ export const ABOUT_DATA = {
   photoAlt: 'Amit Kumar — Backend & Systems Engineer',
   stageHint: 'DRAG BADGE',
   badgeCard: {
-    serial: 'AK // 01',
+    serial: 'AMIT PAL',
     name: PROFILE_DATA.name.toUpperCase(),
     handle: `@${PROFILE_DATA.handle}`,
     role: 'BACKEND & SYSTEMS',

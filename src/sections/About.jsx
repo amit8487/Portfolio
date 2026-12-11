@@ -15,8 +15,8 @@ export default function About({ about }) {
       name: about.badgeCard?.name ?? 'AMIT KUMAR',
       handle: about.badgeCard?.handle ?? '@amit8487',
       role: about.badgeCard?.role ?? 'BACKEND & SYSTEMS',
-      serial: about.badgeCard?.serial ?? 'AK // 01',
-      stack: about.badgeCard?.stack ?? 'PYTHON · FASTAPI · C++ · REDIS',
+      serial: about.badgeCard?.serial ?? 'AMIT PAL',
+      stack: about.badgeCard?.stack ?? 'PYTHON · FASTAPI · C++ · DSA',
       location: about.badgeCard?.location ?? 'INDIA (IST / UTC+5:30)',
     };
 

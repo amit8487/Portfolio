@@ -215,8 +215,8 @@ function drawFrontBadge({
   name = 'AMIT KUMAR',
   handle = '@amit8487',
   role = 'BACKEND & SYSTEMS',
-  serial = 'AK // 01',
-  stack = 'PYTHON · FASTAPI · C++ · REDIS',
+  serial = 'AMIT PAL',
+  stack = 'PYTHON · FASTAPI · C++ · DSA',
   photo = null,
 }) {
   const canvas = createOffscreenCanvas();
@@ -323,8 +323,8 @@ function drawBackBadge({
   name = 'AMIT KUMAR',
   handle = '@amit8487',
   role = 'BACKEND & SYSTEMS',
-  serial = 'AK // 01',
-  stack = 'PYTHON · FASTAPI · C++ · REDIS',
+  serial = 'AMIT PAL',
+  stack = 'PYTHON · FASTAPI · C++ · DSA',
   location = 'INDIA (IST / UTC+5:30)',
 }) {
   const canvas = createOffscreenCanvas();
