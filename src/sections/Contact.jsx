@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import BorderGlow from '@/components/BorderGlow';
 import MarqueeBanner from '@/components/MarqueeBanner';
 
 const CURRENT_YEAR = new Date().getFullYear();
@@ -168,59 +169,45 @@ function ContactCardInner({
   utilityControl,
 }) {
   return (
-    <>
-      {/* Subtle Ambient Top-Left Orange Hover Glow */}
-      <div
-        aria-hidden="true"
-        className={`pointer-events-none absolute inset-0 transition-opacity duration-500 motion-reduce:transition-none ${
-          highlighted ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'
-        }`}
-        style={{
-          background:
-            'radial-gradient(280px circle at 44px 44px, rgba(255, 116, 37, 0.16), transparent 72%)',
-        }}
-      />
+    <div className="flex h-full flex-col justify-between">
+      {/* Top Header Row */}
+      <div className="flex flex-wrap items-start justify-between gap-2 lg:gap-3">
+        <div className="flex min-w-0 items-center gap-3 lg:gap-3.5">
+          <span
+            className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border transition-all duration-300 motion-reduce:transition-none sm:h-16 sm:w-16 ${
+              highlighted
+                ? 'border-[#FF7425] bg-[#FF7425] text-black shadow-[0_0_24px_rgba(255,116,37,0.35)] motion-safe:scale-105'
+                : 'border-white/15 bg-[#161616] text-white group-hover:border-[#FF7425] group-hover:bg-[#FF7425] group-hover:text-black group-hover:shadow-[0_0_24px_rgba(255,116,37,0.35)] motion-safe:group-hover:scale-105'
+            }`}
+          >
+            {icon}
+          </span>
 
-      <div className="relative z-10 flex h-full flex-col justify-between">
-        {/* Top Header Row */}
-        <div className="flex flex-wrap items-start justify-between gap-2 lg:gap-3">
-          <div className="flex min-w-0 items-center gap-3 lg:gap-3.5">
-            <span
-              className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border transition-all duration-300 motion-reduce:transition-none sm:h-16 sm:w-16 ${
-                highlighted
-                  ? 'border-[#FF7425] bg-[#FF7425] text-black shadow-[0_0_24px_rgba(255,116,37,0.35)] motion-safe:scale-105'
-                  : 'border-white/15 bg-[#161616] text-white group-hover:border-[#FF7425] group-hover:bg-[#FF7425] group-hover:text-black group-hover:shadow-[0_0_24px_rgba(255,116,37,0.35)] motion-safe:group-hover:scale-105'
-              }`}
-            >
-              {icon}
-            </span>
-
-            <div className="min-w-0">
-              <div className="font-mono text-[10px] tracking-widest text-[#9A9A9A] uppercase">
-                {card.microLabel}
-              </div>
-              <div className="mt-0.5 text-xl leading-tight font-extrabold text-white">
-                {card.title}
-              </div>
+          <div className="min-w-0">
+            <div className="font-mono text-[10px] tracking-widest text-[#9A9A9A] uppercase">
+              {card.microLabel}
+            </div>
+            <div className="mt-0.5 text-xl leading-tight font-extrabold text-white">
+              {card.title}
             </div>
           </div>
-
-          <span className="max-w-full rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-1 font-mono text-[11px] whitespace-nowrap text-[#9A9A9A] transition-colors group-hover:border-[#FF7425]/40 group-hover:text-white lg:px-3">
-            {card.handlePill}
-          </span>
         </div>
 
-        <div>
-          <div className="my-5 border-t border-white/10" />
+        <span className="max-w-full rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-1 font-mono text-[11px] whitespace-nowrap text-[#9A9A9A] transition-colors group-hover:border-[#FF7425]/40 group-hover:text-white lg:px-3">
+          {card.handlePill}
+        </span>
+      </div>
 
-          {/* Bottom Action Row */}
-          <div className="flex items-center justify-between gap-4">
-            {actionControl}
-            {utilityControl}
-          </div>
+      <div>
+        <div className="my-5 border-t border-white/10" />
+
+        {/* Bottom Action Row */}
+        <div className="flex items-center justify-between gap-4">
+          {actionControl}
+          {utilityControl}
         </div>
       </div>
-    </>
+    </div>
   );
 }
 
@@ -283,8 +270,20 @@ export default function Contact({ profile }) {
     href: card.hrefKey ? resolvedLinks[card.hrefKey] : null,
   }));
 
-  const cardShellClass =
-    'group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-white/10 bg-[#0E0E0E] p-5 transition-all duration-300 ease-out hover:border-[#FF7425]/50 hover:shadow-[0_14px_36px_rgba(255,116,37,0.12)] motion-safe:hover:-translate-y-1.5 motion-safe:active:scale-[0.985] motion-reduce:transition-none sm:p-6';
+  const glowCardClass =
+    'group h-full transition-transform duration-300 ease-out motion-safe:hover:-translate-y-1.5 motion-safe:active:scale-[0.985] motion-reduce:transition-none';
+
+  const glowProps = {
+    backgroundColor: '#0E0E0E',
+    borderRadius: 16,
+    glowColor: '22 100% 57%',
+    colors: ['#FF7425', '#FFB36B', '#FF5500'],
+    glowRadius: 32,
+    glowIntensity: 0.85,
+    coneSpread: 25,
+    edgeSensitivity: 28,
+    fillOpacity: 0.35,
+  };
 
   const ctaButtonClass =
     'group/btn inline-flex items-center gap-2 rounded-xl bg-[#FF7425] px-5 py-2.5 text-xs font-semibold tracking-wide text-black shadow-[0_6px_20px_rgba(255,116,37,0.22)] transition-all duration-200 hover:bg-[#ff8540] hover:shadow-[0_8px_28px_rgba(255,116,37,0.38)] motion-safe:active:scale-95 motion-reduce:transition-none sm:text-sm';
@@ -306,90 +305,99 @@ export default function Contact({ profile }) {
           </p>
         </div>
 
-        {/* Compact Contact Cards Grid */}
-        <div className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+        {/* Compact Contact Cards Grid with Pointer-Tracking BorderGlow */}
+        <div className="mt-12 grid grid-cols-1 gap-5 overflow-visible md:grid-cols-2 lg:grid-cols-3">
           {cards.map(card => {
             const icon = CARD_ICONS[card.id] ?? <MailMark />;
 
             if (card.type === 'email') {
               return (
-                <div
+                <BorderGlow
                   key={card.id}
-                  onClick={handleCopyEmail}
-                  className={`${cardShellClass} cursor-pointer ${
-                    copied
-                      ? 'border-[#FF7425]/70 shadow-[0_14px_36px_rgba(255,116,37,0.16)]'
-                      : ''
-                  }`}
+                  {...glowProps}
+                  className={glowCardClass}
                 >
-                  <ContactCardInner
-                    card={card}
-                    icon={icon}
-                    highlighted={copied}
-                    actionControl={
-                      <button
-                        type="button"
-                        data-cursor="hover"
-                        aria-live="polite"
-                        onClick={e => {
-                          e.stopPropagation();
-                          handleCopyEmail();
-                        }}
-                        className={`${ctaButtonClass} cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF7425] ${
-                          copied
-                            ? 'bg-[#ff8540] shadow-[0_8px_28px_rgba(255,116,37,0.4)] motion-safe:scale-105'
-                            : ''
-                        }`}
-                      >
-                        <span>
-                          {copied
-                            ? (card.copiedLabel ?? 'Copied ✓')
-                            : card.ctaLabel}
-                        </span>
-                      </button>
-                    }
-                    utilityControl={
-                      <a
-                        href={`mailto:${email}`}
-                        onClick={e => e.stopPropagation()}
-                        data-cursor="hover"
-                        aria-label="Open mail client"
-                        className="group/mail shrink-0 rounded p-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF7425]"
-                      >
-                        <ExternalLinkIcon className="group-hover/mail:text-[#FF7425] motion-safe:group-hover/mail:translate-x-0.5 motion-safe:group-hover/mail:-translate-y-0.5" />
-                      </a>
-                    }
-                  />
-                </div>
+                  <div
+                    onClick={handleCopyEmail}
+                    className="flex h-full cursor-pointer flex-col justify-between p-5 sm:p-6"
+                  >
+                    <ContactCardInner
+                      card={card}
+                      icon={icon}
+                      highlighted={copied}
+                      actionControl={
+                        <button
+                          type="button"
+                          data-cursor="hover"
+                          aria-live="polite"
+                          onClick={e => {
+                            e.stopPropagation();
+                            handleCopyEmail();
+                          }}
+                          className={`${ctaButtonClass} cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF7425] ${
+                            copied
+                              ? 'bg-[#ff8540] shadow-[0_8px_28px_rgba(255,116,37,0.4)] motion-safe:scale-105'
+                              : ''
+                          }`}
+                        >
+                          <span>
+                            {copied
+                              ? (card.copiedLabel ?? 'Copied ✓')
+                              : card.ctaLabel}
+                          </span>
+                        </button>
+                      }
+                      utilityControl={
+                        <a
+                          href={`mailto:${email}`}
+                          onClick={e => e.stopPropagation()}
+                          data-cursor="hover"
+                          aria-label="Open mail client"
+                          className="group/mail shrink-0 rounded p-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF7425]"
+                        >
+                          <ExternalLinkIcon className="group-hover/mail:text-[#FF7425] motion-safe:group-hover/mail:translate-x-0.5 motion-safe:group-hover/mail:-translate-y-0.5" />
+                        </a>
+                      }
+                    />
+                  </div>
+                </BorderGlow>
               );
             }
 
             return (
-              <a
+              <BorderGlow
                 key={card.id}
-                href={card.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                data-cursor="hover"
-                className={`${cardShellClass} focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF7425]`}
+                {...glowProps}
+                className={glowCardClass}
               >
-                <ContactCardInner
-                  card={card}
-                  icon={icon}
-                  actionControl={
-                    <span className={ctaButtonClass}>
-                      <span>{card.ctaLabel}</span>
+                <a
+                  href={card.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-cursor="hover"
+                  className="flex h-full flex-col justify-between rounded-[15px] p-5 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#FF7425] sm:p-6"
+                >
+                  <ContactCardInner
+                    card={card}
+                    icon={icon}
+                    actionControl={
                       <span
-                        aria-hidden="true"
-                        className="inline-block transition-transform duration-200 motion-safe:group-hover/btn:translate-x-1 motion-safe:group-hover:translate-x-1 motion-reduce:transition-none"
+                        data-cursor="hover"
+                        className={ctaButtonClass}
                       >
-                        &rarr;
+                        <span>{card.ctaLabel}</span>
+                        <span
+                          aria-hidden="true"
+                          className="inline-block transition-transform duration-200 motion-safe:group-hover/btn:translate-x-1 motion-safe:group-hover:translate-x-1 motion-reduce:transition-none"
+                        >
+                          &rarr;
+                        </span>
                       </span>
-                    </span>
-                  }
-                  utilityControl={<ExternalLinkIcon className="shrink-0" />}
-                />
-              </a>
+                    }
+                    utilityControl={<ExternalLinkIcon className="shrink-0" />}
+                  />
+                </a>
+              </BorderGlow>
             );
           })}
         </div>
