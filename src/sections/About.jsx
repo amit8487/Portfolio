@@ -2,6 +2,19 @@ import { useEffect, useState } from 'react';
 import { useLenis } from 'lenis/react';
 import Lanyard from '@/components/Lanyard';
 import { loadBadgePhoto, renderBadgeFaces } from '@/utils/lanyardBadge';
+import BorderGlow from '../components/BorderGlow';
+
+const HIGHLIGHT_GLOW_PROPS = {
+  backgroundColor: '#0E0E0E',
+  borderRadius: 10,
+  glowColor: '22 100% 57%',
+  colors: ['#FF7425', '#FFB36B', '#FF5500'],
+  glowRadius: 28,
+  glowIntensity: 0.85,
+  coneSpread: 25,
+  edgeSensitivity: 28,
+  fillOpacity: 0.35,
+};
 
 export default function About({ about }) {
   const lenis = useLenis();
@@ -104,7 +117,7 @@ export default function About({ about }) {
         </div>
 
         {/* Right Column: Editorial About Me Content */}
-        <div className="min-w-0 [container-type:inline-size] lg:col-span-7">
+        <div className="min-w-0 overflow-visible [container-type:inline-size] lg:col-span-7">
           <h2 className="font-display text-[clamp(1.75rem,7.4cqw,2.75rem)] leading-[1.06] font-extrabold tracking-tight text-white uppercase lg:text-[clamp(2rem,7.4cqw,3.5rem)]">
             {about.headingPrefix ?? 'ABOUT'}{' '}
             <span className="text-outline-orange">
@@ -119,19 +132,22 @@ export default function About({ about }) {
           </div>
 
           {/* Quick Engineering Highlights Strip */}
-          <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-3">
+          <div className="mt-8 grid grid-cols-1 gap-4 overflow-visible sm:grid-cols-3">
             {highlights.map(item => (
-              <div
+              <BorderGlow
                 key={item.label}
-                className="border border-white/10 bg-[#0E0E0E] p-4"
+                {...HIGHLIGHT_GLOW_PROPS}
+                className="h-full"
               >
-                <div className="font-mono text-[11px] tracking-widest text-[#FF7425] uppercase">
-                  {item.label}
+                <div className="flex h-full flex-col justify-between p-4">
+                  <div className="font-mono text-[11px] tracking-widest text-[#FF7425] uppercase">
+                    {item.label}
+                  </div>
+                  <div className="mt-2 text-sm font-semibold text-white">
+                    {item.value}
+                  </div>
                 </div>
-                <div className="mt-2 text-sm font-semibold text-white">
-                  {item.value}
-                </div>
-              </div>
+              </BorderGlow>
             ))}
           </div>
 

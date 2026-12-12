@@ -26,7 +26,7 @@ export const PROFILE_DATA = {
     portraitAlt: 'Amit Kumar — Backend & Systems Engineer',
     railText: 'AMIT KUMAR — PYTHON · C++ · FASTAPI · DSA',
     pitch:
-      'Building fast APIs, reliable backend systems, and algorithmically sound software in Python & C++.',
+      'Building fast APIs, backend systems, and algorithms in Python & C++.',
     ctaLabel: 'VIEW WORK',
     stats: [
       { value: 300, suffix: '+', label: 'DSA PROBLEMS SOLVED' },
