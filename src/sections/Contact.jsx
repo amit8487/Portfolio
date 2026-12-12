@@ -1,6 +1,18 @@
 import { useEffect, useRef, useState } from 'react';
 import BorderGlow from '@/components/BorderGlow';
 import MarqueeBanner from '@/components/MarqueeBanner';
+import SpotlightCard from '@/components/SpotlightCard';
+import {
+  extractLeetCodeUsername,
+  FALLBACK_LEETCODE_STATS,
+  fetchLeetCodeStats,
+} from '@/services/leetcode';
+import {
+  extractGitHubUsername,
+  FALLBACK_GITHUB_STATS,
+  fetchGitHubStats,
+  getRecentHeatmapCells,
+} from '@/services/github';
 
 const CURRENT_YEAR = new Date().getFullYear();
 
@@ -167,6 +179,7 @@ function ContactCardInner({
   highlighted = false,
   actionControl,
   utilityControl,
+  interactiveHint = null,
 }) {
   return (
     <div className="flex h-full flex-col justify-between">
@@ -198,7 +211,14 @@ function ContactCardInner({
       </div>
 
       <div>
-        <div className="my-5 border-t border-white/10" />
+        {interactiveHint ? (
+          <>
+            {interactiveHint}
+            <div className="mb-4 border-t border-white/10" />
+          </>
+        ) : (
+          <div className="my-5 border-t border-white/10" />
+        )}
 
         {/* Bottom Action Row */}
         <div className="flex items-center justify-between gap-4">
@@ -207,6 +227,701 @@ function ContactCardInner({
         </div>
       </div>
     </div>
+  );
+}
+
+const CONTACT_GLOW_PROPS = {
+  backgroundColor: '#0E0E0E',
+  borderRadius: 16,
+  glowColor: '22 100% 57%',
+  colors: ['#FF7425', '#FFB36B', '#FF5500'],
+  glowRadius: 32,
+  glowIntensity: 0.85,
+  coneSpread: 25,
+  edgeSensitivity: 28,
+  fillOpacity: 0.35,
+};
+
+const FLIP_BORDER_GLOW_CLASS =
+  'group h-full [&>.border-glow-inner]:h-full [&>.border-glow-inner]:overflow-hidden [&>.border-glow-inner]:rounded-[15px]';
+
+const SPOTLIGHT_PROPS = {
+  spotlightColor: 'rgba(255, 116, 37, 0.22)',
+  intensity: 1,
+  borderGlow: 0,
+  spotlightSize: 260,
+  softness: 0.72,
+  style: {
+    '--spotlight-card-surface': 'transparent',
+    '--spotlight-card-border': 'transparent',
+    '--spotlight-card-shadow': 'none',
+  },
+};
+
+function LeetCodeFlipCard({ card, icon, ctaButtonClass }) {
+  const username = extractLeetCodeUsername(card.href);
+  const [isFlipped, setIsFlipped] = useState(false);
+  const [stats, setStats] = useState(null);
+  const mountedRef = useRef(true);
+  const isLoading = stats === null;
+
+  useEffect(() => {
+    mountedRef.current = true;
+    let active = true;
+    fetchLeetCodeStats(username).then(result => {
+      if (!active || !mountedRef.current) return;
+      setStats(result);
+    });
+    return () => {
+      active = false;
+      mountedRef.current = false;
+    };
+  }, [username]);
+
+  const handleFlipToggle = nextState => {
+    setIsFlipped(prev => {
+      const target = typeof nextState === 'boolean' ? nextState : !prev;
+      if (target && !stats) {
+        fetchLeetCodeStats(username).then(result => {
+          if (!mountedRef.current) return;
+          setStats(result);
+        });
+      }
+      return target;
+    });
+  };
+
+  const handleCardKeyDown = e => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      handleFlipToggle();
+    } else if (e.key === 'Escape' && isFlipped) {
+      e.preventDefault();
+      handleFlipToggle(false);
+    }
+  };
+
+  const resolvedStats = stats ?? FALLBACK_LEETCODE_STATS;
+  const solvedBreakdown =
+    resolvedStats.easySolved !== null &&
+      resolvedStats.mediumSolved !== null &&
+      resolvedStats.hardSolved !== null
+      ? `${resolvedStats.easySolved}E/${resolvedStats.mediumSolved}M/${resolvedStats.hardSolved}H`
+      : 'ALGORITHMS';
+  const ratingText =
+    typeof resolvedStats.contestRating === 'number'
+      ? String(resolvedStats.contestRating)
+      : '—';
+  const rankingText =
+    typeof resolvedStats.ranking === 'number'
+      ? `#${resolvedStats.ranking.toLocaleString('en-US')}`
+      : '—';
+
+  return (
+    <div
+      data-leetcode-flip-card
+      data-flipped={isFlipped ? 'true' : 'false'}
+      className="h-full overflow-visible perspective-[1200px] transition-transform duration-300 ease-out motion-safe:hover:-translate-y-1.5 motion-reduce:transition-none"
+    >
+      <div
+        className={`relative h-full w-full overflow-visible transition-transform duration-500 ease-out [transform-style:preserve-3d] motion-reduce:transition-none motion-reduce:[transform:none] ${isFlipped ? '[transform:rotateY(180deg)]' : '[transform:rotateY(0deg)]'
+          }`}
+      >
+        {/* Front Face */}
+        <div
+          aria-hidden={isFlipped}
+          className={`h-full overflow-visible [backface-visibility:hidden] [transform:rotateY(0deg)] motion-reduce:[transform:none] ${isFlipped
+            ? 'pointer-events-none motion-reduce:hidden'
+            : 'pointer-events-auto'
+            }`}
+        >
+          <BorderGlow {...CONTACT_GLOW_PROPS} className={FLIP_BORDER_GLOW_CLASS}>
+            <SpotlightCard
+              {...SPOTLIGHT_PROPS}
+              className="h-full !rounded-[15px] !p-0"
+            >
+              <div
+                role="button"
+                tabIndex={isFlipped ? -1 : 0}
+                aria-pressed={isFlipped}
+                aria-label="LeetCode card. Tap or press Enter to view live stats."
+                data-cursor="hover"
+                onClick={() => handleFlipToggle(true)}
+                onKeyDown={handleCardKeyDown}
+                className="flex h-full cursor-pointer flex-col justify-between rounded-[15px] p-5 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#FF7425] sm:p-6"
+              >
+              <ContactCardInner
+                card={card}
+                icon={icon}
+                interactiveHint={
+                  <div className="mt-2.5 mb-2 flex items-center justify-between font-mono text-[10px] tracking-widest text-[#9A9A9A]/85 uppercase transition-colors group-hover:text-[#FF7425]">
+                    <span className="inline-flex items-center gap-1.5">
+                      <span
+                        aria-hidden="true"
+                        className="h-1.5 w-1.5 rounded-full bg-[#FF7425]"
+                      />
+                      <span>TAP CARD FOR LIVE STATS</span>
+                    </span>
+                    <span aria-hidden="true">&#8635;</span>
+                  </div>
+                }
+                actionControl={
+                  <a
+                    href={card.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    tabIndex={isFlipped ? -1 : 0}
+                    data-cursor="hover"
+                    onClick={e => e.stopPropagation()}
+                    className={ctaButtonClass}
+                  >
+                    <span>{card.ctaLabel}</span>
+                    <span
+                      aria-hidden="true"
+                      className="inline-block transition-transform duration-200 motion-safe:group-hover/btn:translate-x-1 motion-reduce:transition-none"
+                    >
+                      &rarr;
+                    </span>
+                  </a>
+                }
+                utilityControl={
+                  <a
+                    href={card.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    tabIndex={isFlipped ? -1 : 0}
+                    data-cursor="hover"
+                    aria-label="Open LeetCode profile in new tab"
+                    onClick={e => e.stopPropagation()}
+                    className="group/lc shrink-0 rounded p-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF7425]"
+                  >
+                    <ExternalLinkIcon className="group-hover/lc:text-[#FF7425] motion-safe:group-hover/lc:translate-x-0.5 motion-safe:group-hover/lc:-translate-y-0.5" />
+                  </a>
+                }
+              />
+              </div>
+            </SpotlightCard>
+          </BorderGlow>
+        </div>
+
+        {/* Back Face (Live LeetCode Stats) */}
+        <div
+          aria-hidden={!isFlipped}
+          className={`absolute inset-0 h-full overflow-visible [backface-visibility:hidden] [transform:rotateY(180deg)] motion-reduce:[transform:none] ${isFlipped
+            ? 'pointer-events-auto'
+            : 'pointer-events-none motion-reduce:hidden'
+            }`}
+        >
+          <BorderGlow
+            {...CONTACT_GLOW_PROPS}
+            className={FLIP_BORDER_GLOW_CLASS}
+          >
+            <SpotlightCard
+              {...SPOTLIGHT_PROPS}
+              className="h-full !rounded-[15px] !p-0"
+            >
+              <div
+                role="button"
+                tabIndex={isFlipped ? 0 : -1}
+                aria-label="LeetCode live stats. Tap or press Escape to flip back."
+                data-cursor="hover"
+                onClick={() => handleFlipToggle(false)}
+                onKeyDown={handleCardKeyDown}
+                className="flex h-full cursor-pointer flex-col justify-between rounded-[15px] p-5 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#FF7425] sm:p-6"
+              >
+              {/* Top Row */}
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex min-w-0 items-center gap-2 font-mono text-[10px] tracking-widest uppercase">
+                  <span
+                    aria-hidden="true"
+                    className="h-2 w-2 shrink-0 animate-pulse rounded-full bg-[#FF7425] motion-reduce:animate-none"
+                  />
+                  <span className="font-semibold text-[#FF7425]">
+                    LIVE STATS
+                  </span>
+                  <span className="truncate text-[#9A9A9A]">@{username}</span>
+                </div>
+
+                <button
+                  type="button"
+                  tabIndex={isFlipped ? 0 : -1}
+                  data-cursor="hover"
+                  aria-label="Flip back to LeetCode card front"
+                  onClick={e => {
+                    e.stopPropagation();
+                    handleFlipToggle(false);
+                  }}
+                  className="inline-flex shrink-0 cursor-pointer items-center gap-1 rounded-full border border-white/15 bg-white/[0.04] px-2.5 py-0.5 font-mono text-[10px] text-white/80 transition-colors hover:border-[#FF7425] hover:text-[#FF7425] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF7425]"
+                >
+                  <span aria-hidden="true">&#8634;</span>
+                  <span>Back</span>
+                </button>
+              </div>
+
+              {/* 3-Column Live Stats Grid */}
+              <div className="my-2 grid grid-cols-[minmax(0,1.08fr)_minmax(0,0.72fr)_minmax(0,1.3fr)] gap-2 rounded-xl border border-white/10 bg-white/[0.02] px-2.5 py-2.5">
+                <div className="min-w-0">
+                  <div className="font-mono text-[9px] tracking-widest text-[#9A9A9A] uppercase">
+                    SOLVED
+                  </div>
+                  {isLoading ? (
+                    <div className="mt-1.5 h-5 w-11 animate-pulse rounded bg-white/10 motion-reduce:animate-none" />
+                  ) : (
+                    <div className="font-display mt-0.5 text-lg leading-tight font-extrabold text-white tabular-nums sm:text-xl">
+                      {resolvedStats.totalSolvedLabel}
+                    </div>
+                  )}
+                  <div className="mt-0.5 font-mono text-[8.5px] whitespace-nowrap text-[#9A9A9A] sm:text-[9px]">
+                    {solvedBreakdown}
+                  </div>
+                </div>
+
+                <div className="min-w-0 border-l border-white/10 pl-2">
+                  <div className="font-mono text-[9px] tracking-widest text-[#9A9A9A] uppercase">
+                    RATING
+                  </div>
+                  {isLoading ? (
+                    <div className="mt-1.5 h-5 w-10 animate-pulse rounded bg-white/10 motion-reduce:animate-none" />
+                  ) : (
+                    <div className="font-display mt-0.5 text-lg leading-tight font-extrabold text-[#FF7425] tabular-nums sm:text-xl">
+                      {ratingText}
+                    </div>
+                  )}
+                  <div className="mt-0.5 font-mono text-[8.5px] text-[#9A9A9A] uppercase sm:text-[9px]">
+                    CONTEST
+                  </div>
+                </div>
+
+                <div className="min-w-0 border-l border-white/10 pl-2">
+                  <div className="font-mono text-[9px] tracking-widest text-[#9A9A9A] uppercase">
+                    RANKING
+                  </div>
+                  {isLoading ? (
+                    <div className="mt-1.5 h-5 w-14 animate-pulse rounded bg-white/10 motion-reduce:animate-none" />
+                  ) : (
+                    <div className="font-display mt-1 text-xs leading-tight font-extrabold tracking-tight whitespace-nowrap text-white tabular-nums sm:text-[13px] lg:text-sm">
+                      {rankingText}
+                    </div>
+                  )}
+                  <div className="mt-1 font-mono text-[8.5px] text-[#9A9A9A] uppercase sm:text-[9px]">
+                    GLOBAL
+                  </div>
+                </div>
+              </div>
+
+              {/* Bottom Action Row */}
+              <div className="flex items-center justify-between gap-3">
+                <a
+                  href={card.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  tabIndex={isFlipped ? 0 : -1}
+                  data-cursor="hover"
+                  onClick={e => e.stopPropagation()}
+                  className={ctaButtonClass}
+                >
+                  <span>Visit LeetCode</span>
+                  <span
+                    aria-hidden="true"
+                    className="inline-block transition-transform duration-200 motion-safe:group-hover/btn:translate-x-1 motion-reduce:transition-none"
+                  >
+                    &rarr;
+                  </span>
+                </a>
+
+                <span
+                  aria-hidden="true"
+                  className="font-mono text-[10px] tracking-widest text-[#9A9A9A]/70 uppercase"
+                >
+                  FLIP &#8634;
+                </span>
+              </div>
+              </div>
+            </SpotlightCard>
+          </BorderGlow>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+const HEATMAP_LEVEL_CLASSES = [
+  'bg-white/[0.06]',
+  'bg-[#FF7425]/25',
+  'bg-[#FF7425]/50',
+  'bg-[#FF7425]/75',
+  'bg-[#FF7425]',
+];
+
+function GitHubFlipCard({ card, icon, ctaButtonClass }) {
+  const username = extractGitHubUsername(card.href);
+  const [isFlipped, setIsFlipped] = useState(false);
+  const [stats, setStats] = useState(null);
+  const mountedRef = useRef(true);
+  const isLoading = stats === null;
+
+  useEffect(() => {
+    mountedRef.current = true;
+    let active = true;
+    fetchGitHubStats(username).then(result => {
+      if (!active || !mountedRef.current) return;
+      setStats(result);
+    });
+    return () => {
+      active = false;
+      mountedRef.current = false;
+    };
+  }, [username]);
+
+  const handleFlipToggle = nextState => {
+    setIsFlipped(prev => {
+      const target = typeof nextState === 'boolean' ? nextState : !prev;
+      if (target && !stats) {
+        fetchGitHubStats(username).then(result => {
+          if (!mountedRef.current) return;
+          setStats(result);
+        });
+      }
+      return target;
+    });
+  };
+
+  const handleCardKeyDown = e => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      handleFlipToggle();
+    } else if (e.key === 'Escape' && isFlipped) {
+      e.preventDefault();
+      handleFlipToggle(false);
+    }
+  };
+
+  const resolvedStats = stats ?? FALLBACK_GITHUB_STATS;
+  const heatmapCells = getRecentHeatmapCells(resolvedStats.contributions, 18);
+  const reposLabel = isLoading
+    ? '... REPOS'
+    : typeof resolvedStats.publicRepos === 'number'
+      ? `${resolvedStats.publicRepos} REPOS`
+      : 'REPOS';
+  const yearlyLabel =
+    typeof resolvedStats.totalContributions === 'number'
+      ? `${resolvedStats.totalContributions} / YR`
+      : 'FLIP ↺';
+
+  return (
+    <div
+      data-github-flip-card
+      data-flipped={isFlipped ? 'true' : 'false'}
+      className="h-full overflow-visible perspective-[1200px] transition-transform duration-300 ease-out motion-safe:hover:-translate-y-1.5 motion-reduce:transition-none"
+    >
+      <div
+        className={`relative h-full w-full overflow-visible transition-transform duration-500 ease-out [transform-style:preserve-3d] motion-reduce:transition-none motion-reduce:[transform:none] ${isFlipped ? '[transform:rotateY(180deg)]' : '[transform:rotateY(0deg)]'
+          }`}
+      >
+        {/* Front Face */}
+        <div
+          aria-hidden={isFlipped}
+          className={`h-full overflow-visible [backface-visibility:hidden] [transform:rotateY(0deg)] motion-reduce:[transform:none] ${isFlipped
+            ? 'pointer-events-none motion-reduce:hidden'
+            : 'pointer-events-auto'
+            }`}
+        >
+          <BorderGlow {...CONTACT_GLOW_PROPS} className={FLIP_BORDER_GLOW_CLASS}>
+            <SpotlightCard
+              {...SPOTLIGHT_PROPS}
+              className="h-full !rounded-[15px] !p-0"
+            >
+              <div
+                role="button"
+                tabIndex={isFlipped ? -1 : 0}
+                aria-pressed={isFlipped}
+                aria-label="GitHub card. Tap or press Enter to view live repositories and contributions."
+                data-cursor="hover"
+                onClick={() => handleFlipToggle(true)}
+                onKeyDown={handleCardKeyDown}
+                className="flex h-full cursor-pointer flex-col justify-between rounded-[15px] p-5 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#FF7425] sm:p-6"
+              >
+              <ContactCardInner
+                card={card}
+                icon={icon}
+                interactiveHint={
+                  <div className="mt-2.5 mb-2 flex items-center justify-between font-mono text-[10px] tracking-widest text-[#9A9A9A]/85 uppercase transition-colors group-hover:text-[#FF7425]">
+                    <span className="inline-flex items-center gap-1.5">
+                      <span
+                        aria-hidden="true"
+                        className="h-1.5 w-1.5 rounded-full bg-[#FF7425]"
+                      />
+                      <span>TAP CARD FOR LIVE STATS</span>
+                    </span>
+                    <span aria-hidden="true">&#8635;</span>
+                  </div>
+                }
+                actionControl={
+                  <a
+                    href={card.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    tabIndex={isFlipped ? -1 : 0}
+                    data-cursor="hover"
+                    onClick={e => e.stopPropagation()}
+                    className={ctaButtonClass}
+                  >
+                    <span>{card.ctaLabel}</span>
+                    <span
+                      aria-hidden="true"
+                      className="inline-block transition-transform duration-200 motion-safe:group-hover/btn:translate-x-1 motion-reduce:transition-none"
+                    >
+                      &rarr;
+                    </span>
+                  </a>
+                }
+                utilityControl={
+                  <a
+                    href={card.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    tabIndex={isFlipped ? -1 : 0}
+                    data-cursor="hover"
+                    aria-label="Open GitHub profile in new tab"
+                    onClick={e => e.stopPropagation()}
+                    className="group/gh shrink-0 rounded p-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF7425]"
+                  >
+                  <ExternalLinkIcon className="group-hover/gh:text-[#FF7425] motion-safe:group-hover/gh:translate-x-0.5 motion-safe:group-hover/gh:-translate-y-0.5" />
+                  </a>
+                }
+              />
+              </div>
+            </SpotlightCard>
+          </BorderGlow>
+        </div>
+
+        {/* Back Face (Live Repos + Contribution Heatmap) */}
+        <div
+          aria-hidden={!isFlipped}
+          className={`absolute inset-0 h-full overflow-visible [backface-visibility:hidden] [transform:rotateY(180deg)] motion-reduce:[transform:none] ${isFlipped
+            ? 'pointer-events-auto'
+            : 'pointer-events-none motion-reduce:hidden'
+            }`}
+        >
+          <BorderGlow
+            {...CONTACT_GLOW_PROPS}
+            className={FLIP_BORDER_GLOW_CLASS}
+          >
+            <SpotlightCard
+              {...SPOTLIGHT_PROPS}
+              className="h-full !rounded-[15px] !p-0"
+            >
+              <div
+                role="button"
+                tabIndex={isFlipped ? 0 : -1}
+                aria-label="GitHub live stats. Tap or press Escape to flip back."
+                data-cursor="hover"
+                onClick={() => handleFlipToggle(false)}
+                onKeyDown={handleCardKeyDown}
+                className="flex h-full cursor-pointer flex-col justify-between rounded-[15px] p-5 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#FF7425] sm:p-6"
+              >
+              {/* Top Row */}
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex min-w-0 items-center gap-2 font-mono text-[10px] tracking-widest uppercase">
+                  <span
+                    aria-hidden="true"
+                    className="h-2 w-2 shrink-0 animate-pulse rounded-full bg-[#FF7425] motion-reduce:animate-none"
+                  />
+                  <span className="shrink-0 font-semibold text-[#FF7425]">
+                    LIVE GITHUB
+                  </span>
+                  <span className="shrink-0 rounded-full border border-white/10 bg-white/[0.04] px-2 py-0.5 text-[9.5px] font-medium whitespace-nowrap text-white/85">
+                    {reposLabel}
+                  </span>
+                </div>
+
+                <button
+                  type="button"
+                  tabIndex={isFlipped ? 0 : -1}
+                  data-cursor="hover"
+                  aria-label="Flip back to GitHub card front"
+                  onClick={e => {
+                    e.stopPropagation();
+                    handleFlipToggle(false);
+                  }}
+                  className="inline-flex shrink-0 cursor-pointer items-center gap-1 rounded-full border border-white/15 bg-white/[0.04] px-2.5 py-0.5 font-mono text-[10px] text-white/80 transition-colors hover:border-[#FF7425] hover:text-[#FF7425] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF7425]"
+                >
+                  <span aria-hidden="true">&#8634;</span>
+                  <span>Back</span>
+                </button>
+              </div>
+
+              {/* Compact 18-Week Contribution Heatmap */}
+              <div className="my-1.5 rounded-xl border border-white/10 bg-white/[0.02] px-2.5 py-2">
+                <div
+                  role="img"
+                  aria-label={`Recent GitHub contributions heatmap for @${username}`}
+                  className="grid grid-flow-col grid-rows-7 gap-[2px]"
+                >
+                  {heatmapCells.map(cell => (
+                    <span
+                      key={cell.key}
+                      title={
+                        cell.date
+                          ? `${cell.count} contribution${cell.count === 1 ? '' : 's'} on ${cell.date}`
+                          : undefined
+                      }
+                      className={`h-[5px] w-full rounded-[2px] sm:h-[6px] ${isLoading
+                        ? 'animate-pulse bg-white/[0.07] motion-reduce:animate-none'
+                        : HEATMAP_LEVEL_CLASSES[cell.level] ??
+                        HEATMAP_LEVEL_CLASSES[0]
+                        }`}
+                    />
+                  ))}
+                </div>
+              </div>
+
+              {/* Bottom Action Row */}
+              <div className="flex items-center justify-between gap-3">
+                <a
+                  href={card.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  tabIndex={isFlipped ? 0 : -1}
+                  data-cursor="hover"
+                  onClick={e => e.stopPropagation()}
+                  className={ctaButtonClass}
+                >
+                  <span>Visit GitHub</span>
+                  <span
+                    aria-hidden="true"
+                    className="inline-block transition-transform duration-200 motion-safe:group-hover/btn:translate-x-1 motion-reduce:transition-none"
+                  >
+                    &rarr;
+                  </span>
+                </a>
+
+                <span className="font-mono text-[10px] tracking-widest whitespace-nowrap text-[#9A9A9A]/80 uppercase">
+                  {yearlyLabel}
+                </span>
+              </div>
+              </div>
+            </SpotlightCard>
+          </BorderGlow>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function EmailContactCard({
+  card,
+  icon,
+  email,
+  copied,
+  onCopyEmail,
+  glowProps,
+  glowCardClass,
+  ctaButtonClass,
+}) {
+  return (
+    <BorderGlow {...glowProps} className={glowCardClass}>
+      <div
+        onClick={onCopyEmail}
+        className="flex h-full cursor-pointer flex-col justify-between p-5 sm:p-6"
+      >
+        <ContactCardInner
+          card={card}
+          icon={icon}
+          highlighted={copied}
+          actionControl={
+            <div className="flex flex-wrap items-center gap-2.5 md:gap-2 lg:gap-2.5">
+              <a
+                href={`mailto:${email}`}
+                onClick={e => e.stopPropagation()}
+                data-cursor="hover"
+                className={`${ctaButtonClass} group/send whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF7425] md:px-3.5 md:text-xs lg:px-5 lg:text-sm`}
+              >
+                <span>Send Email</span>
+                <svg
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.6"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className="h-3.5 w-3.5 transition-transform duration-200 motion-safe:group-hover/send:translate-x-0.5 motion-safe:group-hover/send:-translate-y-0.5 motion-reduce:transition-none"
+                  aria-hidden="true"
+                >
+                  <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" />
+                </svg>
+              </a>
+
+              <button
+                type="button"
+                data-cursor="hover"
+                aria-live="polite"
+                onClick={e => {
+                  e.stopPropagation();
+                  onCopyEmail();
+                }}
+                className={`inline-flex cursor-pointer items-center gap-2 rounded-xl border px-4 py-2.5 text-xs font-semibold tracking-wide whitespace-nowrap transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF7425] sm:text-sm md:px-3 md:text-xs lg:px-4 lg:text-sm motion-safe:active:scale-95 motion-reduce:transition-none ${copied
+                  ? 'border-[#FF7425] bg-[#FF7425]/15 text-[#FF7425] motion-safe:scale-105'
+                  : 'border-white/15 bg-white/[0.04] text-white hover:border-[#FF7425] hover:text-[#FF7425]'
+                  }`}
+              >
+                <span>
+                  {copied ? (card.copiedLabel ?? 'Copied ✓') : card.ctaLabel}
+                </span>
+              </button>
+            </div>
+          }
+          utilityControl={
+            <a
+              href={`mailto:${email}`}
+              onClick={e => e.stopPropagation()}
+              data-cursor="hover"
+              aria-label="Open mail client"
+              className="group/mail shrink-0 rounded p-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF7425]"
+            >
+              <ExternalLinkIcon className="group-hover/mail:text-[#FF7425] motion-safe:group-hover/mail:translate-x-0.5 motion-safe:group-hover/mail:-translate-y-0.5" />
+            </a>
+          }
+        />
+      </div>
+    </BorderGlow>
+  );
+}
+
+function StandardContactCard({
+  card,
+  icon,
+  glowProps,
+  glowCardClass,
+  ctaButtonClass,
+}) {
+  return (
+    <BorderGlow {...glowProps} className={glowCardClass}>
+      <a
+        href={card.href}
+        target="_blank"
+        rel="noopener noreferrer"
+        data-cursor="hover"
+        className="flex h-full flex-col justify-between rounded-[15px] p-5 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#FF7425] sm:p-6"
+      >
+        <ContactCardInner
+          card={card}
+          icon={icon}
+          actionControl={
+            <span data-cursor="hover" className={ctaButtonClass}>
+              <span>{card.ctaLabel}</span>
+              <span
+                aria-hidden="true"
+                className="inline-block transition-transform duration-200 motion-safe:group-hover/btn:translate-x-1 motion-safe:group-hover:translate-x-1 motion-reduce:transition-none"
+              >
+                &rarr;
+              </span>
+            </span>
+          }
+          utilityControl={<ExternalLinkIcon className="shrink-0" />}
+        />
+      </a>
+    </BorderGlow>
   );
 }
 
@@ -272,20 +987,55 @@ export default function Contact({ profile }) {
   const glowCardClass =
     'group h-full transition-transform duration-300 ease-out motion-safe:hover:-translate-y-1.5 motion-safe:active:scale-[0.985] motion-reduce:transition-none';
 
-  const glowProps = {
-    backgroundColor: '#0E0E0E',
-    borderRadius: 16,
-    glowColor: '22 100% 57%',
-    colors: ['#FF7425', '#FFB36B', '#FF5500'],
-    glowRadius: 32,
-    glowIntensity: 0.85,
-    coneSpread: 25,
-    edgeSensitivity: 28,
-    fillOpacity: 0.35,
-  };
+  const glowProps = CONTACT_GLOW_PROPS;
 
   const ctaButtonClass =
     'group/btn inline-flex items-center gap-2 rounded-xl bg-[#FF7425] px-5 py-2.5 text-xs font-semibold tracking-wide text-black shadow-[0_6px_20px_rgba(255,116,37,0.22)] transition-all duration-200 hover:bg-[#ff8540] hover:shadow-[0_8px_28px_rgba(255,116,37,0.38)] motion-safe:active:scale-95 motion-reduce:transition-none sm:text-sm';
+
+  const getCardIcon = card => CARD_ICONS[card.id] ?? <MailMark />;
+
+  const renderLeetCodeCard = card => (
+    <LeetCodeFlipCard
+      key={card.id}
+      card={card}
+      icon={getCardIcon(card)}
+      ctaButtonClass={ctaButtonClass}
+    />
+  );
+
+  const renderGitHubCard = card => (
+    <GitHubFlipCard
+      key={card.id}
+      card={card}
+      icon={getCardIcon(card)}
+      ctaButtonClass={ctaButtonClass}
+    />
+  );
+
+  const renderEmailCard = card => (
+    <EmailContactCard
+      key={card.id}
+      card={card}
+      icon={getCardIcon(card)}
+      email={email}
+      copied={copied}
+      onCopyEmail={handleCopyEmail}
+      glowProps={glowProps}
+      glowCardClass={glowCardClass}
+      ctaButtonClass={ctaButtonClass}
+    />
+  );
+
+  const renderStandardCard = card => (
+    <StandardContactCard
+      key={card.id}
+      card={card}
+      icon={getCardIcon(card)}
+      glowProps={glowProps}
+      glowCardClass={glowCardClass}
+      ctaButtonClass={ctaButtonClass}
+    />
+  );
 
   return (
     <footer id="contact" className="relative z-10">
@@ -307,120 +1057,10 @@ export default function Contact({ profile }) {
         {/* Compact Contact Cards Grid with Pointer-Tracking BorderGlow */}
         <div className="mt-12 grid grid-cols-1 gap-5 overflow-visible md:grid-cols-2 lg:grid-cols-3">
           {cards.map(card => {
-            const icon = CARD_ICONS[card.id] ?? <MailMark />;
-
-            if (card.type === 'email') {
-              return (
-                <BorderGlow
-                  key={card.id}
-                  {...glowProps}
-                  className={glowCardClass}
-                >
-                  <div
-                    onClick={handleCopyEmail}
-                    className="flex h-full cursor-pointer flex-col justify-between p-5 sm:p-6"
-                  >
-                    <ContactCardInner
-                      card={card}
-                      icon={icon}
-                      highlighted={copied}
-                      actionControl={
-                        <div className="flex flex-wrap items-center gap-2.5 md:gap-2 lg:gap-2.5">
-                          <a
-                            href={`mailto:${email}`}
-                            onClick={e => e.stopPropagation()}
-                            data-cursor="hover"
-                            className={`${ctaButtonClass} group/send whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF7425] md:px-3.5 md:text-xs lg:px-5 lg:text-sm`}
-                          >
-                            <span>Send Email</span>
-                            <svg
-                              viewBox="0 0 16 16"
-                              fill="none"
-                              stroke="currentColor"
-                              strokeWidth="1.6"
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                              className="h-3.5 w-3.5 transition-transform duration-200 motion-safe:group-hover/send:translate-x-0.5 motion-safe:group-hover/send:-translate-y-0.5 motion-reduce:transition-none"
-                              aria-hidden="true"
-                            >
-                              <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" />
-                            </svg>
-                          </a>
-
-                          <button
-                            type="button"
-                            data-cursor="hover"
-                            aria-live="polite"
-                            onClick={e => {
-                              e.stopPropagation();
-                              handleCopyEmail();
-                            }}
-                            className={`inline-flex cursor-pointer items-center gap-2 rounded-xl border px-4 py-2.5 text-xs font-semibold tracking-wide whitespace-nowrap transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF7425] sm:text-sm md:px-3 md:text-xs lg:px-4 lg:text-sm motion-safe:active:scale-95 motion-reduce:transition-none ${
-                              copied
-                                ? 'border-[#FF7425] bg-[#FF7425]/15 text-[#FF7425] motion-safe:scale-105'
-                                : 'border-white/15 bg-white/[0.04] text-white hover:border-[#FF7425] hover:text-[#FF7425]'
-                            }`}
-                          >
-                            <span>
-                              {copied
-                                ? (card.copiedLabel ?? 'Copied ✓')
-                                : card.ctaLabel}
-                            </span>
-                          </button>
-                        </div>
-                      }
-                      utilityControl={
-                        <a
-                          href={`mailto:${email}`}
-                          onClick={e => e.stopPropagation()}
-                          data-cursor="hover"
-                          aria-label="Open mail client"
-                          className="group/mail shrink-0 rounded p-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF7425]"
-                        >
-                          <ExternalLinkIcon className="group-hover/mail:text-[#FF7425] motion-safe:group-hover/mail:translate-x-0.5 motion-safe:group-hover/mail:-translate-y-0.5" />
-                        </a>
-                      }
-                    />
-                  </div>
-                </BorderGlow>
-              );
-            }
-
-            return (
-              <BorderGlow
-                key={card.id}
-                {...glowProps}
-                className={glowCardClass}
-              >
-                <a
-                  href={card.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  data-cursor="hover"
-                  className="flex h-full flex-col justify-between rounded-[15px] p-5 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#FF7425] sm:p-6"
-                >
-                  <ContactCardInner
-                    card={card}
-                    icon={icon}
-                    actionControl={
-                      <span
-                        data-cursor="hover"
-                        className={ctaButtonClass}
-                      >
-                        <span>{card.ctaLabel}</span>
-                        <span
-                          aria-hidden="true"
-                          className="inline-block transition-transform duration-200 motion-safe:group-hover/btn:translate-x-1 motion-safe:group-hover:translate-x-1 motion-reduce:transition-none"
-                        >
-                          &rarr;
-                        </span>
-                      </span>
-                    }
-                    utilityControl={<ExternalLinkIcon className="shrink-0" />}
-                  />
-                </a>
-              </BorderGlow>
-            );
+            if (card.id === 'leetcode') return renderLeetCodeCard(card);
+            if (card.id === 'github') return renderGitHubCard(card);
+            if (card.type === 'email') return renderEmailCard(card);
+            return renderStandardCard(card);
           })}
         </div>
 

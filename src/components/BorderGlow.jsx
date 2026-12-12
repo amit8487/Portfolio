@@ -80,6 +80,7 @@ const BorderGlow = ({
   animated = false,
   colors = ['#c084fc', '#f472b6', '#38bdf8'],
   fillOpacity = 0.5,
+  mirroredX = false,
 }) => {
   const cardRef = useRef(null);
 
@@ -115,7 +116,7 @@ const BorderGlow = ({
     if (!card) return;
 
     const rect = card.getBoundingClientRect();
-    const x = e.clientX - rect.left;
+    const x = mirroredX ? rect.right - e.clientX : e.clientX - rect.left;
     const y = e.clientY - rect.top;
 
     const edge = getEdgeProximity(card, x, y);
@@ -123,7 +124,7 @@ const BorderGlow = ({
 
     card.style.setProperty('--edge-proximity', `${(edge * 100).toFixed(3)}`);
     card.style.setProperty('--cursor-angle', `${angle.toFixed(3)}deg`);
-  }, [getEdgeProximity, getCursorAngle]);
+  }, [getEdgeProximity, getCursorAngle, mirroredX]);
 
   useEffect(() => {
     if (!animated || !cardRef.current) return;

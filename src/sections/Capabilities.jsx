@@ -187,11 +187,10 @@ export default function Capabilities({ capabilities = [] }) {
             <div
               aria-hidden="true"
               style={{ top: `${previewTop}px` }}
-              className={`pointer-events-none absolute right-16 z-20 hidden w-64 rotate-[-4deg] border border-[#FF7425]/50 bg-[#111111] p-5 shadow-2xl transition-all duration-300 ease-out lg:block ${
-                hoveredId
-                  ? 'translate-y-0 scale-100 opacity-100'
-                  : 'translate-y-2 scale-95 opacity-0'
-              }`}
+              className={`pointer-events-none absolute right-16 z-20 hidden w-64 rotate-[-4deg] border border-[#FF7425]/50 bg-[#111111] p-5 shadow-2xl transition-all duration-300 ease-out lg:block ${hoveredId
+                ? 'translate-y-0 scale-100 opacity-100'
+                : 'translate-y-2 scale-95 opacity-0'
+                }`}
             >
               {previewItem.previewImage ? (
                 <img

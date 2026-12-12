@@ -308,101 +308,100 @@ export default function Projects({ projects = [], githubUrl }) {
               onClick={e => handleOpenProject(project, e)}
               data-cursor="hover"
               aria-label={`Inspect ${project.title}`}
-              className={`group relative flex aspect-[3/4] cursor-pointer flex-col justify-between overflow-hidden bg-[#0E0E0E] p-6 text-left transition-opacity duration-300 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#FF7425] ${
-                isDimmed ? 'opacity-25' : 'opacity-100'
-              }`}
+              className={`group relative flex aspect-[3/4] cursor-pointer flex-col justify-between overflow-hidden bg-[#0E0E0E] p-6 text-left transition-opacity duration-300 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#FF7425] ${isDimmed ? 'opacity-25' : 'opacity-100'
+                }`}
             >
-            {/* Visual Layer */}
-            {project.imageUrl ? (
-              <>
-                <img
-                  src={project.imageUrl}
-                  alt={project.title}
-                  className="absolute inset-0 h-full w-full object-cover grayscale transition-all duration-500 group-hover:scale-105 group-hover:grayscale-0"
-                />
+              {/* Visual Layer */}
+              {project.imageUrl ? (
+                <>
+                  <img
+                    src={project.imageUrl}
+                    alt={project.title}
+                    className="absolute inset-0 h-full w-full object-cover grayscale transition-all duration-500 group-hover:scale-105 group-hover:grayscale-0"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-black/55"
+                  />
+                </>
+              ) : (
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-black/55"
-                />
-              </>
-            ) : (
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 overflow-hidden bg-[#0E0E0E]"
-              >
-                {/* Faint architectural grid */}
-                <div
-                  className="absolute inset-0"
-                  style={{
-                    backgroundImage:
-                      'linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px)',
-                    backgroundSize: '36px 36px',
-                  }}
-                />
-                {/* Subtle #FF7425 radial glow on hover */}
-                <div
-                  className="absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
-                  style={{
-                    background:
-                      'radial-gradient(circle at 50% 42%, rgba(255, 116, 37, 0.16) 0%, rgba(255, 116, 37, 0.04) 45%, transparent 72%)',
-                  }}
-                />
-                {/* Oversized low-opacity index numeral aligned consistently across all 3 cards */}
-                <div className="pointer-events-none absolute inset-x-0 top-[46%] flex -translate-y-1/2 justify-center">
-                  <span className="font-display text-[9rem] leading-none font-extrabold tracking-tighter text-white/[0.045] transition-colors duration-500 select-none group-hover:text-[#FF7425]/15 md:text-[10rem]">
-                    {project.index}
-                  </span>
+                  className="pointer-events-none absolute inset-0 overflow-hidden bg-[#0E0E0E]"
+                >
+                  {/* Faint architectural grid */}
+                  <div
+                    className="absolute inset-0"
+                    style={{
+                      backgroundImage:
+                        'linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px)',
+                      backgroundSize: '36px 36px',
+                    }}
+                  />
+                  {/* Subtle #FF7425 radial glow on hover */}
+                  <div
+                    className="absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+                    style={{
+                      background:
+                        'radial-gradient(circle at 50% 42%, rgba(255, 116, 37, 0.16) 0%, rgba(255, 116, 37, 0.04) 45%, transparent 72%)',
+                    }}
+                  />
+                  {/* Oversized low-opacity index numeral aligned consistently across all 3 cards */}
+                  <div className="pointer-events-none absolute inset-x-0 top-[46%] flex -translate-y-1/2 justify-center">
+                    <span className="font-display text-[9rem] leading-none font-extrabold tracking-tighter text-white/[0.045] transition-colors duration-500 select-none group-hover:text-[#FF7425]/15 md:text-[10rem]">
+                      {project.index}
+                    </span>
+                  </div>
+                </div>
+              )}
+
+              {/* Top Row: Index & Category */}
+              <div className="relative z-10 flex w-full shrink-0 items-center justify-between gap-2">
+                <span className="font-mono text-xs text-[#9A9A9A]">
+                  {project.index}
+                </span>
+                <span className="border border-white/15 bg-black/70 px-2.5 py-1 font-mono text-[10px] tracking-widest text-white uppercase">
+                  {project.category ?? 'SYSTEMS'}
+                </span>
+              </div>
+
+              {/* Floating Logo Centered Over Background Watermark (no box/border) */}
+              {project.logoUrl && (
+                <div className="pointer-events-none absolute inset-x-0 top-[38%] z-10 flex -translate-y-1/2 justify-center sm:top-[40%]">
+                  <img
+                    src={project.logoUrl}
+                    alt={`${project.title} icon`}
+                    className="relative z-10 h-24 w-24 object-contain transition-all duration-300 ease-out select-none group-hover:-translate-y-1 group-hover:scale-110 group-hover:drop-shadow-[0_0_24px_rgba(255,116,37,0.35)] sm:h-28 sm:w-28 lg:h-20 lg:w-20 xl:h-28 xl:w-28"
+                  />
+                </div>
+              )}
+
+              {/* Bottom Slide-Up Hover Panel */}
+              <div className="relative z-10 w-full shrink-0 border border-white/10 bg-black/85 p-5 backdrop-blur-sm transition-all duration-300 group-hover:border-[#FF7425]/60 md:translate-y-4 md:opacity-90 md:group-hover:translate-y-0 md:group-hover:opacity-100">
+                <h3 className="font-display text-lg font-extrabold tracking-tight text-white uppercase">
+                  {project.title}
+                </h3>
+
+                <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-[#9A9A9A]">
+                  {project.summary ?? project.problemSolved}
+                </p>
+
+                <div className="mt-3 flex flex-wrap gap-1.5">
+                  {(project.stack ?? []).slice(0, 3).map(tech => (
+                    <span
+                      key={tech}
+                      className="border border-white/10 bg-[#0E0E0E] px-2 py-0.5 font-mono text-[10px] text-white/80"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+
+                <div className="mt-4 font-mono text-[11px] font-semibold tracking-widest text-[#FF7425] uppercase">
+                  INSPECT SYSTEM &#8599;
                 </div>
               </div>
-            )}
-
-            {/* Top Row: Index & Category */}
-            <div className="relative z-10 flex w-full shrink-0 items-center justify-between gap-2">
-              <span className="font-mono text-xs text-[#9A9A9A]">
-                {project.index}
-              </span>
-              <span className="border border-white/15 bg-black/70 px-2.5 py-1 font-mono text-[10px] tracking-widest text-white uppercase">
-                {project.category ?? 'SYSTEMS'}
-              </span>
-            </div>
-
-            {/* Floating Logo Centered Over Background Watermark (no box/border) */}
-            {project.logoUrl && (
-              <div className="pointer-events-none absolute inset-x-0 top-[38%] z-10 flex -translate-y-1/2 justify-center sm:top-[40%]">
-                <img
-                  src={project.logoUrl}
-                  alt={`${project.title} icon`}
-                  className="relative z-10 h-24 w-24 object-contain transition-all duration-300 ease-out select-none group-hover:-translate-y-1 group-hover:scale-110 group-hover:drop-shadow-[0_0_24px_rgba(255,116,37,0.35)] sm:h-28 sm:w-28 lg:h-20 lg:w-20 xl:h-28 xl:w-28"
-                />
-              </div>
-            )}
-
-            {/* Bottom Slide-Up Hover Panel */}
-            <div className="relative z-10 w-full shrink-0 border border-white/10 bg-black/85 p-5 backdrop-blur-sm transition-all duration-300 group-hover:border-[#FF7425]/60 md:translate-y-4 md:opacity-90 md:group-hover:translate-y-0 md:group-hover:opacity-100">
-              <h3 className="font-display text-lg font-extrabold tracking-tight text-white uppercase">
-                {project.title}
-              </h3>
-
-              <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-[#9A9A9A]">
-                {project.summary ?? project.problemSolved}
-              </p>
-
-              <div className="mt-3 flex flex-wrap gap-1.5">
-                {(project.stack ?? []).slice(0, 3).map(tech => (
-                  <span
-                    key={tech}
-                    className="border border-white/10 bg-[#0E0E0E] px-2 py-0.5 font-mono text-[10px] text-white/80"
-                  >
-                    {tech}
-                  </span>
-                ))}
-              </div>
-
-              <div className="mt-4 font-mono text-[11px] font-semibold tracking-widest text-[#FF7425] uppercase">
-                INSPECT SYSTEM &#8599;
-              </div>
-            </div>
-          </button>
+            </button>
           );
         })}
 
@@ -439,163 +438,162 @@ export default function Projects({ projects = [], githubUrl }) {
             aria-labelledby="brick4-modal-title"
             className="fixed inset-0 z-50 flex items-center justify-center p-4"
           >
-          <div
-            ref={backdropRef}
-            aria-hidden="true"
-            onClick={handleClose}
-            className="absolute inset-0 bg-black/80 backdrop-blur-sm"
-          />
-
-          <div
-            ref={modalCardRef}
-            data-lenis-prevent
-            onClick={e => e.stopPropagation()}
-            className="relative z-10 flex max-h-[85vh] w-full max-w-2xl flex-col overflow-hidden border border-white/15 bg-[#0E0E0E] will-change-transform"
-          >
             <div
-              ref={contentRef}
-              className="flex max-h-[calc(85vh-2px)] min-h-0 flex-col"
+              ref={backdropRef}
+              aria-hidden="true"
+              onClick={handleClose}
+              className="absolute inset-0 bg-black/80 backdrop-blur-sm"
+            />
+
+            <div
+              ref={modalCardRef}
+              data-lenis-prevent
+              onClick={e => e.stopPropagation()}
+              className="relative z-10 flex max-h-[85vh] w-full max-w-2xl flex-col overflow-hidden border border-white/15 bg-[#0E0E0E] will-change-transform"
             >
-              {/* Non-scrolling Top Bar: Category + Pinned Close Button */}
-              <div className="flex shrink-0 items-center justify-between gap-4 bg-[#0E0E0E] px-5 pt-5 pb-3 sm:px-8 sm:pt-7">
-                <div className="inline-flex min-w-0 items-center gap-2 font-mono text-xs tracking-widest text-[#FF7425] uppercase">
-                  <span className="shrink-0">{selectedProject.index}</span>
-                  <span className="shrink-0">//</span>
-                  <span className="truncate">
-                    {selectedProject.category ?? 'SYSTEMS'}
-                  </span>
-                </div>
-
-                <button
-                  type="button"
-                  onClick={handleClose}
-                  data-cursor="hover"
-                  aria-label="Close project modal"
-                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/20 text-white transition-colors hover:border-[#FF7425] hover:text-[#FF7425] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF7425]"
-                >
-                  <svg
-                    viewBox="0 0 16 16"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.5"
-                    className="h-4 w-4"
-                    aria-hidden="true"
-                  >
-                    <path d="M4 4L12 12M12 4L4 12" strokeLinecap="round" />
-                  </svg>
-                </button>
-              </div>
-
-              {/* Scrollable Body Container */}
               <div
-                data-lenis-prevent
-                className={`min-h-0 flex-1 overflow-x-hidden px-5 pb-6 sm:px-8 sm:pb-8 ${
-                  isModalScrollable ? 'overflow-y-auto' : 'overflow-y-hidden'
-                }`}
+                ref={contentRef}
+                className="flex max-h-[calc(85vh-2px)] min-h-0 flex-col"
               >
-                <div className="flex items-center gap-3 border-b border-white/10 pb-5">
-                  {selectedProject.logoUrl && (
-                    <img
-                      src={selectedProject.logoUrl}
-                      alt=""
-                      aria-hidden="true"
-                      className="h-8 w-8 shrink-0 rounded-lg border border-white/10 bg-black/50 object-contain p-1"
-                    />
-                  )}
-                  <h3
-                    id="brick4-modal-title"
-                    className="font-display min-w-0 flex-1 text-[clamp(1.35rem,6vw,2.25rem)] leading-[1.1] font-extrabold tracking-tight break-words text-white uppercase"
+                {/* Non-scrolling Top Bar: Category + Pinned Close Button */}
+                <div className="flex shrink-0 items-center justify-between gap-4 bg-[#0E0E0E] px-5 pt-5 pb-3 sm:px-8 sm:pt-7">
+                  <div className="inline-flex min-w-0 items-center gap-2 font-mono text-xs tracking-widest text-[#FF7425] uppercase">
+                    <span className="shrink-0">{selectedProject.index}</span>
+                    <span className="shrink-0">//</span>
+                    <span className="truncate">
+                      {selectedProject.category ?? 'SYSTEMS'}
+                    </span>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={handleClose}
+                    data-cursor="hover"
+                    aria-label="Close project modal"
+                    className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/20 text-white transition-colors hover:border-[#FF7425] hover:text-[#FF7425] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF7425]"
                   >
-                    {selectedProject.title}
-                  </h3>
+                    <svg
+                      viewBox="0 0 16 16"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.5"
+                      className="h-4 w-4"
+                      aria-hidden="true"
+                    >
+                      <path d="M4 4L12 12M12 4L4 12" strokeLinecap="round" />
+                    </svg>
+                  </button>
                 </div>
 
-                <div className="mt-6 space-y-6">
-                  <div>
-                    <h4 className="font-mono text-xs tracking-widest text-[#9A9A9A] uppercase">
-                      Problem Solved
-                    </h4>
-                    <p className="mt-2 text-sm leading-relaxed text-white/90">
-                      {selectedProject.problemSolved}
-                    </p>
-                  </div>
-
-                  <div>
-                    <h4 className="font-mono text-xs tracking-widest text-[#9A9A9A] uppercase">
-                      Architecture &amp; Highlights
-                    </h4>
-                    {selectedProject.architecture && (
-                      <p className="mt-2 text-sm leading-relaxed text-[#9A9A9A]">
-                        {selectedProject.architecture}
-                      </p>
+                {/* Scrollable Body Container */}
+                <div
+                  data-lenis-prevent
+                  className={`min-h-0 flex-1 overflow-x-hidden px-5 pb-6 sm:px-8 sm:pb-8 ${isModalScrollable ? 'overflow-y-auto' : 'overflow-y-hidden'
+                    }`}
+                >
+                  <div className="flex items-center gap-3 border-b border-white/10 pb-5">
+                    {selectedProject.logoUrl && (
+                      <img
+                        src={selectedProject.logoUrl}
+                        alt=""
+                        aria-hidden="true"
+                        className="h-8 w-8 shrink-0 rounded-lg border border-white/10 bg-black/50 object-contain p-1"
+                      />
                     )}
-                    <ul className="mt-3 space-y-2.5">
-                      {(selectedProject.highlights ?? []).slice(0, 3).map(bullet => (
-                        <li
-                          key={bullet}
-                          className="flex items-start gap-2.5 text-sm leading-relaxed text-white/85"
-                        >
-                          <span
-                            aria-hidden="true"
-                            className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#FF7425]"
-                          />
-                          <span>{bullet}</span>
-                        </li>
-                      ))}
-                    </ul>
+                    <h3
+                      id="brick4-modal-title"
+                      className="font-display min-w-0 flex-1 text-[clamp(1.35rem,6vw,2.25rem)] leading-[1.1] font-extrabold tracking-tight break-words text-white uppercase"
+                    >
+                      {selectedProject.title}
+                    </h3>
                   </div>
 
-                  <div>
-                    <h4 className="font-mono text-xs tracking-widest text-[#9A9A9A] uppercase">
-                      Tech Stack
-                    </h4>
-                    <div className="mt-3 flex flex-wrap gap-2">
-                      {(selectedProject.stack ?? []).map(tech => (
-                        <span
-                          key={tech}
-                          className="border border-white/15 bg-black px-3 py-1 font-mono text-xs text-white"
-                        >
-                          {tech}
-                        </span>
-                      ))}
+                  <div className="mt-6 space-y-6">
+                    <div>
+                      <h4 className="font-mono text-xs tracking-widest text-[#9A9A9A] uppercase">
+                        Problem Solved
+                      </h4>
+                      <p className="mt-2 text-sm leading-relaxed text-white/90">
+                        {selectedProject.problemSolved}
+                      </p>
+                    </div>
+
+                    <div>
+                      <h4 className="font-mono text-xs tracking-widest text-[#9A9A9A] uppercase">
+                        Architecture &amp; Highlights
+                      </h4>
+                      {selectedProject.architecture && (
+                        <p className="mt-2 text-sm leading-relaxed text-[#9A9A9A]">
+                          {selectedProject.architecture}
+                        </p>
+                      )}
+                      <ul className="mt-3 space-y-2.5">
+                        {(selectedProject.highlights ?? []).slice(0, 3).map(bullet => (
+                          <li
+                            key={bullet}
+                            className="flex items-start gap-2.5 text-sm leading-relaxed text-white/85"
+                          >
+                            <span
+                              aria-hidden="true"
+                              className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#FF7425]"
+                            />
+                            <span>{bullet}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <div>
+                      <h4 className="font-mono text-xs tracking-widest text-[#9A9A9A] uppercase">
+                        Tech Stack
+                      </h4>
+                      <div className="mt-3 flex flex-wrap gap-2">
+                        {(selectedProject.stack ?? []).map(tech => (
+                          <span
+                            key={tech}
+                            className="border border-white/15 bg-black px-3 py-1 font-mono text-xs text-white"
+                          >
+                            {tech}
+                          </span>
+                        ))}
+                      </div>
                     </div>
                   </div>
-                </div>
 
-                <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-5">
-                  <div className="flex flex-wrap items-center gap-3">
-                    {selectedProject.githubUrl && (
-                      <a
-                        href={selectedProject.githubUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        data-cursor="hover"
-                        className="rounded-full bg-[#FF7425] px-6 py-2.5 text-xs font-semibold tracking-widest text-black uppercase transition-colors hover:bg-white"
-                      >
-                        GitHub Repo &#8599;
-                      </a>
-                    )}
-                    {selectedProject.liveUrl && (
-                      <a
-                        href={selectedProject.liveUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        data-cursor="hover"
-                        className="rounded-full border border-white/25 px-6 py-2.5 text-xs font-semibold tracking-widest text-white uppercase transition-colors hover:border-[#FF7425] hover:text-[#FF7425]"
-                      >
-                        Live Demo &#8599;
-                      </a>
-                    )}
+                  <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-5">
+                    <div className="flex flex-wrap items-center gap-3">
+                      {selectedProject.githubUrl && (
+                        <a
+                          href={selectedProject.githubUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          data-cursor="hover"
+                          className="rounded-full bg-[#FF7425] px-6 py-2.5 text-xs font-semibold tracking-widest text-black uppercase transition-colors hover:bg-white"
+                        >
+                          GitHub Repo &#8599;
+                        </a>
+                      )}
+                      {selectedProject.liveUrl && (
+                        <a
+                          href={selectedProject.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          data-cursor="hover"
+                          className="rounded-full border border-white/25 px-6 py-2.5 text-xs font-semibold tracking-widest text-white uppercase transition-colors hover:border-[#FF7425] hover:text-[#FF7425]"
+                        >
+                          Live Demo &#8599;
+                        </a>
+                      )}
+                    </div>
+
+                    <span className="font-mono text-[11px] text-[#9A9A9A]">
+                      ESC TO CLOSE
+                    </span>
                   </div>
-
-                  <span className="font-mono text-[11px] text-[#9A9A9A]">
-                    ESC TO CLOSE
-                  </span>
                 </div>
               </div>
             </div>
-          </div>
-        </div>,
+          </div>,
           document.body
         )}
     </section>
