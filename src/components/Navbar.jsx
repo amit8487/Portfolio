@@ -129,7 +129,7 @@ const LinkedinIcon = (
   </svg>
 );
 
-const LeetcodeIcon = (
+const SendIcon = (
   <svg
     viewBox="0 0 16 16"
     fill="none"
@@ -139,8 +139,8 @@ const LeetcodeIcon = (
     strokeLinejoin="round"
     className="h-4 w-4"
   >
-    <path d="M9.6 2.6 5.2 7a2.8 2.8 0 0 0 0 4l1.9 1.9a2.8 2.8 0 0 0 4 0l1.1-1.1" />
-    <path d="M7.6 9h5.6" />
+    <path d="M14.2 1.8 7.3 8.7" />
+    <path d="M14.2 1.8 9.8 14.2l-2.5-5.5-5.5-2.5L14.2 1.8Z" />
   </svg>
 );
 
@@ -349,6 +349,10 @@ export default function Navbar({ profile }) {
 
   const branchedItems = useMemo(() => {
     const links = profile?.links ?? {};
+    const rawEmail = profile?.email?.trim() || 'amitpal8487@gmail.com';
+    const mailtoHref = rawEmail.startsWith('mailto:')
+      ? rawEmail
+      : `mailto:${rawEmail}`;
     return [
       {
         label: 'Navigation',
@@ -406,10 +410,10 @@ export default function Navbar({ profile }) {
             href: links.linkedin ?? 'https://linkedin.com/in/amit1608',
           },
           {
-            value: 'leetcode',
-            label: 'LeetCode',
-            icon: LeetcodeIcon,
-            href: links.leetcode ?? 'https://leetcode.com/u/amit8487',
+            value: 'send-mail',
+            label: 'Send Mail',
+            icon: SendIcon,
+            href: mailtoHref,
           },
           {
             value: 'resume',
@@ -425,6 +429,12 @@ export default function Navbar({ profile }) {
   const handleBranchSelect = useCallback(
     (value, item) => {
       if (item?.href) {
+        if (item.href.startsWith('mailto:')) {
+          closeMenu(() => {
+            window.location.href = item.href;
+          });
+          return;
+        }
         window.open(item.href, '_blank', 'noopener,noreferrer');
         closeMenu();
         return;

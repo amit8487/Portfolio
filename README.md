@@ -36,7 +36,7 @@ This repo is the source for my portfolio site.
 - [Tech Stack](#-tech-stack)
 - [Getting Started](#-getting-started)
 - [Project Structure](#-project-structure)
-- [Updating Content](#-updating-content)
+- [Updating Content](#updating-content)
 - [Design System](#-design-system)
 - [Contact](#-contact)
 
@@ -93,6 +93,8 @@ npm run lint      # run Oxlint
 <div align="center">
   <img src="./public/project-structure.svg" alt="Project branch structure" width="820" />
 </div>
+
+<a id="updating-content"></a>
 
 ## ✏️ Updating Content
 

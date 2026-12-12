@@ -174,11 +174,10 @@ function ContactCardInner({
       <div className="flex flex-wrap items-start justify-between gap-2 lg:gap-3">
         <div className="flex min-w-0 items-center gap-3 lg:gap-3.5">
           <span
-            className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border transition-all duration-300 motion-reduce:transition-none sm:h-16 sm:w-16 ${
-              highlighted
-                ? 'border-[#FF7425] bg-[#FF7425] text-black shadow-[0_0_24px_rgba(255,116,37,0.35)] motion-safe:scale-105'
-                : 'border-white/15 bg-[#161616] text-white group-hover:border-[#FF7425] group-hover:bg-[#FF7425] group-hover:text-black group-hover:shadow-[0_0_24px_rgba(255,116,37,0.35)] motion-safe:group-hover:scale-105'
-            }`}
+            className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border transition-all duration-300 motion-reduce:transition-none sm:h-16 sm:w-16 ${highlighted
+              ? 'border-[#FF7425] bg-[#FF7425] text-black shadow-[0_0_24px_rgba(255,116,37,0.35)] motion-safe:scale-105'
+              : 'border-white/15 bg-[#161616] text-white group-hover:border-[#FF7425] group-hover:bg-[#FF7425] group-hover:text-black group-hover:shadow-[0_0_24px_rgba(255,116,37,0.35)] motion-safe:group-hover:scale-105'
+              }`}
           >
             {icon}
           </span>
@@ -326,26 +325,49 @@ export default function Contact({ profile }) {
                       icon={icon}
                       highlighted={copied}
                       actionControl={
-                        <button
-                          type="button"
-                          data-cursor="hover"
-                          aria-live="polite"
-                          onClick={e => {
-                            e.stopPropagation();
-                            handleCopyEmail();
-                          }}
-                          className={`${ctaButtonClass} cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF7425] ${
-                            copied
-                              ? 'bg-[#ff8540] shadow-[0_8px_28px_rgba(255,116,37,0.4)] motion-safe:scale-105'
-                              : ''
-                          }`}
-                        >
-                          <span>
-                            {copied
-                              ? (card.copiedLabel ?? 'Copied ✓')
-                              : card.ctaLabel}
-                          </span>
-                        </button>
+                        <div className="flex flex-wrap items-center gap-2.5 md:gap-2 lg:gap-2.5">
+                          <a
+                            href={`mailto:${email}`}
+                            onClick={e => e.stopPropagation()}
+                            data-cursor="hover"
+                            className={`${ctaButtonClass} group/send whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF7425] md:px-3.5 md:text-xs lg:px-5 lg:text-sm`}
+                          >
+                            <span>Send Email</span>
+                            <svg
+                              viewBox="0 0 16 16"
+                              fill="none"
+                              stroke="currentColor"
+                              strokeWidth="1.6"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              className="h-3.5 w-3.5 transition-transform duration-200 motion-safe:group-hover/send:translate-x-0.5 motion-safe:group-hover/send:-translate-y-0.5 motion-reduce:transition-none"
+                              aria-hidden="true"
+                            >
+                              <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" />
+                            </svg>
+                          </a>
+
+                          <button
+                            type="button"
+                            data-cursor="hover"
+                            aria-live="polite"
+                            onClick={e => {
+                              e.stopPropagation();
+                              handleCopyEmail();
+                            }}
+                            className={`inline-flex cursor-pointer items-center gap-2 rounded-xl border px-4 py-2.5 text-xs font-semibold tracking-wide whitespace-nowrap transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF7425] sm:text-sm md:px-3 md:text-xs lg:px-4 lg:text-sm motion-safe:active:scale-95 motion-reduce:transition-none ${
+                              copied
+                                ? 'border-[#FF7425] bg-[#FF7425]/15 text-[#FF7425] motion-safe:scale-105'
+                                : 'border-white/15 bg-white/[0.04] text-white hover:border-[#FF7425] hover:text-[#FF7425]'
+                            }`}
+                          >
+                            <span>
+                              {copied
+                                ? (card.copiedLabel ?? 'Copied ✓')
+                                : card.ctaLabel}
+                            </span>
+                          </button>
+                        </div>
                       }
                       utilityControl={
                         <a
