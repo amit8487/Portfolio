@@ -11,7 +11,7 @@ export const PROFILE_DATA = {
   stackSummary: ['Python', 'FastAPI', 'C++', 'SQL', 'Redis', 'DSA'],
   positioning:
     'Designing low-latency APIs, deterministic caching layers, and fault-tolerant backend pipelines.',
-  location: 'India (IST / UTC+5:30)',
+  location: 'India',
   availability: 'Open to backend & systems engineering roles',
   email: 'amitpal8487@gmail.com',
   links: {
@@ -128,14 +128,14 @@ export const PROJECTS_DATA = [
     category: 'BACKEND',
     title: 'ShareLabs',
     summary:
-      'No-login file sharing via 6-char codes, QR, and atomic Redis download sessions.',
+      'Secure File Sharing Platform — temporary no-login sharing via 6-char codes or QR.',
     tagline:
-      'No-login file sharing via 6-char codes, QR, and atomic Redis download sessions.',
-    imageUrl: '', // Drop an optional project preview image URL here later
+      'Secure File Sharing Platform — temporary no-login sharing via 6-char codes or QR.',
+    imageUrl: '',
+    logoUrl: '/sharelabs-icon.png',
     problemSolved:
-      'Eliminates account friction and stale storage bloat for temporary document exchanges by combining no-login 6-character/QR sharing with optional bcrypt password protection, strict download limits, and automated cleanup.',
-    architecture:
-      'Async FastAPI + SQLModel backend paired with Redis session tracking and a React + Vite frontend with status-based error handling—built for secure uploads up to 100 MB with chunked streaming.',
+      'Secure File Sharing Platform. Temporary document sharing with no login required. Files are shared via 6-character codes or QR codes, with optional password protection, download limits, and automatic expiry.',
+    architecture: '',
     stack: ['FastAPI', 'Redis', 'SQLModel', 'Python', 'React', 'Vite'],
     metrics: [
       { label: 'Max Upload', value: '100 MB Chunked' },
@@ -143,9 +143,9 @@ export const PROJECTS_DATA = [
       { label: 'Expiry', value: '1–5 Days + TTL' },
     ],
     highlights: [
-      'Built an async REST API (FastAPI, SQLModel) supporting document uploads up to 100 MB shared via 6-character codes or backend-generated QR codes, with optional bcrypt-hashed passwords and 1–5 day expiry.',
-      'Designed Redis-backed download sessions (20-minute TTL, atomic SET NX) so multi-item downloads count once against the 1–5 download limit, alongside MIME validation, UUID-based filenames, and chunked streaming.',
-      'Implemented an hourly background cleanup task to purge expired and download-limit-reached shares along with their uploaded files, integrated with a React + Vite frontend featuring status-based error handling.',
+      'Built an async REST API (FastAPI, SQLModel) for uploads up to 100 MB, with optional bcrypt-hashed passwords and 1–5 day expiry.',
+      'Designed Redis-backed download sessions (20-minute TTL) so multi-file downloads count as one against the download limit.',
+      'Implemented an hourly cleanup task that removes expired and fully-downloaded shares, integrated with a React + Vite frontend.',
     ],
     githubUrl: 'https://github.com/amit8487/ShareLabs',
     liveUrl: null,

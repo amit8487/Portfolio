@@ -347,9 +347,9 @@ export default function Projects({ projects = [], githubUrl }) {
                       'radial-gradient(circle at 50% 42%, rgba(255, 116, 37, 0.16) 0%, rgba(255, 116, 37, 0.04) 45%, transparent 72%)',
                   }}
                 />
-                {/* Oversized low-opacity index numeral */}
-                <div className="flex h-full w-full items-center justify-center">
-                  <span className="font-display text-[9rem] font-extrabold tracking-tighter text-white/[0.04] transition-colors duration-500 select-none group-hover:text-[#FF7425]/15 md:text-[10rem]">
+                {/* Oversized low-opacity index numeral aligned consistently across all 3 cards */}
+                <div className="pointer-events-none absolute inset-x-0 top-[46%] flex -translate-y-1/2 justify-center">
+                  <span className="font-display text-[9rem] leading-none font-extrabold tracking-tighter text-white/[0.045] transition-colors duration-500 select-none group-hover:text-[#FF7425]/15 md:text-[10rem]">
                     {project.index}
                   </span>
                 </div>
@@ -357,7 +357,7 @@ export default function Projects({ projects = [], githubUrl }) {
             )}
 
             {/* Top Row: Index & Category */}
-            <div className="relative z-10 flex w-full items-center justify-between gap-2">
+            <div className="relative z-10 flex w-full shrink-0 items-center justify-between gap-2">
               <span className="font-mono text-xs text-[#9A9A9A]">
                 {project.index}
               </span>
@@ -366,8 +366,19 @@ export default function Projects({ projects = [], githubUrl }) {
               </span>
             </div>
 
+            {/* Floating Logo Centered Over Background Watermark (no box/border) */}
+            {project.logoUrl && (
+              <div className="pointer-events-none absolute inset-x-0 top-[38%] z-10 flex -translate-y-1/2 justify-center sm:top-[40%]">
+                <img
+                  src={project.logoUrl}
+                  alt={`${project.title} icon`}
+                  className="relative z-10 h-24 w-24 object-contain transition-all duration-300 ease-out select-none group-hover:-translate-y-1 group-hover:scale-110 group-hover:drop-shadow-[0_0_24px_rgba(255,116,37,0.35)] sm:h-28 sm:w-28 lg:h-20 lg:w-20 xl:h-28 xl:w-28"
+                />
+              </div>
+            )}
+
             {/* Bottom Slide-Up Hover Panel */}
-            <div className="relative z-10 w-full border border-white/10 bg-black/85 p-5 backdrop-blur-sm transition-all duration-300 group-hover:border-[#FF7425]/60 md:translate-y-4 md:opacity-90 md:group-hover:translate-y-0 md:group-hover:opacity-100">
+            <div className="relative z-10 w-full shrink-0 border border-white/10 bg-black/85 p-5 backdrop-blur-sm transition-all duration-300 group-hover:border-[#FF7425]/60 md:translate-y-4 md:opacity-90 md:group-hover:translate-y-0 md:group-hover:opacity-100">
               <h3 className="font-display text-lg font-extrabold tracking-tight text-white uppercase">
                 {project.title}
               </h3>
@@ -482,12 +493,22 @@ export default function Projects({ projects = [], githubUrl }) {
                   isModalScrollable ? 'overflow-y-auto' : 'overflow-y-hidden'
                 }`}
               >
-                <h3
-                  id="brick4-modal-title"
-                  className="font-display border-b border-white/10 pb-5 text-[clamp(1.35rem,6vw,2.25rem)] leading-[1.1] font-extrabold tracking-tight break-words text-white uppercase"
-                >
-                  {selectedProject.title}
-                </h3>
+                <div className="flex items-center gap-3 border-b border-white/10 pb-5">
+                  {selectedProject.logoUrl && (
+                    <img
+                      src={selectedProject.logoUrl}
+                      alt=""
+                      aria-hidden="true"
+                      className="h-8 w-8 shrink-0 rounded-lg border border-white/10 bg-black/50 object-contain p-1"
+                    />
+                  )}
+                  <h3
+                    id="brick4-modal-title"
+                    className="font-display min-w-0 flex-1 text-[clamp(1.35rem,6vw,2.25rem)] leading-[1.1] font-extrabold tracking-tight break-words text-white uppercase"
+                  >
+                    {selectedProject.title}
+                  </h3>
+                </div>
 
                 <div className="mt-6 space-y-6">
                   <div>
