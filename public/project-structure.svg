@@ -1,0 +1,162 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 590" width="820" height="590" role="img" aria-label="Animated project branch structure of the portfolio" xmlns:c2pa="http://c2pa.org/manifest">
+  <title>Project Branch Structure</title>
+  <defs>
+    <filter id="glow" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="3" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <style>
+    text { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+    .title { fill: #FF7425; font-size: 12px; letter-spacing: 4px; font-weight: 700; }
+    .dir { fill: #ffffff; font-weight: 700; }
+    .file { fill: #a1a1a1; }
+    .note { fill: #5c5c5c; font-size: 11.5px; }
+    .root { fill: #FF7425; font-weight: 700; font-size: 15px; }
+
+    .ln { fill: none; stroke: #FF7425; stroke-width: 1.5; stroke-linecap: round;
+          stroke-dasharray: 1; stroke-dashoffset: 1;
+          animation: draw .45s ease-out forwards; animation-delay: var(--d, 0s); }
+    .trunk { animation-duration: var(--t, 2.5s); animation-timing-function: linear; }
+    @keyframes draw { to { stroke-dashoffset: 0; } }
+
+    .nd { opacity: 0; animation: pop .45s ease-out forwards; animation-delay: var(--d, 0s); }
+    @keyframes pop { from { opacity: 0; transform: translateX(-10px); } to { opacity: 1; transform: translateX(0); } }
+
+    .dot { fill: #FF7425; }
+    .dot-file { fill: #000; stroke: #FF7425; stroke-width: 1.5; }
+
+    .fade { opacity: 0; animation: fadein .8s ease-out forwards; animation-delay: var(--d, 0s); }
+    @keyframes fadein { to { opacity: 1; } }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ln, .nd, .fade { animation: none; opacity: 1; stroke-dashoffset: 0; }
+    }
+  </style>
+
+  <rect width="820" height="590" rx="14" fill="#000000"/>
+  <rect x="0.75" y="0.75" width="818.5" height="588.5" rx="13.5" fill="none" stroke="#1f1f1f" stroke-width="1.5"/>
+
+  <text class="title fade" x="40" y="34" style="--d:0s">PROJECT BRANCH STRUCTURE</text>
+
+  <!-- Root -->
+  <g class="nd" style="--d:0.1s">
+    <circle class="dot" cx="50" cy="66" r="6" filter="url(#glow)"/>
+    <text class="root" x="66" y="71">portfolio/</text>
+  </g>
+
+  <!-- Main trunk -->
+  <path class="ln trunk" pathLength="1" d="M50 72 V548" style="--d:0.2s; --t:3.2s"/>
+
+  <!-- ===== public/ ===== -->
+  <path class="ln" pathLength="1" d="M50 96 H78" style="--d:0.4s"/>
+  <g class="nd" style="--d:0.55s">
+    <circle class="dot" cx="82" cy="96" r="4"/>
+    <text class="dir" x="96" y="101">public/</text>
+  </g>
+  <path class="ln trunk" pathLength="1" d="M112 106 V208" style="--d:0.7s; --t:0.9s"/>
+
+  <path class="ln" pathLength="1" d="M112 124 H138" style="--d:0.85s"/>
+  <g class="nd" style="--d:1s">
+    <circle class="dot-file" cx="142" cy="124" r="3.5"/>
+    <text class="file" x="156" y="129">Amit_Kumar_Resume.pdf</text>
+  </g>
+  <path class="ln" pathLength="1" d="M112 152 H138" style="--d:1s"/>
+  <g class="nd" style="--d:1.15s">
+    <circle class="dot-file" cx="142" cy="152" r="3.5"/>
+    <text class="file" x="156" y="157">favicon.svg</text>
+  </g>
+  <path class="ln" pathLength="1" d="M112 180 H138" style="--d:1.15s"/>
+  <g class="nd" style="--d:1.3s">
+    <circle class="dot-file" cx="142" cy="180" r="3.5"/>
+    <text class="file" x="156" y="185">profile.jpg</text>
+    <text class="note" x="420" y="185">3D badge photo</text>
+  </g>
+  <path class="ln" pathLength="1" d="M112 208 H138" style="--d:1.3s"/>
+  <g class="nd" style="--d:1.45s">
+    <circle class="dot-file" cx="142" cy="208" r="3.5"/>
+    <text class="file" x="156" y="213">sharelabs-icon.png</text>
+    <text class="note" x="420" y="213">ShareLabs card</text>
+  </g>
+
+  <!-- ===== src/ ===== -->
+  <path class="ln" pathLength="1" d="M50 240 H78" style="--d:1.6s"/>
+  <g class="nd" style="--d:1.75s">
+    <circle class="dot" cx="82" cy="240" r="4"/>
+    <text class="dir" x="96" y="245">src/</text>
+  </g>
+  <path class="ln trunk" pathLength="1" d="M112 250 V464" style="--d:1.9s; --t:1.6s"/>
+
+  <path class="ln" pathLength="1" d="M112 268 H138" style="--d:2.05s"/>
+  <g class="nd" style="--d:2.2s">
+    <circle class="dot" cx="142" cy="268" r="3.5"/>
+    <text class="dir" x="156" y="273">components/</text>
+    <text class="note" x="420" y="273">nav, cursor, cards, modal, effects</text>
+  </g>
+  <path class="ln" pathLength="1" d="M112 296 H138" style="--d:2.2s"/>
+  <g class="nd" style="--d:2.35s">
+    <circle class="dot" cx="142" cy="296" r="3.5"/>
+    <text class="dir" x="156" y="301">data/</text>
+    <text class="file" x="206" y="301">portfolio.js</text>
+    <text class="note" x="420" y="301">all profile + project content</text>
+  </g>
+  <path class="ln" pathLength="1" d="M112 324 H138" style="--d:2.35s"/>
+  <g class="nd" style="--d:2.5s">
+    <circle class="dot" cx="142" cy="324" r="3.5"/>
+    <text class="dir" x="156" y="329">sections/</text>
+    <text class="note" x="420" y="329">hero, about, projects, capabilities, contact</text>
+  </g>
+  <path class="ln" pathLength="1" d="M112 352 H138" style="--d:2.5s"/>
+  <g class="nd" style="--d:2.65s">
+    <circle class="dot" cx="142" cy="352" r="3.5"/>
+    <text class="dir" x="156" y="357">services/</text>
+    <text class="file" x="238" y="357">api.js</text>
+    <text class="note" x="420" y="357">async data adapter</text>
+  </g>
+  <path class="ln" pathLength="1" d="M112 380 H138" style="--d:2.65s"/>
+  <g class="nd" style="--d:2.8s">
+    <circle class="dot" cx="142" cy="380" r="3.5"/>
+    <text class="dir" x="156" y="385">utils/</text>
+    <text class="file" x="214" y="385">lanyardBadge.js</text>
+    <text class="note" x="420" y="385">badge canvas artwork</text>
+  </g>
+  <path class="ln" pathLength="1" d="M112 408 H138" style="--d:2.8s"/>
+  <g class="nd" style="--d:2.95s">
+    <circle class="dot-file" cx="142" cy="408" r="3.5"/>
+    <text class="file" x="156" y="413">App.jsx</text>
+  </g>
+  <path class="ln" pathLength="1" d="M112 436 H138" style="--d:2.95s"/>
+  <g class="nd" style="--d:3.1s">
+    <circle class="dot-file" cx="142" cy="436" r="3.5"/>
+    <text class="file" x="156" y="441">index.css</text>
+  </g>
+  <path class="ln" pathLength="1" d="M112 464 H138" style="--d:3.1s"/>
+  <g class="nd" style="--d:3.25s">
+    <circle class="dot-file" cx="142" cy="464" r="3.5"/>
+    <text class="file" x="156" y="469">main.jsx</text>
+  </g>
+
+  <!-- ===== root files ===== -->
+  <path class="ln" pathLength="1" d="M50 496 H78" style="--d:3.3s"/>
+  <g class="nd" style="--d:3.45s">
+    <circle class="dot-file" cx="82" cy="496" r="4"/>
+    <text class="file" x="96" y="501">DESIGN.md</text>
+    <text class="note" x="420" y="501">design system docs</text>
+  </g>
+  <path class="ln" pathLength="1" d="M50 522 H78" style="--d:3.45s"/>
+  <g class="nd" style="--d:3.6s">
+    <circle class="dot-file" cx="82" cy="522" r="4"/>
+    <text class="file" x="96" y="527">index.html</text>
+  </g>
+  <path class="ln" pathLength="1" d="M50 548 H78" style="--d:3.6s"/>
+  <g class="nd" style="--d:3.75s">
+    <circle class="dot-file" cx="82" cy="548" r="4"/>
+    <text class="file" x="96" y="553">vite.config.js</text>
+  </g>
+
+  <!-- Looping pulse travelling down the main trunk -->
+  <circle r="4.5" fill="#FF7425" filter="url(#glow)" opacity="0">
+    <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.05;0.95;1" dur="3.5s" begin="4.2s" repeatCount="indefinite"/>
+    <animateMotion dur="3.5s" begin="4.2s" repeatCount="indefinite" path="M50 72 V548"/>
+  </circle>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTpjYjU3NzZjZC0zZmQ4LTQ0NWUtYTM0ZS0xZGRkNDUxOGMyNDgAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaI21ZZER6PtHiaH252w1gvAAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo1ODE2ZTdhNS1jN2Y4LTQ1MmYtYTY5Ny03NDI1NDU5MTFmZmNscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoWLYSzoyrT9rq4VDbg9PV1QAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggLJt6T7mPmUDnJlFe3ZawjEQxDM49tyP01fmq2PVhmZKkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaKz2BKx+URaWw7Byw63Di4AAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIN2FvgYICCXkZHr+kFt8JLubwhvJ5I3fuF1EFBFci22PZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GR2DZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmNiNTc3NmNkLTNmZDgtNDQ1ZS1hMzRlLTFkZGQ0NTE4YzI0OC9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjc5ODQxMTY5LTA0MDItNGM3NC05N2Q1LWYwMjIxMjJmMjhlOXJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCAsm3pPuY+ZQOcmUV7dlrCMRDEMzj23I/TV+arY9WGZkqJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggUHdSBZ8g2tv1pKBYJwKyTC2RQtvMSdGsFXa9uuyCnzOiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFgg50BTn9uOw3WQdO7FxBkt6sEUR9+FsWWczSfpMWzK/EV0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQLkSK705iLuquTaYDDlg10hEpdGFJVBB3vXWy3fhHjWajyH+etLw0to6zHVTtUnI5hFCExA8sEL5RkUwbqI5ffE=</c2pa:manifest></metadata></svg>

@@ -1,122 +1,142 @@
-# Amit Kumar — Backend & Systems Portfolio
+<div align="center">
 
-A high-contrast, editorial portfolio for Amit Kumar, a backend and systems engineering developer focused on Python, FastAPI, C++, SQL, Redis, and data structures and algorithms.
+# Amit Kumar
 
-The site uses a black, white, and orange architectural visual system with smooth Lenis scrolling, GSAP animations, responsive navigation, project detail modals, and interactive capability previews.
+### Backend & Systems Portfolio
 
-## Live Sections
+A high-contrast, editorial portfolio built in black, white and orange.
+Smooth scrolling, GSAP animations, and a 3D identity badge you can actually drag around.
 
-- **Home:** Scroll-reactive hero, animated headline, profile portrait slot, stats, and social links
-- **About:** Engineering focus, skill bars, résumé link, and project call-to-action
-- **Projects:** Featured work cards with detailed modal views and GitHub/live demo links
-- **Capabilities:** Interactive desktop previews and mobile accordions for the core engineering stack
-- **Contact:** Availability, location, email copy action, LinkedIn, GitHub, LeetCode, and résumé links
+<br />
 
-## Featured Projects
+![React](https://img.shields.io/badge/React_19-0A0A0A?style=for-the-badge&logo=react&logoColor=FF7425)
+![Vite](https://img.shields.io/badge/Vite_8-0A0A0A?style=for-the-badge&logo=vite&logoColor=FF7425)
+![Tailwind](https://img.shields.io/badge/Tailwind_4-0A0A0A?style=for-the-badge&logo=tailwindcss&logoColor=FF7425)
+![GSAP](https://img.shields.io/badge/GSAP-0A0A0A?style=for-the-badge&logo=greensock&logoColor=FF7425)
+![Three.js](https://img.shields.io/badge/Three.js-0A0A0A?style=for-the-badge&logo=threedotjs&logoColor=FF7425)
 
-| Project | Focus | Technology |
-| --- | --- | --- |
-| [ShareLabs](https://github.com/amit8487/ShareLabs) | Secure temporary file sharing | FastAPI, Redis, SQLModel, React, Vite |
-| [Automated X Bot](https://github.com/amit8487/X-Post-bot) | Scheduled content ingestion and publishing | Python, Tweepy, JokeAPI |
-| [ATM & CLI Systems Suite](https://github.com/amit8487/atm-cli-systems-suite) | State-machine and account ledger simulation | C++, Python, OOP |
+<br />
 
-## Tech Stack
+[GitHub](https://github.com/amit8487) · [LinkedIn](https://linkedin.com/in/amit1608) · [LeetCode](https://leetcode.com/u/amit8487) · [Email](mailto:amitpal8487@gmail.com)
 
-- React 19
-- Vite 8
-- Tailwind CSS 4
-- GSAP and GSAP ScrollTrigger
-- Lenis smooth scrolling
-- Three.js ecosystem packages
-- Oxlint
+</div>
 
-## Getting Started
+---
 
-### Prerequisites
+## 👋 About
 
-- Node.js 20 or newer
-- npm
+I'm Amit, a backend and systems developer and a 3rd-year B.Tech CSE student at RJIT Gwalior (class of 2028), based in India. I work mostly with **Python, FastAPI, C++, SQL and Redis**, I'm exploring RAG, and I spend a lot of time on data structures and algorithms.
 
-### Installation
+This repo is the source for my portfolio site.
+
+## 📑 Table of Contents
+
+- [Sections](#-sections)
+- [Featured Projects](#-featured-projects)
+- [Tech Stack](#-tech-stack)
+- [Getting Started](#-getting-started)
+- [Project Structure](#-project-structure)
+- [Updating Content](#-updating-content)
+- [Design System](#-design-system)
+- [Contact](#-contact)
+
+## 🧭 Sections
+
+| Section | What's in it |
+| :-- | :-- |
+| **Home** | Scroll-reactive hero, animated headline, portrait fallback, stats, social links, and a scroll-linked name morph |
+| **About** | Interactive Three.js lanyard badge, profile and badge artwork, engineering highlights, résumé link, project call-to-action |
+| **Projects** | Featured work cards with ShareLabs branding, GSAP FLIP modal transitions, GitHub and live demo links |
+| **Capabilities** | Interactive desktop previews and mobile accordions for the core engineering stack |
+| **Contact** | Compact pointer-tracking cards for LinkedIn, GitHub, LeetCode, email copy and résumé download |
+| **Navigation** | Glassmorphism branched menu with section links and external profiles |
+
+## 🚀 Featured Projects
+
+| Project | Focus | Built with |
+| :-- | :-- | :-- |
+| [**ShareLabs**](https://github.com/amit8487/ShareLabs) | Secure temporary file sharing | `FastAPI` `Redis` `SQLModel` `React` `Vite` |
+| [**Automated X Bot**](https://github.com/amit8487/X-Post-bot) | Scheduled content ingestion and publishing | `Python` `Tweepy` `JokeAPI` |
+| [**ATM & CLI Systems Suite**](https://github.com/amit8487/atm-cli-systems-suite) | State-machine and account ledger simulation | `C++` `Python` `OOP` |
+
+## 🛠 Tech Stack
+
+- **Framework:** React 19, Vite 8
+- **Styling:** Tailwind CSS 4
+- **Motion:** GSAP + ScrollTrigger, Lenis smooth scrolling
+- **3D:** Three.js and ecosystem packages
+- **Icons:** Hugeicons
+- **Linting:** Oxlint
+
+## ⚡ Getting Started
+
+**Prerequisites:** Node.js 20+ and npm.
 
 ```bash
+# install dependencies
 npm install
-```
 
-### Development
-
-```bash
+# start the dev server (usually http://localhost:5173)
 npm run dev
 ```
 
-Vite prints the local development URL in the terminal, typically `http://localhost:5173`.
-
-### Production Build
+Other scripts:
 
 ```bash
-npm run build
+npm run build     # production build, output goes to dist/
+npm run preview   # preview the production build locally
+npm run lint      # run Oxlint
 ```
 
-The optimized static site is generated in `dist/`.
+## 🗂 Project Structure
 
-### Preview the Build
+<div align="center">
+  <img src="./public/project-structure.svg" alt="Project branch structure" width="820" />
+</div>
 
-```bash
-npm run preview
-```
+## ✏️ Updating Content
 
-### Lint
+Profile info, social links, hero copy, stats, bio, featured projects and capabilities all live in [`src/data/portfolio.js`](src/data/portfolio.js).
 
-```bash
-npm run lint
-```
+The adapter in [`src/services/api.js`](src/services/api.js) currently serves that local data. It has comments showing how to swap the static returns for requests to a future FastAPI backend using `VITE_API_URL`.
 
-## Project Structure
+<details>
+<summary><b>Images and the 3D badge</b></summary>
 
-```text
-.
-├── public/
-│   ├── Amit_Kumar_Resume.pdf
-│   └── favicon.svg
-├── src/
-│   ├── components/      # Navigation, cursor, cards, modal, and visual effects
-│   ├── data/
-│   │   └── portfolio.js # Central profile, about, project, and capability content
-│   ├── sections/        # Hero, about, projects, capabilities, and contact sections
-│   ├── services/
-│   │   └── api.js       # Async data adapter for local or future API-backed content
-│   ├── App.jsx
-│   ├── index.css
-│   └── main.jsx
-├── DESIGN.md
-├── index.html
-└── vite.config.js
-```
+<br />
 
-## Updating Portfolio Content
+Optional image fields: `hero.portraitUrl`, `about.photoUrl`, project `imageUrl` and `logoUrl`, and capability `previewImage`. Right now the site uses `/profile.jpg` for the About badge and `/sharelabs-icon.png` for the ShareLabs card. Missing or empty images fall back to the built-in visuals.
 
-Profile information, social links, hero copy, statistics, biography, featured projects, and capabilities are centralized in [src/data/portfolio.js](src/data/portfolio.js).
+The 3D badge is rendered by [`Lanyard.jsx`](src/components/Lanyard.jsx), and its front and back artwork is generated from the data in [`lanyardBadge.js`](src/utils/lanyardBadge.js). The About highlights and Contact cards use the pointer-tracking orange glow from [`BorderGlow.jsx`](src/components/BorderGlow.jsx).
 
-The async adapter in [src/services/api.js](src/services/api.js) currently serves local data. It includes comments showing how to replace those static returns with requests to a future FastAPI backend using `VITE_API_URL`.
+</details>
 
-Optional image fields, including `hero.portraitUrl`, `about.imageUrl`, project `imageUrl`, and capability `previewImage`, can be populated with local paths or hosted image URLs. Empty values use the existing fallback visuals.
+## 🎨 Design System
 
-## Design System
+Full conventions are in [`DESIGN.md`](DESIGN.md). The short version:
 
-The visual direction and component conventions are documented in [DESIGN.md](DESIGN.md):
+| Token | Value |
+| :-- | :-- |
+| Canvas | Pure black with deep obsidian surfaces |
+| Accent | `#FF7425` (orange) |
+| Display font | Syne |
+| Body font | Inter |
+| Mono font | JetBrains Mono |
+| Layout | Five-column structural grid |
 
-- Pure black canvas and deep obsidian surfaces
-- Orange accent: `#FF7425`
-- Display type: Syne
-- Body type: Inter
-- Monospace type: JetBrains Mono
-- Five-column structural grid
-- Responsive custom cursor and scroll progress controls
-- Reduced-motion fallbacks
+Also includes a responsive custom cursor, scroll progress controls and reduced-motion fallbacks.
 
-## Contact
+## 📬 Contact
 
-- Email: [amitpal8487@gmail.com](mailto:amitpal8487@gmail.com)
-- GitHub: [github.com/amit8487](https://github.com/amit8487)
-- LinkedIn: [linkedin.com/in/amit1608](https://linkedin.com/in/amit1608)
-- LeetCode: [leetcode.com/u/amit8487](https://leetcode.com/u/amit8487)
+| | |
+| :-- | :-- |
+| **Email** | [amitpal8487@gmail.com](mailto:amitpal8487@gmail.com) |
+| **GitHub** | [github.com/amit8487](https://github.com/amit8487) |
+| **LinkedIn** | [linkedin.com/in/amit1608](https://linkedin.com/in/amit1608) |
+| **LeetCode** | [leetcode.com/u/amit8487](https://leetcode.com/u/amit8487) |
+
+<div align="center">
+
+<sub>Built by Amit Kumar</sub>
+
+</div>
