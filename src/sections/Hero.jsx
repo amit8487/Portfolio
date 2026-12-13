@@ -276,11 +276,11 @@ export default function Hero({ profile }) {
               className="h-full w-full object-cover grayscale contrast-125"
             />
           ) : (
-            <div className="relative h-full w-full bg-[#090909]" aria-hidden="true">
+            <div className="pointer-events-none relative h-full w-full bg-[#090909]" aria-hidden="true">
               {/* Abstract monochrome + amber-tinted editorial geometry */}
               <svg
                 viewBox="0 0 400 400"
-                className="h-full w-full opacity-90"
+                className="pointer-events-none h-full w-full opacity-90"
                 fill="none"
               >
                 <defs>
@@ -291,54 +291,78 @@ export default function Hero({ profile }) {
                   </radialGradient>
                 </defs>
                 <rect width="400" height="400" fill="url(#heroOrbCore)" />
-                <circle
-                  cx="200"
-                  cy="200"
-                  r="152"
-                  stroke="rgba(255, 255, 255, 0.11)"
-                  strokeWidth="1"
-                  strokeDasharray="4 6"
-                />
-                <circle
-                  cx="200"
-                  cy="200"
-                  r="110"
-                  stroke="rgba(255, 116, 37, 0.28)"
-                  strokeWidth="1"
-                />
-                <circle
-                  cx="200"
-                  cy="200"
-                  r="64"
-                  stroke="rgba(255, 255, 255, 0.14)"
-                  strokeWidth="1"
-                />
-                <path
-                  d="M40 270 C 130 190, 240 120, 360 135"
-                  stroke="rgba(255, 116, 37, 0.35)"
-                  strokeWidth="1.25"
-                />
-                <path
-                  d="M55 310 C 165 230, 255 170, 355 215"
-                  stroke="rgba(255, 255, 255, 0.14)"
-                  strokeWidth="1"
-                />
-                <line
-                  x1="200"
-                  y1="24"
-                  x2="200"
-                  y2="376"
-                  stroke="rgba(255, 255, 255, 0.06)"
-                  strokeWidth="1"
-                />
-                <line
-                  x1="24"
-                  y1="200"
-                  x2="376"
-                  y2="200"
-                  stroke="rgba(255, 255, 255, 0.06)"
-                  strokeWidth="1"
-                />
+
+                {/* Outer dashed ring: slow clockwise revolution */}
+                <g className="hero-orb-ring hero-orb-ring-outer motion-reduce:animate-none">
+                  <circle
+                    cx="200"
+                    cy="200"
+                    r="152"
+                    stroke="rgba(255, 255, 255, 0.11)"
+                    strokeWidth="1"
+                    strokeDasharray="4 6"
+                  />
+                </g>
+
+                {/* Middle orange ring & curved orbital arcs: slow counter-clockwise revolution */}
+                <g className="hero-orb-ring hero-orb-ring-mid motion-reduce:animate-none">
+                  <circle
+                    cx="200"
+                    cy="200"
+                    r="110"
+                    stroke="rgba(255, 116, 37, 0.28)"
+                    strokeWidth="1"
+                  />
+                  <circle
+                    cx="310"
+                    cy="200"
+                    r="1.75"
+                    fill="rgba(255, 116, 37, 0.65)"
+                  />
+                  <path
+                    d="M40 270 C 130 190, 240 120, 360 135"
+                    stroke="rgba(255, 116, 37, 0.35)"
+                    strokeWidth="1.25"
+                  />
+                  <path
+                    d="M55 310 C 165 230, 255 170, 355 215"
+                    stroke="rgba(255, 255, 255, 0.14)"
+                    strokeWidth="1"
+                  />
+                </g>
+
+                {/* Inner ring & faint crosshair: very slow clockwise revolution */}
+                <g className="hero-orb-ring hero-orb-ring-inner motion-reduce:animate-none">
+                  <circle
+                    cx="200"
+                    cy="200"
+                    r="64"
+                    stroke="rgba(255, 255, 255, 0.14)"
+                    strokeWidth="1"
+                  />
+                  <circle
+                    cx="200"
+                    cy="136"
+                    r="1.5"
+                    fill="rgba(255, 255, 255, 0.45)"
+                  />
+                  <line
+                    x1="200"
+                    y1="24"
+                    x2="200"
+                    y2="376"
+                    stroke="rgba(255, 255, 255, 0.06)"
+                    strokeWidth="1"
+                  />
+                  <line
+                    x1="24"
+                    y1="200"
+                    x2="376"
+                    y2="200"
+                    stroke="rgba(255, 255, 255, 0.06)"
+                    strokeWidth="1"
+                  />
+                </g>
               </svg>
             </div>
           )}

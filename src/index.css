@@ -62,6 +62,41 @@
     color: transparent;
     -webkit-text-stroke: 1px rgba(255, 255, 255, 0.45);
   }
+
+  .hero-orb-ring {
+    transform-box: view-box;
+    transform-origin: center;
+    will-change: transform;
+  }
+
+  .hero-orb-ring-outer {
+    animation: hero-orb-spin 150s linear infinite;
+  }
+
+  .hero-orb-ring-mid {
+    animation: hero-orb-spin 110s linear infinite reverse;
+  }
+
+  .hero-orb-ring-inner {
+    animation: hero-orb-spin 190s linear infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-orb-ring-outer,
+  .hero-orb-ring-mid,
+  .hero-orb-ring-inner {
+    animation: none;
+  }
+}
+
+@keyframes hero-orb-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
 }
 
 @keyframes marquee {
