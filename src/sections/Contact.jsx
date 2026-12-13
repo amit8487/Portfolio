@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import BorderGlow from '@/components/BorderGlow';
 import MarqueeBanner from '@/components/MarqueeBanner';
+import PhysicsFlipCard from '@/components/PhysicsFlipCard';
 import SpotlightCard from '@/components/SpotlightCard';
 import { useTheme } from '@/context/useTheme';
 import {
@@ -298,16 +299,6 @@ function LeetCodeFlipCard({
     });
   };
 
-  const handleCardKeyDown = e => {
-    if (e.key === 'Enter' || e.key === ' ') {
-      e.preventDefault();
-      handleFlipToggle();
-    } else if (e.key === 'Escape' && isFlipped) {
-      e.preventDefault();
-      handleFlipToggle(false);
-    }
-  };
-
   const resolvedStats = stats ?? FALLBACK_LEETCODE_STATS;
   const solvedBreakdown =
     resolvedStats.easySolved !== null &&
@@ -325,38 +316,19 @@ function LeetCodeFlipCard({
       : '—';
 
   return (
-    <div
-      data-leetcode-flip-card
-      data-flipped={isFlipped ? 'true' : 'false'}
-      className="h-full overflow-visible perspective-[1200px] transition-transform duration-300 ease-out motion-safe:hover:-translate-y-1.5 motion-reduce:transition-none"
-    >
-      <div
-        className={`relative h-full w-full overflow-visible transition-transform duration-500 ease-out [transform-style:preserve-3d] motion-reduce:transition-none motion-reduce:[transform:none] ${isFlipped ? '[transform:rotateY(180deg)]' : '[transform:rotateY(0deg)]'
-          }`}
-      >
-        {/* Front Face */}
-        <div
-          aria-hidden={isFlipped}
-          className={`h-full overflow-visible [backface-visibility:hidden] [transform:rotateY(0deg)] motion-reduce:[transform:none] ${isFlipped
-            ? 'pointer-events-none motion-reduce:hidden'
-            : 'pointer-events-auto'
-            }`}
-        >
-          <BorderGlow {...glowProps} className={FLIP_BORDER_GLOW_CLASS}>
-            <SpotlightCard
-              {...spotlightProps}
-              className="h-full !rounded-[15px] !p-0"
-            >
-              <div
-                role="button"
-                tabIndex={isFlipped ? -1 : 0}
-                aria-pressed={isFlipped}
-                aria-label="LeetCode card. Tap or press Enter to view live stats."
-                data-cursor="hover"
-                onClick={() => handleFlipToggle(true)}
-                onKeyDown={handleCardKeyDown}
-                className="flex h-full cursor-pointer flex-col justify-between rounded-[15px] p-5 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#FF7425] sm:p-6"
-              >
+    <PhysicsFlipCard
+      isFlipped={isFlipped}
+      onFlipChange={handleFlipToggle}
+      frontAriaLabel="LeetCode card. Tap any edge or press Enter to view live stats."
+      backAriaLabel="LeetCode live stats. Tap any edge or press Escape to flip back."
+      dataAttributes={{ 'data-leetcode-flip-card': '' }}
+      front={
+        <BorderGlow {...glowProps} className={FLIP_BORDER_GLOW_CLASS}>
+          <SpotlightCard
+            {...spotlightProps}
+            className="h-full !rounded-[15px] !p-0"
+          >
+            <div className="flex h-full flex-col justify-between rounded-[15px] p-5 sm:p-6">
               <ContactCardInner
                 card={card}
                 icon={icon}
@@ -406,33 +378,17 @@ function LeetCodeFlipCard({
                   </a>
                 }
               />
-              </div>
-            </SpotlightCard>
-          </BorderGlow>
-        </div>
-
-        {/* Back Face (Live LeetCode Stats) */}
-        <div
-          aria-hidden={!isFlipped}
-          className={`absolute inset-0 h-full overflow-visible [backface-visibility:hidden] [transform:rotateY(180deg)] motion-reduce:[transform:none] ${isFlipped
-            ? 'pointer-events-auto'
-            : 'pointer-events-none motion-reduce:hidden'
-            }`}
-        >
-          <BorderGlow {...glowProps} className={FLIP_BORDER_GLOW_CLASS}>
-            <SpotlightCard
-              {...spotlightProps}
-              className="h-full !rounded-[15px] !p-0"
-            >
-              <div
-                role="button"
-                tabIndex={isFlipped ? 0 : -1}
-                aria-label="LeetCode live stats. Tap or press Escape to flip back."
-                data-cursor="hover"
-                onClick={() => handleFlipToggle(false)}
-                onKeyDown={handleCardKeyDown}
-                className="flex h-full cursor-pointer flex-col justify-between rounded-[15px] p-5 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#FF7425] sm:p-6"
-              >
+            </div>
+          </SpotlightCard>
+        </BorderGlow>
+      }
+      back={
+        <BorderGlow {...glowProps} className={FLIP_BORDER_GLOW_CLASS}>
+          <SpotlightCard
+            {...spotlightProps}
+            className="h-full !rounded-[15px] !p-0"
+          >
+            <div className="flex h-full flex-col justify-between rounded-[15px] p-5 sm:p-6">
               {/* Top Row */}
               <div className="flex items-center justify-between gap-2">
                 <div className="flex min-w-0 items-center gap-2 font-mono text-[10px] tracking-widest uppercase">
@@ -450,11 +406,8 @@ function LeetCodeFlipCard({
                   type="button"
                   tabIndex={isFlipped ? 0 : -1}
                   data-cursor="hover"
+                  data-flip-back="right"
                   aria-label="Flip back to LeetCode card front"
-                  onClick={e => {
-                    e.stopPropagation();
-                    handleFlipToggle(false);
-                  }}
                   className="inline-flex shrink-0 cursor-pointer items-center gap-1 rounded-full border border-[var(--theme-border-strong)] bg-[var(--theme-surface-subtle)] px-2.5 py-0.5 font-mono text-[10px] text-[var(--theme-ink-soft)] transition-colors hover:border-[#FF7425] hover:text-[#FF7425] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF7425]"
                 >
                   <span aria-hidden="true">&#8634;</span>
@@ -540,12 +493,11 @@ function LeetCodeFlipCard({
                   FLIP &#8634;
                 </span>
               </div>
-              </div>
-            </SpotlightCard>
-          </BorderGlow>
-        </div>
-      </div>
-    </div>
+            </div>
+          </SpotlightCard>
+        </BorderGlow>
+      }
+    />
   );
 }
 
@@ -608,16 +560,6 @@ function GitHubFlipCard({
     });
   };
 
-  const handleCardKeyDown = e => {
-    if (e.key === 'Enter' || e.key === ' ') {
-      e.preventDefault();
-      handleFlipToggle();
-    } else if (e.key === 'Escape' && isFlipped) {
-      e.preventDefault();
-      handleFlipToggle(false);
-    }
-  };
-
   const resolvedStats = stats ?? FALLBACK_GITHUB_STATS;
   const heatmapCells = getRecentHeatmapCells(resolvedStats.contributions, 18);
   const reposLabel = isLoading
@@ -631,38 +573,19 @@ function GitHubFlipCard({
       : 'FLIP ↺';
 
   return (
-    <div
-      data-github-flip-card
-      data-flipped={isFlipped ? 'true' : 'false'}
-      className="h-full overflow-visible perspective-[1200px] transition-transform duration-300 ease-out motion-safe:hover:-translate-y-1.5 motion-reduce:transition-none"
-    >
-      <div
-        className={`relative h-full w-full overflow-visible transition-transform duration-500 ease-out [transform-style:preserve-3d] motion-reduce:transition-none motion-reduce:[transform:none] ${isFlipped ? '[transform:rotateY(180deg)]' : '[transform:rotateY(0deg)]'
-          }`}
-      >
-        {/* Front Face */}
-        <div
-          aria-hidden={isFlipped}
-          className={`h-full overflow-visible [backface-visibility:hidden] [transform:rotateY(0deg)] motion-reduce:[transform:none] ${isFlipped
-            ? 'pointer-events-none motion-reduce:hidden'
-            : 'pointer-events-auto'
-            }`}
-        >
-          <BorderGlow {...glowProps} className={FLIP_BORDER_GLOW_CLASS}>
-            <SpotlightCard
-              {...spotlightProps}
-              className="h-full !rounded-[15px] !p-0"
-            >
-              <div
-                role="button"
-                tabIndex={isFlipped ? -1 : 0}
-                aria-pressed={isFlipped}
-                aria-label="GitHub card. Tap or press Enter to view live repositories and contributions."
-                data-cursor="hover"
-                onClick={() => handleFlipToggle(true)}
-                onKeyDown={handleCardKeyDown}
-                className="flex h-full cursor-pointer flex-col justify-between rounded-[15px] p-5 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#FF7425] sm:p-6"
-              >
+    <PhysicsFlipCard
+      isFlipped={isFlipped}
+      onFlipChange={handleFlipToggle}
+      frontAriaLabel="GitHub card. Tap any edge or press Enter to view live repositories and contributions."
+      backAriaLabel="GitHub live stats. Tap any edge or press Escape to flip back."
+      dataAttributes={{ 'data-github-flip-card': '' }}
+      front={
+        <BorderGlow {...glowProps} className={FLIP_BORDER_GLOW_CLASS}>
+          <SpotlightCard
+            {...spotlightProps}
+            className="h-full !rounded-[15px] !p-0"
+          >
+            <div className="flex h-full flex-col justify-between rounded-[15px] p-5 sm:p-6">
               <ContactCardInner
                 card={card}
                 icon={icon}
@@ -708,37 +631,21 @@ function GitHubFlipCard({
                     onClick={e => e.stopPropagation()}
                     className="group/gh shrink-0 rounded p-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF7425]"
                   >
-                  <ExternalLinkIcon className="group-hover/gh:text-[#FF7425] motion-safe:group-hover/gh:translate-x-0.5 motion-safe:group-hover/gh:-translate-y-0.5" />
+                    <ExternalLinkIcon className="group-hover/gh:text-[#FF7425] motion-safe:group-hover/gh:translate-x-0.5 motion-safe:group-hover/gh:-translate-y-0.5" />
                   </a>
                 }
               />
-              </div>
-            </SpotlightCard>
-          </BorderGlow>
-        </div>
-
-        {/* Back Face (Live Repos + Contribution Heatmap) */}
-        <div
-          aria-hidden={!isFlipped}
-          className={`absolute inset-0 h-full overflow-visible [backface-visibility:hidden] [transform:rotateY(180deg)] motion-reduce:[transform:none] ${isFlipped
-            ? 'pointer-events-auto'
-            : 'pointer-events-none motion-reduce:hidden'
-            }`}
-        >
-          <BorderGlow {...glowProps} className={FLIP_BORDER_GLOW_CLASS}>
-            <SpotlightCard
-              {...spotlightProps}
-              className="h-full !rounded-[15px] !p-0"
-            >
-              <div
-                role="button"
-                tabIndex={isFlipped ? 0 : -1}
-                aria-label="GitHub live stats. Tap or press Escape to flip back."
-                data-cursor="hover"
-                onClick={() => handleFlipToggle(false)}
-                onKeyDown={handleCardKeyDown}
-                className="flex h-full cursor-pointer flex-col justify-between rounded-[15px] p-5 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#FF7425] sm:p-6"
-              >
+            </div>
+          </SpotlightCard>
+        </BorderGlow>
+      }
+      back={
+        <BorderGlow {...glowProps} className={FLIP_BORDER_GLOW_CLASS}>
+          <SpotlightCard
+            {...spotlightProps}
+            className="h-full !rounded-[15px] !p-0"
+          >
+            <div className="flex h-full flex-col justify-between rounded-[15px] p-5 sm:p-6">
               {/* Top Row */}
               <div className="flex items-center justify-between gap-2">
                 <div className="flex min-w-0 items-center gap-2 font-mono text-[10px] tracking-widest uppercase">
@@ -758,11 +665,8 @@ function GitHubFlipCard({
                   type="button"
                   tabIndex={isFlipped ? 0 : -1}
                   data-cursor="hover"
+                  data-flip-back="right"
                   aria-label="Flip back to GitHub card front"
-                  onClick={e => {
-                    e.stopPropagation();
-                    handleFlipToggle(false);
-                  }}
                   className="inline-flex shrink-0 cursor-pointer items-center gap-1 rounded-full border border-[var(--theme-border-strong)] bg-[var(--theme-surface-subtle)] px-2.5 py-0.5 font-mono text-[10px] text-[var(--theme-ink-soft)] transition-colors hover:border-[#FF7425] hover:text-[#FF7425] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF7425]"
                 >
                   <span aria-hidden="true">&#8634;</span>
@@ -818,12 +722,11 @@ function GitHubFlipCard({
                   {yearlyLabel}
                 </span>
               </div>
-              </div>
-            </SpotlightCard>
-          </BorderGlow>
-        </div>
-      </div>
-    </div>
+            </div>
+          </SpotlightCard>
+        </BorderGlow>
+      }
+    />
   );
 }
 
