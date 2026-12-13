@@ -459,15 +459,15 @@ function LeetCodeFlipCard({ card, icon, ctaButtonClass }) {
               </div>
 
               {/* 3-Column Live Stats Grid */}
-              <div className="my-2 grid grid-cols-[minmax(0,1.08fr)_minmax(0,0.72fr)_minmax(0,1.3fr)] gap-2 rounded-xl border border-white/10 bg-white/[0.02] px-2.5 py-2.5">
-                <div className="min-w-0">
-                  <div className="font-mono text-[9px] tracking-widest text-[#9A9A9A] uppercase">
+              <div className="my-2 grid grid-cols-[minmax(0,1fr)_minmax(0,0.85fr)_minmax(0,1.25fr)] gap-1.5 rounded-xl border border-white/10 bg-white/[0.02] px-2 py-2 sm:grid-cols-[minmax(0,0.85fr)_minmax(0,0.98fr)_minmax(0,1.27fr)] sm:gap-2 sm:px-2.5 sm:py-2.5">
+                <div className="min-w-0 pr-1 sm:pr-0">
+                  <div className="font-mono text-[9px] tracking-widest whitespace-nowrap text-[#9A9A9A] uppercase">
                     SOLVED
                   </div>
                   {isLoading ? (
                     <div className="mt-1.5 h-5 w-11 animate-pulse rounded bg-white/10 motion-reduce:animate-none" />
                   ) : (
-                    <div className="font-display mt-0.5 text-lg leading-tight font-extrabold text-white tabular-nums sm:text-xl">
+                    <div className="font-display mt-0.5 text-[clamp(0.75rem,3.4vw,1.1rem)] leading-tight font-extrabold whitespace-nowrap text-white tabular-nums sm:text-xl">
                       {resolvedStats.totalSolvedLabel}
                     </div>
                   )}
@@ -476,34 +476,34 @@ function LeetCodeFlipCard({ card, icon, ctaButtonClass }) {
                   </div>
                 </div>
 
-                <div className="min-w-0 border-l border-white/10 pl-2">
-                  <div className="font-mono text-[9px] tracking-widest text-[#9A9A9A] uppercase">
+                <div className="min-w-0 border-l border-white/10 pr-1 pl-1.5 sm:pr-0 sm:pl-2">
+                  <div className="font-mono text-[9px] tracking-widest whitespace-nowrap text-[#9A9A9A] uppercase">
                     RATING
                   </div>
                   {isLoading ? (
                     <div className="mt-1.5 h-5 w-10 animate-pulse rounded bg-white/10 motion-reduce:animate-none" />
                   ) : (
-                    <div className="font-display mt-0.5 text-lg leading-tight font-extrabold text-[#FF7425] tabular-nums sm:text-xl">
+                    <div className="font-display mt-0.5 text-[clamp(0.75rem,3.4vw,1.1rem)] leading-tight font-extrabold whitespace-nowrap text-[#FF7425] tabular-nums sm:text-xl">
                       {ratingText}
                     </div>
                   )}
-                  <div className="mt-0.5 font-mono text-[8.5px] text-[#9A9A9A] uppercase sm:text-[9px]">
+                  <div className="mt-0.5 font-mono text-[8.5px] whitespace-nowrap text-[#9A9A9A] uppercase sm:text-[9px]">
                     CONTEST
                   </div>
                 </div>
 
-                <div className="min-w-0 border-l border-white/10 pl-2">
-                  <div className="font-mono text-[9px] tracking-widest text-[#9A9A9A] uppercase">
+                <div className="min-w-0 border-l border-white/10 pl-1.5 sm:pl-2">
+                  <div className="font-mono text-[9px] tracking-widest whitespace-nowrap text-[#9A9A9A] uppercase">
                     RANKING
                   </div>
                   {isLoading ? (
                     <div className="mt-1.5 h-5 w-14 animate-pulse rounded bg-white/10 motion-reduce:animate-none" />
                   ) : (
-                    <div className="font-display mt-1 text-xs leading-tight font-extrabold tracking-tight whitespace-nowrap text-white tabular-nums sm:text-[13px] lg:text-sm">
+                    <div className="font-display mt-0.5 text-[clamp(0.7rem,3.1vw,1rem)] leading-tight font-extrabold tracking-tight whitespace-nowrap text-white tabular-nums sm:mt-1 sm:text-[13px] lg:text-sm">
                       {rankingText}
                     </div>
                   )}
-                  <div className="mt-1 font-mono text-[8.5px] text-[#9A9A9A] uppercase sm:text-[9px]">
+                  <div className="mt-0.5 font-mono text-[8.5px] whitespace-nowrap text-[#9A9A9A] uppercase sm:mt-1 sm:text-[9px]">
                     GLOBAL
                   </div>
                 </div>
