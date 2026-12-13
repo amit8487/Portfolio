@@ -9,6 +9,7 @@ import {
 import gsap from 'gsap';
 import { useLenis } from 'lenis/react';
 import BranchedMenu from '@/components/BranchedMenu';
+import { useTheme } from '@/context/useTheme';
 
 const NAV_SECTION_IDS = ['home', 'about', 'projects', 'capabilities', 'contact'];
 
@@ -160,6 +161,7 @@ const FileIcon = (
 );
 
 export default function Navbar({ profile }) {
+  const { isDark, toggleTheme, toggleButtonRef } = useTheme();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [arrowOpen, setArrowOpen] = useState(false);
@@ -455,7 +457,7 @@ export default function Navbar({ profile }) {
       <header
         className={`fixed inset-x-0 top-0 z-40 h-20 px-6 transition-colors duration-200 md:px-12 ${
           scrolled
-            ? 'border-b border-white/10 bg-black/80 backdrop-blur-md'
+            ? 'border-b border-[var(--theme-border)] bg-[var(--theme-header-scrolled)] backdrop-blur-md'
             : 'border-b border-transparent bg-transparent'
         }`}
       >
@@ -464,14 +466,14 @@ export default function Navbar({ profile }) {
             type="button"
             data-cursor="hover"
             onClick={() => scrollToTarget('#home', '#hero')}
-            className="group flex items-center gap-3.5 text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF7425]"
+            className="group flex items-center gap-2.5 text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF7425] sm:gap-3.5"
           >
-            <span className="font-display flex h-9 w-9 items-center justify-center rounded-full bg-[#FF7425] text-xs font-extrabold tracking-tight text-black transition-transform duration-200 group-hover:scale-105">
+            <span className="font-display flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#FF7425] text-[11px] font-extrabold tracking-tight text-black transition-transform duration-200 group-hover:scale-105 sm:h-9 sm:w-9 sm:text-xs">
               AK
             </span>
             <span
               id="nav-brand-target"
-              className="font-display text-sm leading-none font-extrabold tracking-[0.18em] whitespace-nowrap text-white uppercase opacity-0 motion-reduce:opacity-100 sm:text-base"
+              className="font-display text-xs leading-none font-extrabold tracking-[0.12em] whitespace-nowrap text-[var(--theme-ink)] uppercase opacity-0 motion-reduce:opacity-100 sm:text-base sm:tracking-[0.18em]"
             >
               {displayName}
             </span>
@@ -479,13 +481,56 @@ export default function Navbar({ profile }) {
         </div>
       </header>
 
-      {/* Top-Right Rotating Navigation Pointer Toggle */}
+      {/* Top-Right Theme Toggle & Rotating Navigation Pointer */}
       <div
         className={`pointer-events-none fixed inset-x-0 top-0 h-20 px-6 md:px-12 ${
           menuOpen ? 'z-[70]' : 'z-40'
         }`}
       >
-        <div className="mx-auto flex h-full max-w-7xl items-center justify-end">
+        <div className="mx-auto flex h-full max-w-7xl items-center justify-end gap-2 sm:gap-2.5">
+          <button
+            ref={toggleButtonRef}
+            type="button"
+            data-cursor="hover"
+            onClick={toggleTheme}
+            aria-label="Toggle light and dark mode"
+            className="pointer-events-auto relative flex h-10 w-10 items-center justify-center rounded-full border border-[var(--theme-border-cta)] bg-[var(--theme-badge-bg)] text-[var(--theme-ink)] transition-colors duration-200 hover:border-[#FF7425] hover:text-[#FF7425] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF7425] sm:h-11 sm:w-11"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.75"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+              className={`h-[18px] w-[18px] transition-all duration-300 ease-out motion-reduce:transition-none ${
+                isDark
+                  ? 'scale-100 rotate-0 opacity-100'
+                  : 'pointer-events-none absolute scale-50 -rotate-90 opacity-0'
+              }`}
+            >
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2.5v2.2M12 19.3v2.2M4.93 4.93l1.55 1.55M17.52 17.52l1.55 1.55M2.5 12h2.2M19.3 12h2.2M4.93 19.07l1.55-1.55M17.52 6.48l1.55-1.55" />
+            </svg>
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.75"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+              className={`h-[17px] w-[17px] transition-all duration-300 ease-out motion-reduce:transition-none ${
+                isDark
+                  ? 'pointer-events-none absolute scale-50 rotate-90 opacity-0'
+                  : 'scale-100 rotate-0 opacity-100'
+              }`}
+            >
+              <path d="M20.4 14.2A8.5 8.5 0 0 1 9.8 3.6a8.5 8.5 0 1 0 10.6 10.6Z" />
+            </svg>
+          </button>
+
           <button
             type="button"
             data-cursor="hover"
@@ -494,10 +539,10 @@ export default function Navbar({ profile }) {
               menuOpen ? 'Close navigation menu' : 'Open navigation menu'
             }
             aria-expanded={menuOpen}
-            className={`group pointer-events-auto flex h-12 w-12 items-center justify-center rounded-full border transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF7425] ${
+            className={`group pointer-events-auto flex h-11 w-11 items-center justify-center rounded-full border transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF7425] sm:h-12 sm:w-12 ${
               arrowOpen
-                ? 'border-[#FF7425] bg-black/40 text-[#FF7425] hover:bg-[#FF7425]/15'
-                : 'border-white/25 text-white hover:border-[#FF7425] hover:text-[#FF7425]'
+                ? 'border-[#FF7425] bg-[var(--theme-header-toggle-open-bg)] text-[#FF7425] hover:bg-[#FF7425]/15'
+                : 'border-[var(--theme-border-cta)] text-[var(--theme-ink)] hover:border-[#FF7425] hover:text-[#FF7425]'
             }`}
           >
             <svg
@@ -523,7 +568,7 @@ export default function Navbar({ profile }) {
           aria-label="Site navigation"
           onClick={() => closeMenu()}
           style={{ WebkitBackdropFilter: 'blur(24px)' }}
-          className="fixed inset-0 z-[60] flex flex-col bg-black/55 backdrop-blur-xl"
+          className="fixed inset-0 z-[60] flex flex-col bg-[var(--theme-overlay-backdrop)] backdrop-blur-xl"
         >
           {/* Aligned Top Bar */}
           <div className="h-20 shrink-0 px-6 md:px-12">
@@ -535,12 +580,12 @@ export default function Navbar({ profile }) {
                   e.stopPropagation();
                   closeMenu(() => scrollToTarget('#home', '#hero'));
                 }}
-                className="group flex items-center gap-3.5 text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF7425]"
+                className="group flex items-center gap-2.5 text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF7425] sm:gap-3.5"
               >
-                <span className="font-display flex h-9 w-9 items-center justify-center rounded-full bg-[#FF7425] text-xs font-extrabold tracking-tight text-black">
+                <span className="font-display flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#FF7425] text-[11px] font-extrabold tracking-tight text-black sm:h-9 sm:w-9 sm:text-xs">
                   AK
                 </span>
-                <span className="font-display text-sm leading-none font-extrabold tracking-[0.18em] whitespace-nowrap text-white uppercase sm:text-base">
+                <span className="font-display text-xs leading-none font-extrabold tracking-[0.12em] whitespace-nowrap text-[var(--theme-ink)] uppercase sm:text-base sm:tracking-[0.18em]">
                   {displayName}
                 </span>
               </button>
@@ -556,9 +601,9 @@ export default function Navbar({ profile }) {
               style={{
                 WebkitBackdropFilter: 'blur(40px)',
                 scrollbarWidth: 'thin',
-                scrollbarColor: 'rgba(255, 255, 255, 0.2) transparent',
+                scrollbarColor: 'var(--theme-scrollbar)',
               }}
-              className="max-h-[calc(100dvh-6.25rem)] w-full max-w-md overflow-y-auto border border-white/10 bg-[#0B0B0D]/70 p-6 shadow-2xl backdrop-blur-2xl will-change-transform sm:max-h-[calc(100vh-7.5rem)] sm:p-10"
+              className="max-h-[calc(100dvh-6.25rem)] w-full max-w-md overflow-y-auto border border-[var(--theme-border)] bg-[var(--theme-overlay-panel)] p-6 shadow-2xl backdrop-blur-2xl will-change-transform sm:max-h-[calc(100vh-7.5rem)] sm:p-10"
             >
               <BranchedMenu
                 key={menuSession}
@@ -566,9 +611,13 @@ export default function Navbar({ profile }) {
                 defaultOpen={[0, 1]}
                 defaultActive={activeNav}
                 onSelect={handleBranchSelect}
-                color="#FFFFFF"
+                color={isDark ? '#FFFFFF' : '#111111'}
                 accentColor="#FF7425"
-                lineColor="rgba(255, 255, 255, 0.18)"
+                lineColor={
+                  isDark
+                    ? 'rgba(255, 255, 255, 0.18)'
+                    : 'rgba(17, 17, 17, 0.16)'
+                }
                 width={340}
                 rowHeight={38}
                 indent={42}
@@ -580,7 +629,7 @@ export default function Navbar({ profile }) {
                 foldDuration={280}
               />
 
-              <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-4 font-mono text-[11px] text-[#9A9A9A] sm:mt-8 sm:pt-5">
+              <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--theme-border)] pt-4 font-mono text-[11px] text-[var(--theme-muted)] sm:mt-8 sm:pt-5">
                 <span>{profile?.role ?? 'Backend & Systems Developer'}</span>
                 <span>ESC TO CLOSE</span>
               </div>

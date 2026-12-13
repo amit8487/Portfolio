@@ -77,7 +77,7 @@ export default function App() {
       <LenisScrollTriggerBridge />
       <CustomCursor />
 
-      <div className="relative z-10 min-h-screen text-white">
+      <div className="relative z-10 min-h-screen text-[var(--theme-ink)]">
         <Navbar profile={profile} />
         <HeroNameMorph profile={profile} />
 

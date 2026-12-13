@@ -13,10 +13,87 @@
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
+:root,
+[data-theme="dark"],
+.dark {
+  --theme-bg: #000000;
+  --theme-surface: #0E0E0E;
+  --theme-surface-elevated: #111111;
+  --theme-surface-badge: #161616;
+  --theme-surface-tile-alt: #0A0A0A;
+  --theme-surface-stage: rgba(10, 10, 10, 0.4);
+  --theme-surface-subtle: rgba(255, 255, 255, 0.04);
+  --theme-ink: #FFFFFF;
+  --theme-ink-soft: rgba(255, 255, 255, 0.85);
+  --theme-ink-90: rgba(255, 255, 255, 0.9);
+  --theme-ink-70: rgba(255, 255, 255, 0.7);
+  --theme-ink-contrast: #000000;
+  --theme-muted: #9A9A9A;
+  --theme-muted-dim: rgba(154, 154, 154, 0.75);
+  --theme-border: rgba(255, 255, 255, 0.1);
+  --theme-border-strong: rgba(255, 255, 255, 0.15);
+  --theme-border-pill: rgba(255, 255, 255, 0.2);
+  --theme-border-cta: rgba(255, 255, 255, 0.25);
+  --theme-accent: #FF7425;
+  --theme-accent-label: #FF7425;
+  --theme-header-scrolled: rgba(0, 0, 0, 0.8);
+  --theme-header-toggle-open-bg: rgba(0, 0, 0, 0.4);
+  --theme-overlay-backdrop: rgba(0, 0, 0, 0.55);
+  --theme-overlay-panel: rgba(11, 11, 13, 0.7);
+  --theme-badge-bg: rgba(0, 0, 0, 0.5);
+  --theme-tag-bg: rgba(0, 0, 0, 0.7);
+  --theme-panel-bg: rgba(0, 0, 0, 0.85);
+  --theme-stat-box-bg: rgba(255, 255, 255, 0.02);
+  --theme-icon-muted: rgba(255, 255, 255, 0.35);
+  --theme-modal-backdrop: rgba(0, 0, 0, 0.8);
+  --theme-watermark: rgba(255, 255, 255, 0.045);
+  --theme-watermark-hover: rgba(255, 116, 37, 0.15);
+  --theme-orb-bg: #090909;
+  --theme-scrollbar: rgba(255, 255, 255, 0.2) transparent;
+}
+
+[data-theme="light"],
+.light {
+  --theme-bg: #FCF5E3;
+  --theme-surface: #F4EAD2;
+  --theme-surface-elevated: #F4EAD2;
+  --theme-surface-badge: #EAE0C6;
+  --theme-surface-tile-alt: #EFE4CA;
+  --theme-surface-stage: rgba(244, 234, 210, 0.58);
+  --theme-surface-subtle: #EAE0C6;
+  --theme-ink: #111111;
+  --theme-ink-soft: rgba(17, 17, 17, 0.85);
+  --theme-ink-90: rgba(17, 17, 17, 0.9);
+  --theme-ink-70: #3A352D;
+  --theme-ink-contrast: #111111;
+  --theme-muted: #4A453B;
+  --theme-muted-dim: rgba(74, 69, 59, 0.78);
+  --theme-border: rgba(17, 17, 17, 0.14);
+  --theme-border-strong: rgba(17, 17, 17, 0.16);
+  --theme-border-pill: rgba(17, 17, 17, 0.2);
+  --theme-border-cta: rgba(17, 17, 17, 0.28);
+  --theme-accent: #FF7425;
+  --theme-accent-label: #D95B14;
+  --theme-header-scrolled: rgba(252, 245, 227, 0.85);
+  --theme-header-toggle-open-bg: rgba(244, 234, 210, 0.8);
+  --theme-overlay-backdrop: rgba(252, 245, 227, 0.68);
+  --theme-overlay-panel: rgba(244, 234, 210, 0.86);
+  --theme-badge-bg: rgba(244, 234, 210, 0.82);
+  --theme-tag-bg: rgba(252, 245, 227, 0.88);
+  --theme-panel-bg: rgba(252, 245, 227, 0.92);
+  --theme-stat-box-bg: rgba(17, 17, 17, 0.03);
+  --theme-icon-muted: rgba(17, 17, 17, 0.42);
+  --theme-modal-backdrop: rgba(17, 17, 17, 0.45);
+  --theme-watermark: rgba(17, 17, 17, 0.06);
+  --theme-watermark-hover: rgba(217, 91, 20, 0.16);
+  --theme-orb-bg: #F6ECD4;
+  --theme-scrollbar: rgba(17, 17, 17, 0.22) transparent;
+}
+
 @layer base {
   html {
-    background-color: #000000;
-    color: #FFFFFF;
+    background-color: var(--theme-bg);
+    color: var(--theme-ink);
     font-family: var(--font-sans);
     color-scheme: dark;
     overflow-x: clip;
@@ -27,15 +104,28 @@
   body {
     margin: 0;
     min-height: 100vh;
-    background-color: #000000;
-    color: #FFFFFF;
+    background-color: var(--theme-bg);
+    color: var(--theme-ink);
     overflow-x: clip;
   }
 
   ::selection {
     background-color: rgba(255, 116, 37, 0.3);
-    color: #FFFFFF;
+    color: var(--theme-ink);
   }
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  mix-blend-mode: normal;
+}
+
+html[data-theme-transitioning] body,
+html[data-theme-transitioning] body *,
+html[data-theme-transitioning] body *::before,
+html[data-theme-transitioning] body *::after {
+  transition-duration: 0s !important;
+  transition-delay: 0s !important;
 }
 
 @media (min-width: 768px) and (hover: hover) and (pointer: fine) {

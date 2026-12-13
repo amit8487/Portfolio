@@ -297,7 +297,7 @@ export default function Projects({ projects = [], githubUrl }) {
 
       <MarqueeBanner text="SELECTED SYSTEMS" arrow="↘" />
 
-      <div className="grid w-full grid-cols-1 divide-y divide-white/10 border-b border-white/10 sm:grid-cols-2 sm:divide-x sm:divide-y-0 sm:[&>*:nth-child(n+3)]:border-t sm:[&>*:nth-child(n+3)]:border-white/10 lg:grid-cols-4 lg:[&>*:nth-child(n+3)]:border-t-0">
+      <div className="grid w-full grid-cols-1 divide-y divide-[var(--theme-border)] border-b border-[var(--theme-border)] sm:grid-cols-2 sm:divide-x sm:divide-y-0 sm:[&>*:nth-child(n+3)]:border-t sm:[&>*:nth-child(n+3)]:border-[var(--theme-border)] lg:grid-cols-4 lg:[&>*:nth-child(n+3)]:border-t-0">
         {featuredProjects.map(project => {
           const isDimmed = dimmedProjectId === project.id;
 
@@ -308,7 +308,7 @@ export default function Projects({ projects = [], githubUrl }) {
               onClick={e => handleOpenProject(project, e)}
               data-cursor="hover"
               aria-label={`Inspect ${project.title}`}
-              className={`group relative flex aspect-[3/4] cursor-pointer flex-col justify-between overflow-hidden bg-[#0E0E0E] p-6 text-left transition-opacity duration-300 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#FF7425] ${isDimmed ? 'opacity-25' : 'opacity-100'
+              className={`group relative flex aspect-[3/4] cursor-pointer flex-col justify-between overflow-hidden bg-[var(--theme-surface)] p-6 text-left transition-opacity duration-300 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#FF7425] ${isDimmed ? 'opacity-25' : 'opacity-100'
                 }`}
             >
               {/* Visual Layer */}
@@ -327,7 +327,7 @@ export default function Projects({ projects = [], githubUrl }) {
               ) : (
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 overflow-hidden bg-[#0E0E0E]"
+                  className="pointer-events-none absolute inset-0 overflow-hidden bg-[var(--theme-surface)]"
                 >
                   {/* Subtle #FF7425 radial glow on hover */}
                   <div
@@ -339,7 +339,7 @@ export default function Projects({ projects = [], githubUrl }) {
                   />
                   {/* Oversized low-opacity index numeral aligned consistently across all 3 cards */}
                   <div className="pointer-events-none absolute inset-x-0 top-[46%] flex -translate-y-1/2 justify-center">
-                    <span className="font-display text-[9rem] leading-none font-extrabold tracking-tighter text-white/[0.045] transition-colors duration-500 select-none group-hover:text-[#FF7425]/15 md:text-[10rem]">
+                    <span className="font-display text-[9rem] leading-none font-extrabold tracking-tighter text-[var(--theme-watermark)] transition-colors duration-500 select-none group-hover:text-[var(--theme-watermark-hover)] md:text-[10rem]">
                       {project.index}
                     </span>
                   </div>
@@ -348,10 +348,10 @@ export default function Projects({ projects = [], githubUrl }) {
 
               {/* Top Row: Index & Category */}
               <div className="relative z-10 flex w-full shrink-0 items-center justify-between gap-2">
-                <span className="font-mono text-xs text-[#9A9A9A]">
+                <span className="font-mono text-xs text-[var(--theme-muted)]">
                   {project.index}
                 </span>
-                <span className="border border-white/15 bg-black/70 px-2.5 py-1 font-mono text-[10px] tracking-widest text-white uppercase">
+                <span className="border border-[var(--theme-border-strong)] bg-[var(--theme-tag-bg)] px-2.5 py-1 font-mono text-[10px] tracking-widest text-[var(--theme-ink)] uppercase">
                   {project.category ?? 'SYSTEMS'}
                 </span>
               </div>
@@ -368,12 +368,12 @@ export default function Projects({ projects = [], githubUrl }) {
               )}
 
               {/* Bottom Slide-Up Hover Panel */}
-              <div className="relative z-10 w-full shrink-0 border border-white/10 bg-black/85 p-5 backdrop-blur-sm transition-all duration-300 group-hover:border-[#FF7425]/60 md:translate-y-4 md:opacity-90 md:group-hover:translate-y-0 md:group-hover:opacity-100">
-                <h3 className="font-display text-lg font-extrabold tracking-tight text-white uppercase">
+              <div className="relative z-10 w-full shrink-0 border border-[var(--theme-border)] bg-[var(--theme-panel-bg)] p-5 backdrop-blur-sm transition-all duration-300 group-hover:border-[#FF7425]/60 md:translate-y-4 md:opacity-90 md:group-hover:translate-y-0 md:group-hover:opacity-100">
+                <h3 className="font-display text-lg font-extrabold tracking-tight text-[var(--theme-ink)] uppercase">
                   {project.title}
                 </h3>
 
-                <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-[#9A9A9A]">
+                <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-[var(--theme-muted)]">
                   {project.summary ?? project.problemSolved}
                 </p>
 
@@ -381,14 +381,14 @@ export default function Projects({ projects = [], githubUrl }) {
                   {(project.stack ?? []).slice(0, 3).map(tech => (
                     <span
                       key={tech}
-                      className="border border-white/10 bg-[#0E0E0E] px-2 py-0.5 font-mono text-[10px] text-white/80"
+                      className="border border-[var(--theme-border)] bg-[var(--theme-surface)] px-2 py-0.5 font-mono text-[10px] text-[var(--theme-ink-soft)]"
                     >
                       {tech}
                     </span>
                   ))}
                 </div>
 
-                <div className="mt-4 font-mono text-[11px] font-semibold tracking-widest text-[#FF7425] uppercase">
+                <div className="mt-4 font-mono text-[11px] font-semibold tracking-widest text-[var(--theme-accent-label)] uppercase">
                   INSPECT SYSTEM &#8599;
                 </div>
               </div>
@@ -402,18 +402,18 @@ export default function Projects({ projects = [], githubUrl }) {
           target="_blank"
           rel="noopener noreferrer"
           data-cursor="hover"
-          className="group flex aspect-[3/4] flex-col items-center justify-center bg-[#0A0A0A] p-8 text-center transition-colors duration-300 hover:bg-[#FF7425] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#FF7425]"
+          className="group flex aspect-[3/4] flex-col items-center justify-center bg-[var(--theme-surface-tile-alt)] p-8 text-center transition-colors duration-300 hover:bg-[#FF7425] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#FF7425]"
         >
           <span
             aria-hidden="true"
-            className="mb-6 flex h-16 w-16 items-center justify-center rounded-full border border-white/25 text-xl text-white transition-all duration-300 group-hover:rotate-45 group-hover:border-black group-hover:text-black"
+            className="mb-6 flex h-16 w-16 items-center justify-center rounded-full border border-[var(--theme-border-cta)] text-xl text-[var(--theme-ink)] transition-all duration-300 group-hover:rotate-45 group-hover:border-black group-hover:text-black"
           >
             &#8599;
           </span>
-          <span className="font-display text-2xl font-extrabold tracking-tight text-white uppercase transition-colors duration-300 group-hover:text-black">
+          <span className="font-display text-2xl font-extrabold tracking-tight text-[var(--theme-ink)] uppercase transition-colors duration-300 group-hover:text-black">
             VIEW ALL WORK
           </span>
-          <span className="mt-2 font-mono text-xs tracking-widest text-[#9A9A9A] uppercase transition-colors duration-300 group-hover:text-black/80">
+          <span className="mt-2 font-mono text-xs tracking-widest text-[var(--theme-muted)] uppercase transition-colors duration-300 group-hover:text-black/80">
             EXPLORE GITHUB REPOS
           </span>
         </a>
@@ -433,22 +433,22 @@ export default function Projects({ projects = [], githubUrl }) {
               ref={backdropRef}
               aria-hidden="true"
               onClick={handleClose}
-              className="absolute inset-0 bg-black/80 backdrop-blur-sm"
+              className="absolute inset-0 bg-[var(--theme-modal-backdrop)] backdrop-blur-sm"
             />
 
             <div
               ref={modalCardRef}
               data-lenis-prevent
               onClick={e => e.stopPropagation()}
-              className="relative z-10 flex max-h-[85vh] w-full max-w-2xl flex-col overflow-hidden border border-white/15 bg-[#0E0E0E] will-change-transform"
+              className="relative z-10 flex max-h-[85vh] w-full max-w-2xl flex-col overflow-hidden border border-[var(--theme-border-strong)] bg-[var(--theme-surface)] will-change-transform"
             >
               <div
                 ref={contentRef}
                 className="flex max-h-[calc(85vh-2px)] min-h-0 flex-col"
               >
                 {/* Non-scrolling Top Bar: Category + Pinned Close Button */}
-                <div className="flex shrink-0 items-center justify-between gap-4 bg-[#0E0E0E] px-5 pt-5 pb-3 sm:px-8 sm:pt-7">
-                  <div className="inline-flex min-w-0 items-center gap-2 font-mono text-xs tracking-widest text-[#FF7425] uppercase">
+                <div className="flex shrink-0 items-center justify-between gap-4 bg-[var(--theme-surface)] px-5 pt-5 pb-3 sm:px-8 sm:pt-7">
+                  <div className="inline-flex min-w-0 items-center gap-2 font-mono text-xs tracking-widest text-[var(--theme-accent-label)] uppercase">
                     <span className="shrink-0">{selectedProject.index}</span>
                     <span className="shrink-0">//</span>
                     <span className="truncate">
@@ -461,7 +461,7 @@ export default function Projects({ projects = [], githubUrl }) {
                     onClick={handleClose}
                     data-cursor="hover"
                     aria-label="Close project modal"
-                    className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/20 text-white transition-colors hover:border-[#FF7425] hover:text-[#FF7425] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF7425]"
+                    className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[var(--theme-border-pill)] text-[var(--theme-ink)] transition-colors hover:border-[#FF7425] hover:text-[#FF7425] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF7425]"
                   >
                     <svg
                       viewBox="0 0 16 16"
@@ -482,18 +482,18 @@ export default function Projects({ projects = [], githubUrl }) {
                   className={`min-h-0 flex-1 overflow-x-hidden px-5 pb-6 sm:px-8 sm:pb-8 ${isModalScrollable ? 'overflow-y-auto' : 'overflow-y-hidden'
                     }`}
                 >
-                  <div className="flex items-center gap-3 border-b border-white/10 pb-5">
+                  <div className="flex items-center gap-3 border-b border-[var(--theme-border)] pb-5">
                     {selectedProject.logoUrl && (
                       <img
                         src={selectedProject.logoUrl}
                         alt=""
                         aria-hidden="true"
-                        className="h-8 w-8 shrink-0 rounded-lg border border-white/10 bg-black/50 object-contain p-1"
+                        className="h-8 w-8 shrink-0 rounded-lg border border-[var(--theme-border)] bg-[var(--theme-surface-badge)] object-contain p-1"
                       />
                     )}
                     <h3
                       id="brick4-modal-title"
-                      className="font-display min-w-0 flex-1 text-[clamp(1.35rem,6vw,2.25rem)] leading-[1.1] font-extrabold tracking-tight break-words text-white uppercase"
+                      className="font-display min-w-0 flex-1 text-[clamp(1.35rem,6vw,2.25rem)] leading-[1.1] font-extrabold tracking-tight break-words text-[var(--theme-ink)] uppercase"
                     >
                       {selectedProject.title}
                     </h3>
@@ -501,20 +501,20 @@ export default function Projects({ projects = [], githubUrl }) {
 
                   <div className="mt-6 space-y-6">
                     <div>
-                      <h4 className="font-mono text-xs tracking-widest text-[#9A9A9A] uppercase">
+                      <h4 className="font-mono text-xs tracking-widest text-[var(--theme-muted)] uppercase">
                         Problem Solved
                       </h4>
-                      <p className="mt-2 text-sm leading-relaxed text-white/90">
+                      <p className="mt-2 text-sm leading-relaxed text-[var(--theme-ink-90)]">
                         {selectedProject.problemSolved}
                       </p>
                     </div>
 
                     <div>
-                      <h4 className="font-mono text-xs tracking-widest text-[#9A9A9A] uppercase">
+                      <h4 className="font-mono text-xs tracking-widest text-[var(--theme-muted)] uppercase">
                         Architecture &amp; Highlights
                       </h4>
                       {selectedProject.architecture && (
-                        <p className="mt-2 text-sm leading-relaxed text-[#9A9A9A]">
+                        <p className="mt-2 text-sm leading-relaxed text-[var(--theme-muted)]">
                           {selectedProject.architecture}
                         </p>
                       )}
@@ -522,7 +522,7 @@ export default function Projects({ projects = [], githubUrl }) {
                         {(selectedProject.highlights ?? []).slice(0, 3).map(bullet => (
                           <li
                             key={bullet}
-                            className="flex items-start gap-2.5 text-sm leading-relaxed text-white/85"
+                            className="flex items-start gap-2.5 text-sm leading-relaxed text-[var(--theme-ink-soft)]"
                           >
                             <span
                               aria-hidden="true"
@@ -535,14 +535,14 @@ export default function Projects({ projects = [], githubUrl }) {
                     </div>
 
                     <div>
-                      <h4 className="font-mono text-xs tracking-widest text-[#9A9A9A] uppercase">
+                      <h4 className="font-mono text-xs tracking-widest text-[var(--theme-muted)] uppercase">
                         Tech Stack
                       </h4>
                       <div className="mt-3 flex flex-wrap gap-2">
                         {(selectedProject.stack ?? []).map(tech => (
                           <span
                             key={tech}
-                            className="border border-white/15 bg-black px-3 py-1 font-mono text-xs text-white"
+                            className="border border-[var(--theme-border-strong)] bg-[var(--theme-bg)] px-3 py-1 font-mono text-xs text-[var(--theme-ink)]"
                           >
                             {tech}
                           </span>
@@ -551,7 +551,7 @@ export default function Projects({ projects = [], githubUrl }) {
                     </div>
                   </div>
 
-                  <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-5">
+                  <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--theme-border)] pt-5">
                     <div className="flex flex-wrap items-center gap-3">
                       {selectedProject.githubUrl && (
                         <a
@@ -559,7 +559,7 @@ export default function Projects({ projects = [], githubUrl }) {
                           target="_blank"
                           rel="noopener noreferrer"
                           data-cursor="hover"
-                          className="rounded-full bg-[#FF7425] px-6 py-2.5 text-xs font-semibold tracking-widest text-black uppercase transition-colors hover:bg-white"
+                          className="rounded-full bg-[#FF7425] px-6 py-2.5 text-xs font-semibold tracking-widest text-black uppercase transition-colors hover:bg-[var(--theme-ink)] hover:text-[var(--theme-bg)]"
                         >
                           GitHub Repo &#8599;
                         </a>
@@ -570,14 +570,14 @@ export default function Projects({ projects = [], githubUrl }) {
                           target="_blank"
                           rel="noopener noreferrer"
                           data-cursor="hover"
-                          className="rounded-full border border-white/25 px-6 py-2.5 text-xs font-semibold tracking-widest text-white uppercase transition-colors hover:border-[#FF7425] hover:text-[#FF7425]"
+                          className="rounded-full border border-[var(--theme-border-cta)] px-6 py-2.5 text-xs font-semibold tracking-widest text-[var(--theme-ink)] uppercase transition-colors hover:border-[#FF7425] hover:text-[#FF7425]"
                         >
                           Live Demo &#8599;
                         </a>
                       )}
                     </div>
 
-                    <span className="font-mono text-[11px] text-[#9A9A9A]">
+                    <span className="font-mono text-[11px] text-[var(--theme-muted)]">
                       ESC TO CLOSE
                     </span>
                   </div>

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import BorderGlow from '@/components/BorderGlow';
 import MarqueeBanner from '@/components/MarqueeBanner';
 import SpotlightCard from '@/components/SpotlightCard';
+import { useTheme } from '@/context/useTheme';
 import {
   extractLeetCodeUsername,
   FALLBACK_LEETCODE_STATS,
@@ -111,7 +112,7 @@ function ExternalLinkIcon({ className = '' }) {
       strokeWidth="1.6"
       strokeLinecap="round"
       strokeLinejoin="round"
-      className={`h-5 w-5 text-white/35 transition-all duration-200 group-hover:text-[#FF7425] motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5 motion-reduce:transition-none ${className}`}
+      className={`h-5 w-5 text-[var(--theme-icon-muted)] transition-all duration-200 group-hover:text-[#FF7425] motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5 motion-reduce:transition-none ${className}`}
       aria-hidden="true"
     >
       <path d="M15 11.2V15a1.8 1.8 0 0 1-1.8 1.8H5A1.8 1.8 0 0 1 3.2 15V6.8A1.8 1.8 0 0 1 5 5h3.8" />
@@ -189,23 +190,23 @@ function ContactCardInner({
           <span
             className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border transition-all duration-300 motion-reduce:transition-none sm:h-16 sm:w-16 ${highlighted
               ? 'border-[#FF7425] bg-[#FF7425] text-black shadow-[0_0_24px_rgba(255,116,37,0.35)] motion-safe:scale-105'
-              : 'border-white/15 bg-[#161616] text-white group-hover:border-[#FF7425] group-hover:bg-[#FF7425] group-hover:text-black group-hover:shadow-[0_0_24px_rgba(255,116,37,0.35)] motion-safe:group-hover:scale-105'
+              : 'border-[var(--theme-border-strong)] bg-[var(--theme-surface-badge)] text-[var(--theme-ink)] group-hover:border-[#FF7425] group-hover:bg-[#FF7425] group-hover:text-black group-hover:shadow-[0_0_24px_rgba(255,116,37,0.35)] motion-safe:group-hover:scale-105'
               }`}
           >
             {icon}
           </span>
 
           <div className="min-w-0">
-            <div className="font-mono text-[10px] tracking-widest text-[#9A9A9A] uppercase">
+            <div className="font-mono text-[10px] tracking-widest text-[var(--theme-muted)] uppercase">
               {card.microLabel}
             </div>
-            <div className="mt-0.5 text-xl leading-tight font-extrabold text-white">
+            <div className="mt-0.5 text-xl leading-tight font-extrabold text-[var(--theme-ink)]">
               {card.title}
             </div>
           </div>
         </div>
 
-        <span className="max-w-full rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-1 font-mono text-[11px] whitespace-nowrap text-[#9A9A9A] transition-colors group-hover:border-[#FF7425]/40 group-hover:text-white lg:px-3">
+        <span className="max-w-full rounded-full border border-[var(--theme-border)] bg-[var(--theme-surface-subtle)] px-2.5 py-1 font-mono text-[11px] whitespace-nowrap text-[var(--theme-muted)] transition-colors group-hover:border-[#FF7425]/40 group-hover:text-[var(--theme-ink)] lg:px-3">
           {card.handlePill}
         </span>
       </div>
@@ -214,10 +215,10 @@ function ContactCardInner({
         {interactiveHint ? (
           <>
             {interactiveHint}
-            <div className="mb-4 border-t border-white/10" />
+            <div className="mb-4 border-t border-[var(--theme-border)]" />
           </>
         ) : (
-          <div className="my-5 border-t border-white/10" />
+          <div className="my-5 border-t border-[var(--theme-border)]" />
         )}
 
         {/* Bottom Action Row */}
@@ -258,7 +259,13 @@ const SPOTLIGHT_PROPS = {
   },
 };
 
-function LeetCodeFlipCard({ card, icon, ctaButtonClass }) {
+function LeetCodeFlipCard({
+  card,
+  icon,
+  ctaButtonClass,
+  glowProps,
+  spotlightProps,
+}) {
   const username = extractLeetCodeUsername(card.href);
   const [isFlipped, setIsFlipped] = useState(false);
   const [stats, setStats] = useState(null);
@@ -335,9 +342,9 @@ function LeetCodeFlipCard({ card, icon, ctaButtonClass }) {
             : 'pointer-events-auto'
             }`}
         >
-          <BorderGlow {...CONTACT_GLOW_PROPS} className={FLIP_BORDER_GLOW_CLASS}>
+          <BorderGlow {...glowProps} className={FLIP_BORDER_GLOW_CLASS}>
             <SpotlightCard
-              {...SPOTLIGHT_PROPS}
+              {...spotlightProps}
               className="h-full !rounded-[15px] !p-0"
             >
               <div
@@ -354,7 +361,7 @@ function LeetCodeFlipCard({ card, icon, ctaButtonClass }) {
                 card={card}
                 icon={icon}
                 interactiveHint={
-                  <div className="mt-2.5 mb-2 flex items-center justify-between font-mono text-[10px] tracking-widest text-[#9A9A9A]/85 uppercase transition-colors group-hover:text-[#FF7425]">
+                  <div className="mt-2.5 mb-2 flex items-center justify-between font-mono text-[10px] tracking-widest text-[var(--theme-muted)] uppercase transition-colors group-hover:text-[var(--theme-accent-label)]">
                     <span className="inline-flex items-center gap-1.5">
                       <span
                         aria-hidden="true"
@@ -412,12 +419,9 @@ function LeetCodeFlipCard({ card, icon, ctaButtonClass }) {
             : 'pointer-events-none motion-reduce:hidden'
             }`}
         >
-          <BorderGlow
-            {...CONTACT_GLOW_PROPS}
-            className={FLIP_BORDER_GLOW_CLASS}
-          >
+          <BorderGlow {...glowProps} className={FLIP_BORDER_GLOW_CLASS}>
             <SpotlightCard
-              {...SPOTLIGHT_PROPS}
+              {...spotlightProps}
               className="h-full !rounded-[15px] !p-0"
             >
               <div
@@ -436,10 +440,10 @@ function LeetCodeFlipCard({ card, icon, ctaButtonClass }) {
                     aria-hidden="true"
                     className="h-2 w-2 shrink-0 animate-pulse rounded-full bg-[#FF7425] motion-reduce:animate-none"
                   />
-                  <span className="font-semibold text-[#FF7425]">
+                  <span className="font-semibold text-[var(--theme-accent-label)]">
                     LIVE STATS
                   </span>
-                  <span className="truncate text-[#9A9A9A]">@{username}</span>
+                  <span className="truncate text-[var(--theme-muted)]">@{username}</span>
                 </div>
 
                 <button
@@ -451,7 +455,7 @@ function LeetCodeFlipCard({ card, icon, ctaButtonClass }) {
                     e.stopPropagation();
                     handleFlipToggle(false);
                   }}
-                  className="inline-flex shrink-0 cursor-pointer items-center gap-1 rounded-full border border-white/15 bg-white/[0.04] px-2.5 py-0.5 font-mono text-[10px] text-white/80 transition-colors hover:border-[#FF7425] hover:text-[#FF7425] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF7425]"
+                  className="inline-flex shrink-0 cursor-pointer items-center gap-1 rounded-full border border-[var(--theme-border-strong)] bg-[var(--theme-surface-subtle)] px-2.5 py-0.5 font-mono text-[10px] text-[var(--theme-ink-soft)] transition-colors hover:border-[#FF7425] hover:text-[#FF7425] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF7425]"
                 >
                   <span aria-hidden="true">&#8634;</span>
                   <span>Back</span>
@@ -459,51 +463,51 @@ function LeetCodeFlipCard({ card, icon, ctaButtonClass }) {
               </div>
 
               {/* 3-Column Live Stats Grid */}
-              <div className="my-2 grid grid-cols-[minmax(0,1fr)_minmax(0,0.85fr)_minmax(0,1.25fr)] gap-1.5 rounded-xl border border-white/10 bg-white/[0.02] px-2 py-2 sm:grid-cols-[minmax(0,0.85fr)_minmax(0,0.98fr)_minmax(0,1.27fr)] sm:gap-2 sm:px-2.5 sm:py-2.5">
+              <div className="my-2 grid grid-cols-[minmax(0,1fr)_minmax(0,0.85fr)_minmax(0,1.25fr)] gap-1.5 rounded-xl border border-[var(--theme-border)] bg-[var(--theme-stat-box-bg)] px-2 py-2 sm:grid-cols-[minmax(0,0.85fr)_minmax(0,0.98fr)_minmax(0,1.27fr)] sm:gap-2 sm:px-2.5 sm:py-2.5">
                 <div className="min-w-0 pr-1 sm:pr-0">
-                  <div className="font-mono text-[9px] tracking-widest whitespace-nowrap text-[#9A9A9A] uppercase">
+                  <div className="font-mono text-[9px] tracking-widest whitespace-nowrap text-[var(--theme-muted)] uppercase">
                     SOLVED
                   </div>
                   {isLoading ? (
-                    <div className="mt-1.5 h-5 w-11 animate-pulse rounded bg-white/10 motion-reduce:animate-none" />
+                    <div className="mt-1.5 h-5 w-11 animate-pulse rounded bg-[var(--theme-border)] motion-reduce:animate-none" />
                   ) : (
-                    <div className="font-display mt-0.5 text-[clamp(0.75rem,3.4vw,1.1rem)] leading-tight font-extrabold whitespace-nowrap text-white tabular-nums sm:text-xl">
+                    <div className="font-display mt-0.5 text-[clamp(0.75rem,3.4vw,1.1rem)] leading-tight font-extrabold whitespace-nowrap text-[var(--theme-ink)] tabular-nums sm:text-xl">
                       {resolvedStats.totalSolvedLabel}
                     </div>
                   )}
-                  <div className="mt-0.5 font-mono text-[8.5px] whitespace-nowrap text-[#9A9A9A] sm:text-[9px]">
+                  <div className="mt-0.5 font-mono text-[8.5px] whitespace-nowrap text-[var(--theme-muted)] sm:text-[9px]">
                     {solvedBreakdown}
                   </div>
                 </div>
 
-                <div className="min-w-0 border-l border-white/10 pr-1 pl-1.5 sm:pr-0 sm:pl-2">
-                  <div className="font-mono text-[9px] tracking-widest whitespace-nowrap text-[#9A9A9A] uppercase">
+                <div className="min-w-0 border-l border-[var(--theme-border)] pr-1 pl-1.5 sm:pr-0 sm:pl-2">
+                  <div className="font-mono text-[9px] tracking-widest whitespace-nowrap text-[var(--theme-muted)] uppercase">
                     RATING
                   </div>
                   {isLoading ? (
-                    <div className="mt-1.5 h-5 w-10 animate-pulse rounded bg-white/10 motion-reduce:animate-none" />
+                    <div className="mt-1.5 h-5 w-10 animate-pulse rounded bg-[var(--theme-border)] motion-reduce:animate-none" />
                   ) : (
-                    <div className="font-display mt-0.5 text-[clamp(0.75rem,3.4vw,1.1rem)] leading-tight font-extrabold whitespace-nowrap text-[#FF7425] tabular-nums sm:text-xl">
+                    <div className="font-display mt-0.5 text-[clamp(0.75rem,3.4vw,1.1rem)] leading-tight font-extrabold whitespace-nowrap text-[var(--theme-accent-label)] tabular-nums sm:text-xl">
                       {ratingText}
                     </div>
                   )}
-                  <div className="mt-0.5 font-mono text-[8.5px] whitespace-nowrap text-[#9A9A9A] uppercase sm:text-[9px]">
+                  <div className="mt-0.5 font-mono text-[8.5px] whitespace-nowrap text-[var(--theme-muted)] uppercase sm:text-[9px]">
                     CONTEST
                   </div>
                 </div>
 
-                <div className="min-w-0 border-l border-white/10 pl-1.5 sm:pl-2">
-                  <div className="font-mono text-[9px] tracking-widest whitespace-nowrap text-[#9A9A9A] uppercase">
+                <div className="min-w-0 border-l border-[var(--theme-border)] pl-1.5 sm:pl-2">
+                  <div className="font-mono text-[9px] tracking-widest whitespace-nowrap text-[var(--theme-muted)] uppercase">
                     RANKING
                   </div>
                   {isLoading ? (
-                    <div className="mt-1.5 h-5 w-14 animate-pulse rounded bg-white/10 motion-reduce:animate-none" />
+                    <div className="mt-1.5 h-5 w-14 animate-pulse rounded bg-[var(--theme-border)] motion-reduce:animate-none" />
                   ) : (
-                    <div className="font-display mt-0.5 text-[clamp(0.7rem,3.1vw,1rem)] leading-tight font-extrabold tracking-tight whitespace-nowrap text-white tabular-nums sm:mt-1 sm:text-[13px] lg:text-sm">
+                    <div className="font-display mt-0.5 text-[clamp(0.7rem,3.1vw,1rem)] leading-tight font-extrabold tracking-tight whitespace-nowrap text-[var(--theme-ink)] tabular-nums sm:mt-1 sm:text-[13px] lg:text-sm">
                       {rankingText}
                     </div>
                   )}
-                  <div className="mt-0.5 font-mono text-[8.5px] whitespace-nowrap text-[#9A9A9A] uppercase sm:mt-1 sm:text-[9px]">
+                  <div className="mt-0.5 font-mono text-[8.5px] whitespace-nowrap text-[var(--theme-muted)] uppercase sm:mt-1 sm:text-[9px]">
                     GLOBAL
                   </div>
                 </div>
@@ -531,7 +535,7 @@ function LeetCodeFlipCard({ card, icon, ctaButtonClass }) {
 
                 <span
                   aria-hidden="true"
-                  className="font-mono text-[10px] tracking-widest text-[#9A9A9A]/70 uppercase"
+                  className="font-mono text-[10px] tracking-widest text-[var(--theme-muted-dim)] uppercase"
                 >
                   FLIP &#8634;
                 </span>
@@ -545,7 +549,7 @@ function LeetCodeFlipCard({ card, icon, ctaButtonClass }) {
   );
 }
 
-const HEATMAP_LEVEL_CLASSES = [
+const HEATMAP_LEVEL_CLASSES_DARK = [
   'bg-white/[0.06]',
   'bg-[#FF7425]/25',
   'bg-[#FF7425]/50',
@@ -553,7 +557,25 @@ const HEATMAP_LEVEL_CLASSES = [
   'bg-[#FF7425]',
 ];
 
-function GitHubFlipCard({ card, icon, ctaButtonClass }) {
+const HEATMAP_LEVEL_CLASSES_LIGHT = [
+  'bg-black/[0.08]',
+  'bg-[#FF7425]/30',
+  'bg-[#FF7425]/55',
+  'bg-[#FF7425]/80',
+  'bg-[#FF7425]',
+];
+
+function GitHubFlipCard({
+  card,
+  icon,
+  ctaButtonClass,
+  glowProps,
+  spotlightProps,
+  isDark,
+}) {
+  const heatmapLevels = isDark
+    ? HEATMAP_LEVEL_CLASSES_DARK
+    : HEATMAP_LEVEL_CLASSES_LIGHT;
   const username = extractGitHubUsername(card.href);
   const [isFlipped, setIsFlipped] = useState(false);
   const [stats, setStats] = useState(null);
@@ -626,9 +648,9 @@ function GitHubFlipCard({ card, icon, ctaButtonClass }) {
             : 'pointer-events-auto'
             }`}
         >
-          <BorderGlow {...CONTACT_GLOW_PROPS} className={FLIP_BORDER_GLOW_CLASS}>
+          <BorderGlow {...glowProps} className={FLIP_BORDER_GLOW_CLASS}>
             <SpotlightCard
-              {...SPOTLIGHT_PROPS}
+              {...spotlightProps}
               className="h-full !rounded-[15px] !p-0"
             >
               <div
@@ -645,7 +667,7 @@ function GitHubFlipCard({ card, icon, ctaButtonClass }) {
                 card={card}
                 icon={icon}
                 interactiveHint={
-                  <div className="mt-2.5 mb-2 flex items-center justify-between font-mono text-[10px] tracking-widest text-[#9A9A9A]/85 uppercase transition-colors group-hover:text-[#FF7425]">
+                  <div className="mt-2.5 mb-2 flex items-center justify-between font-mono text-[10px] tracking-widest text-[var(--theme-muted)] uppercase transition-colors group-hover:text-[var(--theme-accent-label)]">
                     <span className="inline-flex items-center gap-1.5">
                       <span
                         aria-hidden="true"
@@ -703,12 +725,9 @@ function GitHubFlipCard({ card, icon, ctaButtonClass }) {
             : 'pointer-events-none motion-reduce:hidden'
             }`}
         >
-          <BorderGlow
-            {...CONTACT_GLOW_PROPS}
-            className={FLIP_BORDER_GLOW_CLASS}
-          >
+          <BorderGlow {...glowProps} className={FLIP_BORDER_GLOW_CLASS}>
             <SpotlightCard
-              {...SPOTLIGHT_PROPS}
+              {...spotlightProps}
               className="h-full !rounded-[15px] !p-0"
             >
               <div
@@ -727,10 +746,10 @@ function GitHubFlipCard({ card, icon, ctaButtonClass }) {
                     aria-hidden="true"
                     className="h-2 w-2 shrink-0 animate-pulse rounded-full bg-[#FF7425] motion-reduce:animate-none"
                   />
-                  <span className="shrink-0 font-semibold text-[#FF7425]">
+                  <span className="shrink-0 font-semibold text-[var(--theme-accent-label)]">
                     LIVE GITHUB
                   </span>
-                  <span className="shrink-0 rounded-full border border-white/10 bg-white/[0.04] px-2 py-0.5 text-[9.5px] font-medium whitespace-nowrap text-white/85">
+                  <span className="shrink-0 rounded-full border border-[var(--theme-border)] bg-[var(--theme-surface-subtle)] px-2 py-0.5 text-[9.5px] font-medium whitespace-nowrap text-[var(--theme-ink-soft)]">
                     {reposLabel}
                   </span>
                 </div>
@@ -744,7 +763,7 @@ function GitHubFlipCard({ card, icon, ctaButtonClass }) {
                     e.stopPropagation();
                     handleFlipToggle(false);
                   }}
-                  className="inline-flex shrink-0 cursor-pointer items-center gap-1 rounded-full border border-white/15 bg-white/[0.04] px-2.5 py-0.5 font-mono text-[10px] text-white/80 transition-colors hover:border-[#FF7425] hover:text-[#FF7425] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF7425]"
+                  className="inline-flex shrink-0 cursor-pointer items-center gap-1 rounded-full border border-[var(--theme-border-strong)] bg-[var(--theme-surface-subtle)] px-2.5 py-0.5 font-mono text-[10px] text-[var(--theme-ink-soft)] transition-colors hover:border-[#FF7425] hover:text-[#FF7425] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF7425]"
                 >
                   <span aria-hidden="true">&#8634;</span>
                   <span>Back</span>
@@ -752,7 +771,7 @@ function GitHubFlipCard({ card, icon, ctaButtonClass }) {
               </div>
 
               {/* Compact 18-Week Contribution Heatmap */}
-              <div className="my-1.5 rounded-xl border border-white/10 bg-white/[0.02] px-2.5 py-2">
+              <div className="my-1.5 rounded-xl border border-[var(--theme-border)] bg-[var(--theme-stat-box-bg)] px-2.5 py-2">
                 <div
                   role="img"
                   aria-label={`Recent GitHub contributions heatmap for @${username}`}
@@ -767,9 +786,8 @@ function GitHubFlipCard({ card, icon, ctaButtonClass }) {
                           : undefined
                       }
                       className={`h-[5px] w-full rounded-[2px] sm:h-[6px] ${isLoading
-                        ? 'animate-pulse bg-white/[0.07] motion-reduce:animate-none'
-                        : HEATMAP_LEVEL_CLASSES[cell.level] ??
-                        HEATMAP_LEVEL_CLASSES[0]
+                        ? 'animate-pulse bg-[var(--theme-border)] motion-reduce:animate-none'
+                        : heatmapLevels[cell.level] ?? heatmapLevels[0]
                         }`}
                     />
                   ))}
@@ -796,7 +814,7 @@ function GitHubFlipCard({ card, icon, ctaButtonClass }) {
                   </span>
                 </a>
 
-                <span className="font-mono text-[10px] tracking-widest whitespace-nowrap text-[#9A9A9A]/80 uppercase">
+                <span className="font-mono text-[10px] tracking-widest whitespace-nowrap text-[var(--theme-muted)] uppercase">
                   {yearlyLabel}
                 </span>
               </div>
@@ -861,8 +879,8 @@ function EmailContactCard({
                   onCopyEmail();
                 }}
                 className={`inline-flex cursor-pointer items-center gap-2 rounded-xl border px-4 py-2.5 text-xs font-semibold tracking-wide whitespace-nowrap transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF7425] sm:text-sm md:px-3 md:text-xs lg:px-4 lg:text-sm motion-safe:active:scale-95 motion-reduce:transition-none ${copied
-                  ? 'border-[#FF7425] bg-[#FF7425]/15 text-[#FF7425] motion-safe:scale-105'
-                  : 'border-white/15 bg-white/[0.04] text-white hover:border-[#FF7425] hover:text-[#FF7425]'
+                  ? 'border-[#FF7425] bg-[#FF7425]/15 text-[var(--theme-accent-label)] motion-safe:scale-105'
+                  : 'border-[var(--theme-border-strong)] bg-[var(--theme-surface-subtle)] text-[var(--theme-ink)] hover:border-[#FF7425] hover:text-[#FF7425]'
                   }`}
               >
                 <span>
@@ -926,6 +944,7 @@ function StandardContactCard({
 }
 
 export default function Contact({ profile }) {
+  const { isDark } = useTheme();
   const [copied, setCopied] = useState(false);
   const timerRef = useRef(null);
 
@@ -987,7 +1006,19 @@ export default function Contact({ profile }) {
   const glowCardClass =
     'group h-full transition-transform duration-300 ease-out motion-safe:hover:-translate-y-1.5 motion-safe:active:scale-[0.985] motion-reduce:transition-none';
 
-  const glowProps = CONTACT_GLOW_PROPS;
+  const glowProps = {
+    ...CONTACT_GLOW_PROPS,
+    backgroundColor: isDark ? '#0E0E0E' : '#F4EAD2',
+    glowIntensity: isDark ? 0.85 : 0.72,
+    fillOpacity: isDark ? 0.35 : 0.24,
+  };
+
+  const spotlightProps = {
+    ...SPOTLIGHT_PROPS,
+    spotlightColor: isDark
+      ? 'rgba(255, 116, 37, 0.22)'
+      : 'rgba(255, 116, 37, 0.18)',
+  };
 
   const ctaButtonClass =
     'group/btn inline-flex items-center gap-2 rounded-xl bg-[#FF7425] px-5 py-2.5 text-xs font-semibold tracking-wide text-black shadow-[0_6px_20px_rgba(255,116,37,0.22)] transition-all duration-200 hover:bg-[#ff8540] hover:shadow-[0_8px_28px_rgba(255,116,37,0.38)] motion-safe:active:scale-95 motion-reduce:transition-none sm:text-sm';
@@ -1000,6 +1031,8 @@ export default function Contact({ profile }) {
       card={card}
       icon={getCardIcon(card)}
       ctaButtonClass={ctaButtonClass}
+      glowProps={glowProps}
+      spotlightProps={spotlightProps}
     />
   );
 
@@ -1009,6 +1042,9 @@ export default function Contact({ profile }) {
       card={card}
       icon={getCardIcon(card)}
       ctaButtonClass={ctaButtonClass}
+      glowProps={glowProps}
+      spotlightProps={spotlightProps}
+      isDark={isDark}
     />
   );
 
@@ -1044,12 +1080,12 @@ export default function Contact({ profile }) {
       <div className="mx-auto max-w-[1520px] px-6 pt-24 pb-12 md:px-12 xl:px-16">
         {/* Header Row */}
         <div>
-          <h2 className="font-display text-4xl leading-[1.05] font-extrabold tracking-tight text-white uppercase sm:text-5xl md:text-6xl">
+          <h2 className="font-display text-4xl leading-[1.05] font-extrabold tracking-tight text-[var(--theme-ink)] uppercase sm:text-5xl md:text-6xl">
             LET&apos;S BUILD{' '}
             <span className="text-outline-orange">RELIABLE</span> SYSTEMS
           </h2>
 
-          <p className="mt-4 font-mono text-xs tracking-wider text-[#9A9A9A] uppercase sm:text-sm">
+          <p className="mt-4 font-mono text-xs tracking-wider text-[var(--theme-muted)] uppercase sm:text-sm">
             {availabilityText} &middot; {locationText}
           </p>
         </div>
@@ -1065,7 +1101,7 @@ export default function Contact({ profile }) {
         </div>
 
         {/* Bottom Copyright Bar */}
-        <div className="mt-16 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-8 pr-14 font-mono text-xs text-[#9A9A9A] sm:flex-row sm:items-center">
+        <div className="mt-16 flex flex-col items-start justify-between gap-4 border-t border-[var(--theme-border)] pt-8 pr-14 font-mono text-xs text-[var(--theme-muted)] sm:flex-row sm:items-center">
           <span>
             &copy; {CURRENT_YEAR} {(profile.name ?? 'AMIT KUMAR').toUpperCase()}
           </span>

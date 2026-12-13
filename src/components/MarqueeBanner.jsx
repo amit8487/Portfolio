@@ -18,7 +18,7 @@ export default function MarqueeBanner({
           <div key={`${keyPrefix}-${idx}`} className="flex shrink-0 items-center">
             <span
               className={`font-display text-5xl font-extrabold tracking-tight uppercase sm:text-7xl md:text-8xl ${
-                useOutline ? 'text-outline-orange' : 'text-white'
+                useOutline ? 'text-outline-orange' : 'text-[var(--theme-ink)]'
               }`}
             >
               {text}
@@ -38,7 +38,7 @@ export default function MarqueeBanner({
   return (
     <div
       aria-label={text}
-      className="group flex overflow-hidden border-y border-white/10 bg-black py-6 select-none md:py-8"
+      className="group flex overflow-hidden border-y border-[var(--theme-border)] bg-[var(--theme-bg)] py-6 select-none md:py-8"
     >
       {renderTrack('a')}
       <div aria-hidden="true" className="flex shrink-0 items-center">

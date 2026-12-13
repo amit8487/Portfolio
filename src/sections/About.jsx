@@ -3,9 +3,9 @@ import { useLenis } from 'lenis/react';
 import Lanyard from '@/components/Lanyard';
 import { loadBadgePhoto, renderBadgeFaces } from '@/utils/lanyardBadge';
 import BorderGlow from '../components/BorderGlow';
+import { useTheme } from '@/context/useTheme';
 
 const HIGHLIGHT_GLOW_PROPS = {
-  backgroundColor: '#0E0E0E',
   borderRadius: 10,
   glowColor: '22 100% 57%',
   colors: ['#FF7425', '#FFB36B', '#FF5500'],
@@ -13,10 +13,10 @@ const HIGHLIGHT_GLOW_PROPS = {
   glowIntensity: 0.85,
   coneSpread: 25,
   edgeSensitivity: 28,
-  fillOpacity: 0.35,
 };
 
 export default function About({ about }) {
+  const { isDark } = useTheme();
   const lenis = useLenis();
   const [badgeFaces, setBadgeFaces] = useState({ frontUrl: '', backUrl: '' });
 
@@ -66,18 +66,23 @@ export default function About({ about }) {
   };
 
   const highlights = about.highlights ?? [];
+  const highlightGlowProps = {
+    ...HIGHLIGHT_GLOW_PROPS,
+    backgroundColor: isDark ? '#0E0E0E' : '#F4EAD2',
+    fillOpacity: isDark ? 0.35 : 0.25,
+  };
 
   return (
     <section
       id="about"
-      className="relative z-10 mx-auto max-w-[1520px] border-t border-white/10 px-6 py-24 md:px-12 md:py-32 xl:px-16"
+      className="relative z-10 mx-auto max-w-[1520px] border-t border-[var(--theme-border)] px-6 py-24 md:px-12 md:py-32 xl:px-16"
     >
       <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 xl:gap-16">
         {/* Left Column: Interactive 3D Lanyard Stage */}
         <div className="relative lg:col-span-5">
           <div
             aria-label={about.photoAlt ?? 'Interactive 3D identity badge'}
-            className="relative h-[460px] w-full touch-pan-y overflow-hidden border border-white/10 bg-[#0A0A0A]/40 sm:h-[520px] lg:h-[600px]"
+            className="relative h-[460px] w-full touch-pan-y overflow-hidden border border-[var(--theme-border)] bg-[var(--theme-surface-stage)] sm:h-[520px] lg:h-[600px]"
           >
             {/* Subtle corner grid aura */}
             <div
@@ -110,7 +115,7 @@ export default function About({ about }) {
               className="h-full w-full"
             />
 
-            <span className="pointer-events-none absolute inset-x-0 bottom-4 z-10 text-center font-mono text-[11px] tracking-widest text-[#9A9A9A] uppercase">
+            <span className="pointer-events-none absolute inset-x-0 bottom-4 z-10 text-center font-mono text-[11px] tracking-widest text-[var(--theme-muted)] uppercase">
               {about.stageHint ?? 'DRAG OR THROW BADGE'}
             </span>
           </div>
@@ -118,14 +123,14 @@ export default function About({ about }) {
 
         {/* Right Column: Editorial About Me Content */}
         <div className="min-w-0 overflow-visible [container-type:inline-size] lg:col-span-7">
-          <h2 className="font-display text-[clamp(1.75rem,7.4cqw,2.75rem)] leading-[1.06] font-extrabold tracking-tight text-white uppercase lg:text-[clamp(2rem,7.4cqw,3.5rem)]">
+          <h2 className="font-display text-[clamp(1.75rem,7.4cqw,2.75rem)] leading-[1.06] font-extrabold tracking-tight text-[var(--theme-ink)] uppercase lg:text-[clamp(2rem,7.4cqw,3.5rem)]">
             {about.headingPrefix ?? 'ABOUT'}{' '}
             <span className="text-outline-orange">
               {about.headingAccent ?? 'ME'}
             </span>
           </h2>
 
-          <div className="mt-6 max-w-2xl space-y-4 text-sm leading-relaxed text-[#9A9A9A] md:text-base">
+          <div className="mt-6 max-w-2xl space-y-4 text-sm leading-relaxed text-[var(--theme-muted)] md:text-base">
             {(about.paragraphs ?? []).map(paragraph => (
               <p key={paragraph}>{paragraph}</p>
             ))}
@@ -136,14 +141,14 @@ export default function About({ about }) {
             {highlights.map(item => (
               <BorderGlow
                 key={item.label}
-                {...HIGHLIGHT_GLOW_PROPS}
+                {...highlightGlowProps}
                 className="h-full"
               >
                 <div className="flex h-full flex-col justify-between p-4">
-                  <div className="font-mono text-[11px] tracking-widest text-[#FF7425] uppercase">
+                  <div className="font-mono text-[11px] tracking-widest text-[var(--theme-accent-label)] uppercase">
                     {item.label}
                   </div>
-                  <div className="mt-2 text-sm font-semibold text-white">
+                  <div className="mt-2 text-sm font-semibold text-[var(--theme-ink)]">
                     {item.value}
                   </div>
                 </div>
@@ -157,7 +162,7 @@ export default function About({ about }) {
               type="button"
               onClick={handleViewProjects}
               data-cursor="hover"
-              className="rounded-full bg-[#FF7425] px-7 py-3 text-xs font-semibold tracking-widest text-black uppercase transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF7425]"
+              className="rounded-full bg-[#FF7425] px-7 py-3 text-xs font-semibold tracking-widest text-black uppercase transition-colors hover:bg-[var(--theme-ink)] hover:text-[var(--theme-bg)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF7425]"
             >
               {about.primaryCtaLabel ?? 'VIEW PROJECTS'} &#8600;
             </button>
@@ -167,7 +172,7 @@ export default function About({ about }) {
               target="_blank"
               rel="noopener noreferrer"
               data-cursor="hover"
-              className="rounded-full border border-white/25 px-7 py-3 text-xs font-semibold tracking-widest text-white uppercase transition-colors hover:border-[#FF7425] hover:text-[#FF7425] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF7425]"
+              className="rounded-full border border-[var(--theme-border-cta)] px-7 py-3 text-xs font-semibold tracking-widest text-[var(--theme-ink)] uppercase transition-colors hover:border-[#FF7425] hover:text-[#FF7425] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF7425]"
             >
               {about.secondaryCtaLabel ?? 'RESUME PDF'} &#8599;
             </a>

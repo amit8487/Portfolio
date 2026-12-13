@@ -47,7 +47,7 @@ export default function ScrollProgressBtn() {
       type="button"
       onClick={handleScrollTop}
       aria-label="Scroll back to top"
-      className="group fixed right-6 bottom-6 z-40 flex h-11 w-11 items-center justify-center rounded-full bg-[#0E0E0E] text-white transition-transform duration-200 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF7425]"
+      className="group fixed right-6 bottom-6 z-40 flex h-11 w-11 items-center justify-center rounded-full bg-[var(--theme-surface)] text-[var(--theme-ink)] transition-transform duration-200 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF7425]"
     >
       <svg
         width={SIZE}
@@ -61,7 +61,7 @@ export default function ScrollProgressBtn() {
           cy={SIZE / 2}
           r={RADIUS}
           fill="none"
-          stroke="rgba(255, 255, 255, 0.14)"
+          stroke="var(--theme-border-strong)"
           strokeWidth={STROKE}
         />
         <circle
@@ -82,7 +82,7 @@ export default function ScrollProgressBtn() {
         fill="none"
         stroke="currentColor"
         strokeWidth="1.75"
-        className="relative z-10 h-4 w-4 text-white transition-colors duration-200 group-hover:text-[#FF7425]"
+        className="relative z-10 h-4 w-4 text-[var(--theme-ink)] transition-colors duration-200 group-hover:text-[#FF7425]"
         aria-hidden="true"
       >
         <path

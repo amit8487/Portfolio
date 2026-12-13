@@ -27,7 +27,7 @@ export default function RotatingBadge({
       onClick={handleClick}
       data-cursor="hover"
       aria-label="Scroll to explore about section"
-      className="group relative flex h-[104px] w-[104px] items-center justify-center rounded-full border border-white/15 bg-black/50 transition-colors duration-200 hover:border-[#FF7425] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF7425]"
+      className="group relative flex h-[104px] w-[104px] items-center justify-center rounded-full border border-[var(--theme-border-strong)] bg-[var(--theme-badge-bg)] transition-colors duration-200 hover:border-[#FF7425] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF7425]"
     >
       <svg
         viewBox="0 0 104 104"
@@ -43,11 +43,11 @@ export default function RotatingBadge({
           />
         </defs>
         <text
-          fill="#9A9A9A"
+          fill="var(--theme-muted)"
           fontSize="7.6"
           fontWeight="600"
           letterSpacing="1.6"
-          className="font-mono uppercase transition-colors duration-200 group-hover:fill-white"
+          className="font-mono uppercase transition-colors duration-200 group-hover:fill-[var(--theme-ink)]"
         >
           <textPath
             href={`#${pathId}`}

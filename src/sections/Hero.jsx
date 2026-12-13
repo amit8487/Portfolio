@@ -2,6 +2,7 @@ import { Fragment, useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { useLenis } from 'lenis/react';
 import RotatingBadge from '@/components/RotatingBadge';
+import { useTheme } from '@/context/useTheme';
 
 function StatCounter({ value, suffix = '', label }) {
   const target = Number(value) || 0;
@@ -36,7 +37,7 @@ function StatCounter({ value, suffix = '', label }) {
         {count}
         {suffix}
       </div>
-      <div className="mt-1 font-mono text-[11px] tracking-widest text-[#9A9A9A] uppercase">
+      <div className="mt-1 font-mono text-[11px] tracking-widest text-[var(--theme-muted)] uppercase">
         {label}
       </div>
     </div>
@@ -44,6 +45,7 @@ function StatCounter({ value, suffix = '', label }) {
 }
 
 export default function Hero({ profile }) {
+  const { isDark } = useTheme();
   const sectionRef = useRef(null);
   const orbRef = useRef(null);
   const headlineWrapperRef = useRef(null);
@@ -229,7 +231,7 @@ export default function Hero({ profile }) {
       <aside
         aria-label="Social links"
         style={{ writingMode: 'vertical-rl', transform: 'rotate(180deg)' }}
-        className="absolute top-1/2 left-6 z-20 hidden -translate-y-1/2 items-center gap-3 font-mono text-[11px] tracking-widest text-[#9A9A9A] uppercase lg:flex"
+        className="absolute top-1/2 left-6 z-20 hidden -translate-y-1/2 items-center gap-3 font-mono text-[11px] tracking-widest text-[var(--theme-muted)] uppercase lg:flex"
       >
         {socialLinks.map((item, idx) => (
           <Fragment key={item.label}>
@@ -251,7 +253,7 @@ export default function Hero({ profile }) {
       <aside
         aria-label="Developer stack indicator"
         style={{ writingMode: 'vertical-rl' }}
-        className="absolute top-1/2 right-6 z-20 hidden -translate-y-1/2 items-center gap-3 font-mono text-[11px] tracking-widest text-[#9A9A9A] uppercase lg:flex"
+        className="absolute top-1/2 right-6 z-20 hidden -translate-y-1/2 items-center gap-3 font-mono text-[11px] tracking-widest text-[var(--theme-muted)] uppercase lg:flex"
       >
         <span
           className="h-2 w-2 animate-pulse rounded-full bg-[#FF7425]"
@@ -267,7 +269,7 @@ export default function Hero({ profile }) {
       <div className="relative my-6 grid w-full grid-cols-[minmax(0,1fr)] place-items-center">
         <div
           ref={orbRef}
-          className="relative col-start-1 row-start-1 h-[240px] w-[240px] overflow-hidden rounded-full border border-white/10 bg-[#0E0E0E] will-change-transform sm:h-[320px] sm:w-[320px] md:h-[400px] md:w-[400px]"
+          className="relative col-start-1 row-start-1 h-[240px] w-[240px] overflow-hidden rounded-full border border-[var(--theme-border)] bg-[var(--theme-surface)] will-change-transform sm:h-[320px] sm:w-[320px] md:h-[400px] md:w-[400px]"
         >
           {hero.portraitUrl ? (
             <img
@@ -276,7 +278,10 @@ export default function Hero({ profile }) {
               className="h-full w-full object-cover grayscale contrast-125"
             />
           ) : (
-            <div className="pointer-events-none relative h-full w-full bg-[#090909]" aria-hidden="true">
+            <div
+              className="pointer-events-none relative h-full w-full bg-[var(--theme-orb-bg)]"
+              aria-hidden="true"
+            >
               {/* Abstract monochrome + amber-tinted editorial geometry */}
               <svg
                 viewBox="0 0 400 400"
@@ -285,9 +290,21 @@ export default function Hero({ profile }) {
               >
                 <defs>
                   <radialGradient id="heroOrbCore" cx="44%" cy="40%" r="58%">
-                    <stop offset="0%" stopColor="#FF7425" stopOpacity="0.22" />
-                    <stop offset="45%" stopColor="#1B1613" stopOpacity="0.55" />
-                    <stop offset="100%" stopColor="#000000" stopOpacity="0.98" />
+                    <stop
+                      offset="0%"
+                      stopColor="#FF7425"
+                      stopOpacity={isDark ? '0.22' : '0.18'}
+                    />
+                    <stop
+                      offset="45%"
+                      stopColor={isDark ? '#1B1613' : '#EFE0BE'}
+                      stopOpacity={isDark ? '0.55' : '0.62'}
+                    />
+                    <stop
+                      offset="100%"
+                      stopColor={isDark ? '#000000' : '#FCF5E3'}
+                      stopOpacity={isDark ? '0.98' : '0.96'}
+                    />
                   </radialGradient>
                 </defs>
                 <rect width="400" height="400" fill="url(#heroOrbCore)" />
@@ -298,7 +315,11 @@ export default function Hero({ profile }) {
                     cx="200"
                     cy="200"
                     r="152"
-                    stroke="rgba(255, 255, 255, 0.11)"
+                    stroke={
+                      isDark
+                        ? 'rgba(255, 255, 255, 0.11)'
+                        : 'rgba(17, 17, 17, 0.16)'
+                    }
                     strokeWidth="1"
                     strokeDasharray="4 6"
                   />
@@ -310,23 +331,39 @@ export default function Hero({ profile }) {
                     cx="200"
                     cy="200"
                     r="110"
-                    stroke="rgba(255, 116, 37, 0.28)"
+                    stroke={
+                      isDark
+                        ? 'rgba(255, 116, 37, 0.28)'
+                        : 'rgba(217, 91, 20, 0.34)'
+                    }
                     strokeWidth="1"
                   />
                   <circle
                     cx="310"
                     cy="200"
                     r="1.75"
-                    fill="rgba(255, 116, 37, 0.65)"
+                    fill={
+                      isDark
+                        ? 'rgba(255, 116, 37, 0.65)'
+                        : 'rgba(217, 91, 20, 0.72)'
+                    }
                   />
                   <path
                     d="M40 270 C 130 190, 240 120, 360 135"
-                    stroke="rgba(255, 116, 37, 0.35)"
+                    stroke={
+                      isDark
+                        ? 'rgba(255, 116, 37, 0.35)'
+                        : 'rgba(217, 91, 20, 0.42)'
+                    }
                     strokeWidth="1.25"
                   />
                   <path
                     d="M55 310 C 165 230, 255 170, 355 215"
-                    stroke="rgba(255, 255, 255, 0.14)"
+                    stroke={
+                      isDark
+                        ? 'rgba(255, 255, 255, 0.14)'
+                        : 'rgba(17, 17, 17, 0.16)'
+                    }
                     strokeWidth="1"
                   />
                 </g>
@@ -337,21 +374,33 @@ export default function Hero({ profile }) {
                     cx="200"
                     cy="200"
                     r="64"
-                    stroke="rgba(255, 255, 255, 0.14)"
+                    stroke={
+                      isDark
+                        ? 'rgba(255, 255, 255, 0.14)'
+                        : 'rgba(17, 17, 17, 0.18)'
+                    }
                     strokeWidth="1"
                   />
                   <circle
                     cx="200"
                     cy="136"
                     r="1.5"
-                    fill="rgba(255, 255, 255, 0.45)"
+                    fill={
+                      isDark
+                        ? 'rgba(255, 255, 255, 0.45)'
+                        : 'rgba(17, 17, 17, 0.45)'
+                    }
                   />
                   <line
                     x1="200"
                     y1="24"
                     x2="200"
                     y2="376"
-                    stroke="rgba(255, 255, 255, 0.06)"
+                    stroke={
+                      isDark
+                        ? 'rgba(255, 255, 255, 0.06)'
+                        : 'rgba(17, 17, 17, 0.08)'
+                    }
                     strokeWidth="1"
                   />
                   <line
@@ -359,7 +408,11 @@ export default function Hero({ profile }) {
                     y1="200"
                     x2="376"
                     y2="200"
-                    stroke="rgba(255, 255, 255, 0.06)"
+                    stroke={
+                      isDark
+                        ? 'rgba(255, 255, 255, 0.06)'
+                        : 'rgba(17, 17, 17, 0.08)'
+                    }
                     strokeWidth="1"
                   />
                 </g>
@@ -367,15 +420,17 @@ export default function Hero({ profile }) {
             </div>
           )}
 
-          {/* Dark radial vignette + subtle #FF7425 rim light */}
+          {/* Radial vignette + subtle #FF7425 rim light */}
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 rounded-full"
             style={{
-              background:
-                'radial-gradient(circle at center, rgba(0,0,0,0.08) 32%, rgba(0,0,0,0.78) 88%, rgba(0,0,0,0.96) 100%)',
-              boxShadow:
-                'inset 0 0 36px rgba(255, 116, 37, 0.18), inset -18px -24px 48px rgba(0, 0, 0, 0.92)',
+              background: isDark
+                ? 'radial-gradient(circle at center, rgba(0,0,0,0.08) 32%, rgba(0,0,0,0.78) 88%, rgba(0,0,0,0.96) 100%)'
+                : 'radial-gradient(circle at center, rgba(252,245,227,0.04) 34%, rgba(244,234,210,0.68) 88%, rgba(252,245,227,0.94) 100%)',
+              boxShadow: isDark
+                ? 'inset 0 0 36px rgba(255, 116, 37, 0.18), inset -18px -24px 48px rgba(0, 0, 0, 0.92)'
+                : 'inset 0 0 36px rgba(255, 116, 37, 0.16), inset -18px -24px 48px rgba(217, 200, 168, 0.45)',
             }}
           />
         </div>
@@ -383,7 +438,7 @@ export default function Hero({ profile }) {
         <div className="relative z-10 col-start-1 row-start-1 flex w-full min-w-0 flex-col items-center">
           <span
             id="hero-name-origin"
-            className="font-display invisible mb-4 block text-[1.5rem] leading-none font-extrabold tracking-[0.18em] whitespace-nowrap text-white uppercase select-none motion-reduce:visible sm:text-[2.25rem] md:mb-6 md:text-[2.7rem]"
+            className="font-display invisible mb-4 block text-[1.5rem] leading-none font-extrabold tracking-[0.18em] whitespace-nowrap text-[var(--theme-ink)] uppercase select-none motion-reduce:visible sm:text-[2.25rem] md:mb-6 md:text-[2.7rem]"
           >
             {(profile.name ?? 'AMIT KUMAR').toUpperCase()}
           </span>
@@ -393,13 +448,13 @@ export default function Hero({ profile }) {
             className="w-full min-w-0 origin-center will-change-transform"
           >
             <h1 className="font-display flex w-full min-w-0 flex-col items-center text-center font-extrabold tracking-tight uppercase leading-[0.88] select-none">
-              <span className="hero-headline-line block text-[6.56vw] text-white sm:text-[6.88vw] md:text-[6.24vw]">
+              <span className="hero-headline-line block text-[6.56vw] text-[var(--theme-ink)] sm:text-[6.88vw] md:text-[6.24vw]">
                 {headline[0]}
               </span>
               <span className="hero-headline-line text-outline-orange block text-[6.56vw] sm:text-[6.88vw] md:text-[6.24vw]">
                 {headline[1]}
               </span>
-              <span className="hero-headline-line block text-[6.56vw] text-white sm:text-[6.88vw] md:text-[6.24vw]">
+              <span className="hero-headline-line block text-[6.56vw] text-[var(--theme-ink)] sm:text-[6.88vw] md:text-[6.24vw]">
                 {headline[2]}
               </span>
             </h1>
@@ -428,7 +483,7 @@ export default function Hero({ profile }) {
 
         {/* Right: Concise Pitch + Pill CTA */}
         <div className="flex flex-col items-start gap-4 md:items-end md:text-right">
-          <p className="max-w-xs text-sm leading-relaxed text-[#9A9A9A]">
+          <p className="max-w-xs text-sm leading-relaxed text-[var(--theme-muted)]">
             {hero.pitch ??
               'Building fast APIs, reliable backend systems, and algorithmically sound software in Python & C++.'}
           </p>
@@ -436,7 +491,7 @@ export default function Hero({ profile }) {
             type="button"
             onClick={scrollToProjects}
             data-cursor="hover"
-            className="rounded-full border border-white/25 px-6 py-2.5 text-xs font-semibold tracking-widest text-white uppercase transition-all hover:border-[#FF7425] hover:bg-[#FF7425] hover:text-black focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF7425]"
+            className="rounded-full border border-[var(--theme-border-cta)] px-6 py-2.5 text-xs font-semibold tracking-widest text-[var(--theme-ink)] uppercase transition-all hover:border-[#FF7425] hover:bg-[#FF7425] hover:text-black focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF7425]"
           >
             {hero.ctaLabel ?? 'VIEW WORK'} &#8599;
           </button>

@@ -1,7 +1,9 @@
 import { useRef, useState } from 'react';
 import { useLenis } from 'lenis/react';
+import { useTheme } from '@/context/useTheme';
 
 export default function Capabilities({ capabilities = [] }) {
+  const { isDark } = useTheme();
   const rightColRef = useRef(null);
   const lenis = useLenis();
   const [hoveredId, setHoveredId] = useState(null);
@@ -53,13 +55,13 @@ export default function Capabilities({ capabilities = [] }) {
         {/* Left Column: Sticky Intro & CTA */}
         <div className="min-w-0 lg:sticky lg:top-28 lg:col-span-5">
           <div className="w-full min-w-0 [container-type:inline-size]">
-            <h2 className="font-display text-[clamp(1.2rem,7.4cqw,2.75rem)] leading-[1.05] font-extrabold tracking-tight text-white uppercase lg:text-[clamp(1.9rem,7.8cqw,3.5rem)]">
+            <h2 className="font-display text-[clamp(1.2rem,7.4cqw,2.75rem)] leading-[1.05] font-extrabold tracking-tight text-[var(--theme-ink)] uppercase lg:text-[clamp(1.9rem,7.8cqw,3.5rem)]">
               <span className="block">CORE</span>
               <span className="text-outline-orange block">ENGINEERING</span>
               <span className="block">STACK</span>
             </h2>
 
-            <p className="mt-5 max-w-md text-base leading-relaxed text-[#9A9A9A] md:text-lg">
+            <p className="mt-5 max-w-md text-base leading-relaxed text-[var(--theme-muted)] md:text-lg">
               Focused on clean API design, algorithmic efficiency, and reliable
               data layers built for production.
             </p>
@@ -68,7 +70,7 @@ export default function Capabilities({ capabilities = [] }) {
               type="button"
               onClick={handleConnect}
               data-cursor="hover"
-              className="mt-8 rounded-full border border-white/25 px-8 py-3.5 text-xs font-semibold tracking-widest text-white uppercase transition-all hover:border-[#FF7425] hover:bg-[#FF7425] hover:text-black focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF7425]"
+              className="mt-8 rounded-full border border-[var(--theme-border-cta)] px-8 py-3.5 text-xs font-semibold tracking-widest text-[var(--theme-ink)] uppercase transition-all hover:border-[#FF7425] hover:bg-[#FF7425] hover:text-black focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF7425]"
             >
               LET&apos;S CONNECT &#8600;
             </button>
@@ -90,7 +92,7 @@ export default function Capabilities({ capabilities = [] }) {
                   key={item.id}
                   onMouseEnter={e => updatePreviewPosition(e, item)}
                   onMouseMove={e => updatePreviewPosition(e, item)}
-                  className="group relative border-t border-white/10 transition-colors duration-300 last:border-b"
+                  className="group relative border-t border-[var(--theme-border)] transition-colors duration-300 last:border-b"
                 >
                   <button
                     type="button"
@@ -103,16 +105,16 @@ export default function Capabilities({ capabilities = [] }) {
                   >
                     <div className="min-w-0 flex-1 pr-2">
                       <div className="flex min-w-0 items-baseline gap-4 sm:gap-6">
-                        <span className="shrink-0 font-mono text-sm text-[#9A9A9A] transition-colors duration-300 group-hover:text-[#FF7425]">
+                        <span className="shrink-0 font-mono text-sm text-[var(--theme-muted)] transition-colors duration-300 group-hover:text-[var(--theme-accent-label)]">
                           {item.index}
                         </span>
-                        <h3 className="font-display min-w-0 text-xl leading-tight font-extrabold tracking-tight text-white uppercase transition-all duration-300 group-hover:translate-x-2 group-hover:text-[#FF7425] sm:text-2xl xl:text-[1.9rem]">
+                        <h3 className="font-display min-w-0 text-xl leading-tight font-extrabold tracking-tight text-[var(--theme-ink)] uppercase transition-all duration-300 group-hover:translate-x-2 group-hover:text-[var(--theme-accent-label)] sm:text-2xl xl:text-[1.9rem]">
                           {item.title}
                         </h3>
                       </div>
 
                       <div className="mt-2 pl-8 sm:pl-10">
-                        <p className="max-w-lg text-sm text-[#9A9A9A]">
+                        <p className="max-w-lg text-sm text-[var(--theme-muted)]">
                           {item.summary}
                         </p>
 
@@ -120,7 +122,7 @@ export default function Capabilities({ capabilities = [] }) {
                           {(item.tags ?? []).map(tag => (
                             <span
                               key={tag}
-                              className="border border-white/10 px-2.5 py-0.5 font-mono text-[11px] text-white/70"
+                              className="border border-[var(--theme-border)] px-2.5 py-0.5 font-mono text-[11px] text-[var(--theme-ink-70)]"
                             >
                               {tag}
                             </span>
@@ -131,7 +133,7 @@ export default function Capabilities({ capabilities = [] }) {
 
                     <span
                       aria-hidden="true"
-                      className="mt-1 flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/20 text-white transition-all duration-300 group-hover:rotate-45 group-hover:border-[#FF7425] group-hover:bg-[#FF7425] group-hover:text-black"
+                      className="mt-1 flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[var(--theme-border-pill)] text-[var(--theme-ink)] transition-all duration-300 group-hover:rotate-45 group-hover:border-[#FF7425] group-hover:bg-[#FF7425] group-hover:text-black"
                     >
                       <svg
                         viewBox="0 0 16 16"
@@ -151,15 +153,15 @@ export default function Capabilities({ capabilities = [] }) {
 
                   {/* Mobile / Touch Expandable Accordion Highlights */}
                   {isExpanded && (
-                    <div className="mb-6 ml-8 border border-[#FF7425]/40 bg-[#111111] p-4 sm:ml-10 lg:hidden">
-                      <div className="font-mono text-[10px] tracking-widest text-[#FF7425] uppercase">
+                    <div className="mb-6 ml-8 border border-[#FF7425]/40 bg-[var(--theme-surface-elevated)] p-4 sm:ml-10 lg:hidden">
+                      <div className="font-mono text-[10px] tracking-widest text-[var(--theme-accent-label)] uppercase">
                         // ARCHITECTURE FOCUS
                       </div>
                       <ul className="mt-3 space-y-2">
                         {(item.highlights ?? []).map(point => (
                           <li
                             key={point}
-                            className="flex items-start gap-2.5 text-xs leading-relaxed text-white/85"
+                            className="flex items-start gap-2.5 text-xs leading-relaxed text-[var(--theme-ink-soft)]"
                           >
                             <span
                               aria-hidden="true"
@@ -187,7 +189,7 @@ export default function Capabilities({ capabilities = [] }) {
             <div
               aria-hidden="true"
               style={{ top: `${previewTop}px` }}
-              className={`pointer-events-none absolute right-16 z-20 hidden w-64 rotate-[-4deg] border border-[#FF7425]/50 bg-[#111111] p-5 shadow-2xl transition-all duration-300 ease-out lg:block ${hoveredId
+              className={`pointer-events-none absolute right-16 z-20 hidden w-64 rotate-[-4deg] border border-[#FF7425]/50 bg-[var(--theme-surface-elevated)] p-5 shadow-2xl transition-all duration-300 ease-out lg:block ${hoveredId
                 ? 'translate-y-0 scale-100 opacity-100'
                 : 'translate-y-2 scale-95 opacity-0'
                 }`}
@@ -202,12 +204,13 @@ export default function Capabilities({ capabilities = [] }) {
                 <div
                   className="relative"
                   style={{
-                    backgroundImage:
-                      'linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px)',
+                    backgroundImage: isDark
+                      ? 'linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px)'
+                      : 'linear-gradient(rgba(17,17,17,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(17,17,17,0.04) 1px, transparent 1px)',
                     backgroundSize: '20px 20px',
                   }}
                 >
-                  <div className="font-mono text-[10px] tracking-widest text-[#FF7425] uppercase">
+                  <div className="font-mono text-[10px] tracking-widest text-[var(--theme-accent-label)] uppercase">
                     // ARCHITECTURE FOCUS
                   </div>
 
@@ -215,7 +218,7 @@ export default function Capabilities({ capabilities = [] }) {
                     {(previewItem.highlights ?? []).map(point => (
                       <li
                         key={point}
-                        className="flex items-start gap-2 text-xs leading-relaxed text-white/85"
+                        className="flex items-start gap-2 text-xs leading-relaxed text-[var(--theme-ink-soft)]"
                       >
                         <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#FF7425]" />
                         <span>{point}</span>
@@ -223,7 +226,7 @@ export default function Capabilities({ capabilities = [] }) {
                     ))}
                   </ul>
 
-                  <div className="mt-4 flex items-center justify-between border-t border-white/10 pt-3 font-mono text-[10px] tracking-wider text-[#9A9A9A]">
+                  <div className="mt-4 flex items-center justify-between border-t border-[var(--theme-border)] pt-3 font-mono text-[10px] tracking-wider text-[var(--theme-muted)]">
                     <span>READY // PRODUCTION</span>
                     <span className="h-1.5 w-1.5 rounded-full bg-[#FF7425]" />
                   </div>

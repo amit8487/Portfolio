@@ -115,7 +115,7 @@ export default function HeroNameMorph({ profile }) {
     <div
       ref={morphRef}
       aria-hidden="true"
-      className="font-display pointer-events-none fixed top-0 left-0 z-40 origin-top-left text-[1.5rem] leading-none font-extrabold tracking-[0.18em] whitespace-nowrap text-white uppercase opacity-0 select-none will-change-transform sm:text-[2.25rem] md:text-[2.7rem]"
+      className="font-display pointer-events-none fixed top-0 left-0 z-40 origin-top-left text-[1.5rem] leading-none font-extrabold tracking-[0.18em] whitespace-nowrap text-[var(--theme-ink)] uppercase opacity-0 select-none will-change-transform sm:text-[2.25rem] md:text-[2.7rem]"
     >
       {displayName}
     </div>
