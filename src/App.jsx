@@ -5,7 +5,6 @@ import { ReactLenis, useLenis } from 'lenis/react';
 import 'lenis/dist/lenis.css';
 
 import CustomCursor from '@/components/CustomCursor';
-import GridBackground from '@/components/GridBackground';
 import HeroNameMorph from '@/components/HeroNameMorph';
 import Navbar from '@/components/Navbar';
 import ScrollProgressBtn from '@/components/ScrollProgressBtn';
@@ -76,7 +75,6 @@ export default function App() {
       options={{ autoRaf: false, lerp: 0.1, smoothWheel: true }}
     >
       <LenisScrollTriggerBridge />
-      <GridBackground />
       <CustomCursor />
 
       <div className="relative z-10 min-h-screen text-white">
