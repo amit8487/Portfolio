@@ -170,13 +170,38 @@ html[data-theme-transitioning] body *::after {
   .hero-orb-ring-inner {
     animation: hero-orb-spin 190s linear infinite;
   }
+
+  .lamp-head {
+    transform-box: view-box;
+    transform-origin: 25.5px 11.2px;
+    animation: lamp-head-nod 1.25s cubic-bezier(0.37, 0, 0.63, 1) 0.4s 1 forwards;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .hero-orb-ring-outer,
   .hero-orb-ring-mid,
-  .hero-orb-ring-inner {
+  .hero-orb-ring-inner,
+  .lamp-head {
     animation: none;
+  }
+}
+
+@keyframes lamp-head-nod {
+  0% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(-9deg);
+  }
+  55% {
+    transform: rotate(6deg);
+  }
+  80% {
+    transform: rotate(-3deg);
+  }
+  100% {
+    transform: rotate(0deg);
   }
 }
 

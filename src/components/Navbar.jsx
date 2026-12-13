@@ -9,6 +9,7 @@ import {
 import gsap from 'gsap';
 import { useLenis } from 'lenis/react';
 import BranchedMenu from '@/components/BranchedMenu';
+import LampThemeToggle from '@/components/LampThemeToggle';
 import { useTheme } from '@/context/useTheme';
 
 const NAV_SECTION_IDS = ['home', 'about', 'projects', 'capabilities', 'contact'];
@@ -455,11 +456,10 @@ export default function Navbar({ profile }) {
   return (
     <>
       <header
-        className={`fixed inset-x-0 top-0 z-40 h-20 px-6 transition-colors duration-200 md:px-12 ${
-          scrolled
-            ? 'border-b border-[var(--theme-border)] bg-[var(--theme-header-scrolled)] backdrop-blur-md'
-            : 'border-b border-transparent bg-transparent'
-        }`}
+        className={`fixed inset-x-0 top-0 z-40 h-20 px-6 transition-colors duration-200 md:px-12 ${scrolled
+          ? 'border-b border-[var(--theme-border)] bg-[var(--theme-header-scrolled)] backdrop-blur-md'
+          : 'border-b border-transparent bg-transparent'
+          }`}
       >
         <div className="mx-auto flex h-full max-w-7xl items-center justify-between">
           <button
@@ -483,9 +483,8 @@ export default function Navbar({ profile }) {
 
       {/* Top-Right Theme Toggle & Rotating Navigation Pointer */}
       <div
-        className={`pointer-events-none fixed inset-x-0 top-0 h-20 px-6 md:px-12 ${
-          menuOpen ? 'z-[70]' : 'z-40'
-        }`}
+        className={`pointer-events-none fixed inset-x-0 top-0 h-20 px-6 md:px-12 ${menuOpen ? 'z-[70]' : 'z-40'
+          }`}
       >
         <div className="mx-auto flex h-full max-w-7xl items-center justify-end gap-2 sm:gap-2.5">
           <button
@@ -494,41 +493,12 @@ export default function Navbar({ profile }) {
             data-cursor="hover"
             onClick={toggleTheme}
             aria-label="Toggle light and dark mode"
-            className="pointer-events-auto relative flex h-10 w-10 items-center justify-center rounded-full border border-[var(--theme-border-cta)] bg-[var(--theme-badge-bg)] text-[var(--theme-ink)] transition-colors duration-200 hover:border-[#FF7425] hover:text-[#FF7425] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF7425] sm:h-11 sm:w-11"
+            className={`pointer-events-auto relative flex h-10 w-10 items-center justify-center overflow-hidden rounded-full border bg-[var(--theme-badge-bg)] text-[var(--theme-ink)] transition-colors duration-200 hover:border-[#FF7425] hover:text-[#FF7425] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF7425] sm:h-11 sm:w-11 ${isDark
+              ? 'border-[#FF7425]/40'
+              : 'border-[var(--theme-border-cta)]'
+              }`}
           >
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.75"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-              className={`h-[18px] w-[18px] transition-all duration-300 ease-out motion-reduce:transition-none ${
-                isDark
-                  ? 'scale-100 rotate-0 opacity-100'
-                  : 'pointer-events-none absolute scale-50 -rotate-90 opacity-0'
-              }`}
-            >
-              <circle cx="12" cy="12" r="4" />
-              <path d="M12 2.5v2.2M12 19.3v2.2M4.93 4.93l1.55 1.55M17.52 17.52l1.55 1.55M2.5 12h2.2M19.3 12h2.2M4.93 19.07l1.55-1.55M17.52 6.48l1.55-1.55" />
-            </svg>
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.75"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-              className={`h-[17px] w-[17px] transition-all duration-300 ease-out motion-reduce:transition-none ${
-                isDark
-                  ? 'pointer-events-none absolute scale-50 rotate-90 opacity-0'
-                  : 'scale-100 rotate-0 opacity-100'
-              }`}
-            >
-              <path d="M20.4 14.2A8.5 8.5 0 0 1 9.8 3.6a8.5 8.5 0 1 0 10.6 10.6Z" />
-            </svg>
+            <LampThemeToggle isDark={isDark} />
           </button>
 
           <button
@@ -539,17 +509,15 @@ export default function Navbar({ profile }) {
               menuOpen ? 'Close navigation menu' : 'Open navigation menu'
             }
             aria-expanded={menuOpen}
-            className={`group pointer-events-auto flex h-11 w-11 items-center justify-center rounded-full border transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF7425] sm:h-12 sm:w-12 ${
-              arrowOpen
-                ? 'border-[#FF7425] bg-[var(--theme-header-toggle-open-bg)] text-[#FF7425] hover:bg-[#FF7425]/15'
-                : 'border-[var(--theme-border-cta)] text-[var(--theme-ink)] hover:border-[#FF7425] hover:text-[#FF7425]'
-            }`}
+            className={`group pointer-events-auto flex h-11 w-11 items-center justify-center rounded-full border transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF7425] sm:h-12 sm:w-12 ${arrowOpen
+              ? 'border-[#FF7425] bg-[var(--theme-header-toggle-open-bg)] text-[#FF7425] hover:bg-[#FF7425]/15'
+              : 'border-[var(--theme-border-cta)] text-[var(--theme-ink)] hover:border-[#FF7425] hover:text-[#FF7425]'
+              }`}
           >
             <svg
               viewBox="0 0 24 24"
-              className={`h-4 w-4 origin-center transition-transform duration-300 ease-out motion-reduce:transition-none ${
-                arrowOpen ? 'rotate-[135deg]' : 'rotate-0'
-              }`}
+              className={`h-4 w-4 origin-center transition-transform duration-300 ease-out motion-reduce:transition-none ${arrowOpen ? 'rotate-[135deg]' : 'rotate-0'
+                }`}
               fill="currentColor"
               aria-hidden="true"
             >
