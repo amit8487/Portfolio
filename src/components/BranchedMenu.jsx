@@ -46,6 +46,8 @@ export default function BranchedMenu({
   defaultActive = '',
   onSelect,
   onToggle,
+  navHeaderRef,
+  connectHeaderRef,
   color = '#f5f5f5',
   accentColor = '#f5f5f5',
   lineColor = '#3f3f46',
@@ -109,14 +111,14 @@ export default function BranchedMenu({
     latest.current.onSelect?.(value, item);
   };
   const toggle = i => {
+    const isOpen = !open.has(i);
     setOpen(prev => {
       const next = new Set(prev);
-      const isOpen = !next.has(i);
-      if (isOpen) next.add(i);
-      else next.delete(i);
-      latest.current.onToggle?.(i, isOpen);
+      if (next.has(i)) next.delete(i);
+      else next.add(i);
       return next;
     });
+    latest.current.onToggle?.(i, isOpen);
   };
 
   const r = Math.min(radius, rowHeight / 2 - 2);
@@ -158,18 +160,31 @@ export default function BranchedMenu({
               }}
               type="button"
               data-cursor="hover"
+              data-section-head={i}
               className="branched-menu__head"
               aria-expanded={kids ? isOpen : undefined}
               aria-current={leafActive ? 'true' : undefined}
               data-active={leafActive ? '' : undefined}
               onClick={() => (kids ? toggle(i) : select(leafValue, item))}
             >
-              {item.label}
+              <span
+                ref={
+                  i === 0
+                    ? navHeaderRef
+                    : i === 1
+                      ? connectHeaderRef
+                      : undefined
+                }
+                data-section-head-label={i}
+                className="inline-block leading-none"
+              >
+                {item.label}
+              </span>
             </button>
             {kids ? (
-              <div className="branched-menu__body">
+              <div className="branched-menu__body" data-branch-body={i}>
                 <div className="branched-menu__fold">
-                  <div className="branched-menu__tree" style={{ height: bodyH }}>
+                  <div className="branched-menu__tree" data-branch-tree={i} style={{ height: bodyH }}>
                     <svg className="branched-menu__lines" width={indent} height={bodyH} aria-hidden="true">
                       <path className="branched-menu__base" d={`M ${trunk} 0 V ${rowY(kids.length - 1) - r}`} />
                       {kids.map((kid, k) => (
@@ -187,11 +202,14 @@ export default function BranchedMenu({
                         />
                       ))}
                     </svg>
-                    {kids.map(kid => (
+                    {kids.map((kid, k) => (
                       <button
                         key={kid.value}
                         type="button"
                         data-cursor="hover"
+                        data-branch-value={kid.value}
+                        data-branch-index={k}
+                        data-section-index={i}
                         className="branched-menu__item"
                         aria-current={kid.value === active ? 'true' : undefined}
                         data-active={kid.value === active ? '' : undefined}

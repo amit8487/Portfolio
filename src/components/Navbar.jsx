@@ -10,6 +10,7 @@ import gsap from 'gsap';
 import { useLenis } from 'lenis/react';
 import BranchedMenu from '@/components/BranchedMenu';
 import LampThemeToggle from '@/components/LampThemeToggle';
+import NavParkourRunner from '@/components/NavParkourRunner';
 import { useTheme } from '@/context/useTheme';
 
 const NAV_SECTION_IDS = ['home', 'about', 'projects', 'capabilities', 'contact'];
@@ -168,12 +169,21 @@ export default function Navbar({ profile }) {
   const [arrowOpen, setArrowOpen] = useState(false);
   const [activeNav, setActiveNav] = useState('home');
   const [menuSession, setMenuSession] = useState(0);
+  const [hasPlayedGateEntry, setHasPlayedGateEntry] = useState(false);
+  const [isNavExpanded, setIsNavExpanded] = useState(true);
+  const [isConnectExpanded, setIsConnectExpanded] = useState(true);
+  const [menuContentEl, setMenuContentEl] = useState(null);
 
   const overlayRef = useRef(null);
   const panelRef = useRef(null);
+  const navHeaderRef = useRef(null);
+  const connectHeaderRef = useRef(null);
+  const navBtnRef = useRef(null);
+  const runnerRef = useRef(null);
   const tlRef = useRef(null);
   const isClosingRef = useRef(false);
   const prevOverflowRef = useRef('');
+  const pendingNavIdRef = useRef(0);
 
   const lenis = useLenis(({ scroll }) => {
     const next = scroll > 40;
@@ -195,10 +205,30 @@ export default function Navbar({ profile }) {
     lenis?.start();
   }, [lenis]);
 
+  const handleGateEntryStart = useCallback(() => {
+    setHasPlayedGateEntry(true);
+  }, []);
+
+  const handleBranchToggle = useCallback((sectionIndex, isOpen) => {
+    if (sectionIndex === 0) {
+      setIsNavExpanded(isOpen);
+    } else if (sectionIndex === 1) {
+      setIsConnectExpanded(isOpen);
+    }
+  }, []);
+
+  const defaultOpenSections = useMemo(() => {
+    const sections = [];
+    if (isNavExpanded) sections.push(0);
+    if (isConnectExpanded) sections.push(1);
+    return sections;
+  }, [isNavExpanded, isConnectExpanded]);
+
   const closeMenu = useCallback(
     (onAfterUnlock = null) => {
       if (!menuOpen || isClosingRef.current) return;
       isClosingRef.current = true;
+      pendingNavIdRef.current += 1;
       setArrowOpen(false);
 
       tlRef.current?.kill();
@@ -431,21 +461,54 @@ export default function Navbar({ profile }) {
 
   const handleBranchSelect = useCallback(
     (value, item) => {
-      if (item?.href) {
-        if (item.href.startsWith('mailto:')) {
-          closeMenu(() => {
-            window.location.href = item.href;
-          });
+      const actionId = ++pendingNavIdRef.current;
+
+      const finishSelection = () => {
+        if (pendingNavIdRef.current !== actionId) return;
+
+        if (item?.href) {
+          if (item.href.startsWith('mailto:')) {
+            closeMenu(() => {
+              window.location.href = item.href;
+            });
+            return;
+          }
+          closeMenu();
           return;
         }
-        window.open(item.href, '_blank', 'noopener,noreferrer');
-        closeMenu();
+
+        if (item?.target) {
+          closeMenu(() => scrollToTarget(item.target, item.fallback));
+        }
+      };
+
+      if (item?.href) {
+        if (!item.href.startsWith('mailto:')) {
+          window.open(item.href, '_blank', 'noopener,noreferrer');
+        }
+        if (runnerRef.current) {
+          runnerRef.current.jumpToBranch(
+            value,
+            { isExternal: true },
+            finishSelection
+          );
+          return;
+        }
+        finishSelection();
         return;
       }
 
       if (item?.target) {
         setActiveNav(value);
-        closeMenu(() => scrollToTarget(item.target, item.fallback));
+        if (runnerRef.current) {
+          runnerRef.current.jumpToBranch(
+            value,
+            { isExternal: false },
+            finishSelection
+          );
+          return;
+        }
+        finishSelection();
       }
     },
     [closeMenu, scrollToTarget]
@@ -502,6 +565,7 @@ export default function Navbar({ profile }) {
           </button>
 
           <button
+            ref={navBtnRef}
             type="button"
             data-cursor="hover"
             onClick={() => (menuOpen ? closeMenu() : handleOpenMenu())}
@@ -514,15 +578,17 @@ export default function Navbar({ profile }) {
               : 'border-[var(--theme-border-cta)] text-[var(--theme-ink)] hover:border-[#FF7425] hover:text-[#FF7425]'
               }`}
           >
-            <svg
-              viewBox="0 0 24 24"
-              className={`h-4 w-4 origin-center transition-transform duration-300 ease-out motion-reduce:transition-none ${arrowOpen ? 'rotate-[135deg]' : 'rotate-0'
-                }`}
-              fill="currentColor"
-              aria-hidden="true"
-            >
-              <path d="M20.6 3.4a.8.8 0 0 0-.86-.18L3.48 9.95a.8.8 0 0 0 .05 1.5l6.72 2.24 2.24 6.72a.8.8 0 0 0 1.5.05l6.73-16.26a.8.8 0 0 0-.12-.8Z" />
-            </svg>
+            <span className="nav-pointer-nudge motion-reduce:animate-none inline-flex h-4 w-4 origin-center items-center justify-center">
+              <svg
+                viewBox="0 0 24 24"
+                className={`h-4 w-4 origin-center transition-transform duration-300 ease-out motion-reduce:transition-none ${arrowOpen ? 'rotate-[135deg]' : 'rotate-0'
+                  }`}
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <path d="M20.6 3.4a.8.8 0 0 0-.86-.18L3.48 9.95a.8.8 0 0 0 .05 1.5l6.72 2.24 2.24 6.72a.8.8 0 0 0 1.5.05l6.73-16.26a.8.8 0 0 0-.12-.8Z" />
+              </svg>
+            </span>
           </button>
         </div>
       </div>
@@ -571,38 +637,59 @@ export default function Navbar({ profile }) {
                 scrollbarWidth: 'thin',
                 scrollbarColor: 'var(--theme-scrollbar)',
               }}
-              className="max-h-[calc(100dvh-6.25rem)] w-full max-w-md overflow-y-auto border border-[var(--theme-border)] bg-[var(--theme-overlay-panel)] p-6 shadow-2xl backdrop-blur-2xl will-change-transform sm:max-h-[calc(100vh-7.5rem)] sm:p-10"
+              className="max-h-[calc(100dvh-6.25rem)] w-full max-w-md overflow-y-auto border border-[var(--theme-border)] bg-[var(--theme-overlay-panel)] shadow-2xl backdrop-blur-2xl will-change-transform sm:max-h-[calc(100vh-7.5rem)]"
             >
-              <BranchedMenu
-                key={menuSession}
-                items={branchedItems}
-                defaultOpen={[0, 1]}
-                defaultActive={activeNav}
-                onSelect={handleBranchSelect}
-                color={isDark ? '#FFFFFF' : '#111111'}
-                accentColor="#FF7425"
-                lineColor={
-                  isDark
-                    ? 'rgba(255, 255, 255, 0.18)'
-                    : 'rgba(17, 17, 17, 0.16)'
-                }
-                width={340}
-                rowHeight={38}
-                indent={42}
-                trunk={14}
-                radius={10}
-                lineWidth={1.6}
-                fontSize={15}
-                drawDuration={380}
-                foldDuration={280}
-              />
+              <div ref={setMenuContentEl} className="relative p-6 sm:p-10">
+                <BranchedMenu
+                  key={menuSession}
+                  items={branchedItems}
+                  defaultOpen={defaultOpenSections}
+                  defaultActive={activeNav}
+                  onSelect={handleBranchSelect}
+                  onToggle={handleBranchToggle}
+                  navHeaderRef={navHeaderRef}
+                  connectHeaderRef={connectHeaderRef}
+                  color={isDark ? '#FFFFFF' : '#111111'}
+                  accentColor="#FF7425"
+                  lineColor={
+                    isDark
+                      ? 'rgba(255, 255, 255, 0.18)'
+                      : 'rgba(17, 17, 17, 0.16)'
+                  }
+                  width={340}
+                  rowHeight={38}
+                  indent={42}
+                  trunk={14}
+                  radius={10}
+                  lineWidth={1.6}
+                  fontSize={15}
+                  drawDuration={380}
+                  foldDuration={280}
+                />
 
-              <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--theme-border)] pt-4 font-mono text-[11px] text-[var(--theme-muted)] sm:mt-8 sm:pt-5">
-                <span>{profile?.role ?? 'Backend & Systems Developer'}</span>
-                <span>ESC TO CLOSE</span>
+                <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--theme-border)] pt-4 font-mono text-[11px] text-[var(--theme-muted)] sm:mt-8 sm:pt-5">
+                  <span>{profile?.role ?? 'Backend & Systems Developer'}</span>
+                  <span>ESC TO CLOSE</span>
+                </div>
               </div>
             </div>
           </div>
+
+          <NavParkourRunner
+            key={menuSession}
+            ref={runnerRef}
+            navBtnRef={navBtnRef}
+            navHeaderRef={navHeaderRef}
+            connectHeaderRef={connectHeaderRef}
+            panelRef={panelRef}
+            contentEl={menuContentEl}
+            initialActive={activeNav}
+            menuSession={menuSession}
+            isNavExpanded={isNavExpanded}
+            isConnectExpanded={isConnectExpanded}
+            skipEntryJump={hasPlayedGateEntry}
+            onEntryStart={handleGateEntryStart}
+          />
         </div>
       )}
     </>
