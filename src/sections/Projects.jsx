@@ -9,6 +9,7 @@ import { createPortal } from 'react-dom';
 import gsap from 'gsap';
 import { useLenis } from 'lenis/react';
 import MarqueeBanner from '@/components/MarqueeBanner';
+import { useTheme } from '@/context/useTheme';
 
 function prefersReducedMotion() {
   return (
@@ -42,6 +43,7 @@ function computeFlipDelta(sourceRect, targetRect) {
 }
 
 export default function Projects({ projects = [], githubUrl }) {
+  const { isDark } = useTheme();
   const [selectedProject, setSelectedProject] = useState(null);
   const [dimmedProjectId, setDimmedProjectId] = useState(null);
   const [isModalScrollable, setIsModalScrollable] = useState(false);
@@ -285,6 +287,8 @@ export default function Projects({ projects = [], githubUrl }) {
 
   const featuredProjects = projects.slice(0, 3);
   const repoHome = githubUrl || 'https://github.com/amit8487';
+  const primaryModalBtnClass =
+    'rounded-full border border-transparent bg-[#FF7425] px-6 py-2.5 text-xs font-semibold tracking-widest text-black uppercase transition-colors hover:bg-[var(--theme-ink)] hover:text-[var(--theme-bg)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF7425]';
 
   return (
     <section id="projects" className="relative z-10">
@@ -305,6 +309,7 @@ export default function Projects({ projects = [], githubUrl }) {
             <button
               key={project.id}
               type="button"
+              data-project-card={project.id}
               onClick={e => handleOpenProject(project, e)}
               data-cursor="hover"
               aria-label={`Inspect ${project.title}`}
@@ -440,14 +445,14 @@ export default function Projects({ projects = [], githubUrl }) {
               ref={modalCardRef}
               data-lenis-prevent
               onClick={e => e.stopPropagation()}
-              className="relative z-10 flex max-h-[85vh] w-full max-w-2xl flex-col overflow-hidden border border-[var(--theme-border-strong)] bg-[var(--theme-surface)] will-change-transform"
+              className="relative z-10 flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden border border-[var(--theme-border-strong)] bg-[var(--theme-surface)] will-change-transform"
             >
               <div
                 ref={contentRef}
-                className="flex max-h-[calc(85vh-2px)] min-h-0 flex-col"
+                className="flex max-h-[calc(90vh-2px)] min-h-0 flex-col"
               >
                 {/* Non-scrolling Top Bar: Category + Pinned Close Button */}
-                <div className="flex shrink-0 items-center justify-between gap-4 bg-[var(--theme-surface)] px-5 pt-5 pb-3 sm:px-8 sm:pt-7">
+                <div className="flex shrink-0 items-center justify-between gap-4 bg-[var(--theme-surface)] px-5 pt-3.5 pb-2 sm:px-7 sm:pt-4">
                   <div className="inline-flex min-w-0 items-center gap-2 font-mono text-xs tracking-widest text-[var(--theme-accent-label)] uppercase">
                     <span className="shrink-0">{selectedProject.index}</span>
                     <span className="shrink-0">//</span>
@@ -479,10 +484,10 @@ export default function Projects({ projects = [], githubUrl }) {
                 {/* Scrollable Body Container */}
                 <div
                   data-lenis-prevent
-                  className={`min-h-0 flex-1 overflow-x-hidden px-5 pb-6 sm:px-8 sm:pb-8 ${isModalScrollable ? 'overflow-y-auto' : 'overflow-y-hidden'
+                  className={`min-h-0 flex-1 overflow-x-hidden px-5 pb-4 sm:px-7 sm:pb-5 ${isModalScrollable ? 'overflow-y-auto' : 'overflow-y-hidden'
                     }`}
                 >
-                  <div className="flex items-center gap-3 border-b border-[var(--theme-border)] pb-5">
+                  <div className="flex items-center gap-3 border-b border-[var(--theme-border)] pb-3">
                     {selectedProject.logoUrl && (
                       <img
                         src={selectedProject.logoUrl}
@@ -493,18 +498,18 @@ export default function Projects({ projects = [], githubUrl }) {
                     )}
                     <h3
                       id="brick4-modal-title"
-                      className="font-display min-w-0 flex-1 text-[clamp(1.35rem,6vw,2.25rem)] leading-[1.1] font-extrabold tracking-tight break-words text-[var(--theme-ink)] uppercase"
+                      className="font-display min-w-0 flex-1 text-[clamp(1.3rem,5.5vw,2.1rem)] leading-[1.08] font-extrabold tracking-tight break-words text-[var(--theme-ink)] uppercase"
                     >
                       {selectedProject.title}
                     </h3>
                   </div>
 
-                  <div className="mt-6 space-y-6">
+                  <div className="mt-3.5 space-y-3 sm:mt-4 sm:space-y-3.5">
                     <div>
                       <h4 className="font-mono text-xs tracking-widest text-[var(--theme-muted)] uppercase">
                         Problem Solved
                       </h4>
-                      <p className="mt-2 text-sm leading-relaxed text-[var(--theme-ink-90)]">
+                      <p className="mt-1 text-sm leading-normal text-[var(--theme-ink-90)]">
                         {selectedProject.problemSolved}
                       </p>
                     </div>
@@ -514,15 +519,15 @@ export default function Projects({ projects = [], githubUrl }) {
                         Architecture &amp; Highlights
                       </h4>
                       {selectedProject.architecture && (
-                        <p className="mt-2 text-sm leading-relaxed text-[var(--theme-muted)]">
+                        <p className="mt-1 text-sm leading-normal text-[var(--theme-muted)]">
                           {selectedProject.architecture}
                         </p>
                       )}
-                      <ul className="mt-3 space-y-2.5">
+                      <ul className="mt-1.5 space-y-1.5">
                         {(selectedProject.highlights ?? []).slice(0, 3).map(bullet => (
                           <li
                             key={bullet}
-                            className="flex items-start gap-2.5 text-sm leading-relaxed text-[var(--theme-ink-soft)]"
+                            className="flex items-start gap-2.5 text-sm leading-normal text-[var(--theme-ink-soft)]"
                           >
                             <span
                               aria-hidden="true"
@@ -538,11 +543,11 @@ export default function Projects({ projects = [], githubUrl }) {
                       <h4 className="font-mono text-xs tracking-widest text-[var(--theme-muted)] uppercase">
                         Tech Stack
                       </h4>
-                      <div className="mt-3 flex flex-wrap gap-2">
+                      <div className="mt-1.5 flex flex-wrap gap-1.5 sm:gap-2">
                         {(selectedProject.stack ?? []).map(tech => (
                           <span
                             key={tech}
-                            className="border border-[var(--theme-border-strong)] bg-[var(--theme-bg)] px-3 py-1 font-mono text-xs text-[var(--theme-ink)]"
+                            className="border border-[var(--theme-border-strong)] bg-[var(--theme-bg)] px-2.5 py-0.5 font-mono text-xs text-[var(--theme-ink)]"
                           >
                             {tech}
                           </span>
@@ -551,29 +556,47 @@ export default function Projects({ projects = [], githubUrl }) {
                     </div>
                   </div>
 
-                  <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--theme-border)] pt-5">
+                  <div className="mt-4 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--theme-border)] pt-3.5 sm:mt-5 sm:pt-4">
                     <div className="flex flex-wrap items-center gap-3">
-                      {selectedProject.githubUrl && (
-                        <a
-                          href={selectedProject.githubUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          data-cursor="hover"
-                          className="rounded-full bg-[#FF7425] px-6 py-2.5 text-xs font-semibold tracking-widest text-black uppercase transition-colors hover:bg-[var(--theme-ink)] hover:text-[var(--theme-bg)]"
-                        >
-                          GitHub Repo &#8599;
-                        </a>
-                      )}
-                      {selectedProject.liveUrl && (
-                        <a
-                          href={selectedProject.liveUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          data-cursor="hover"
-                          className="rounded-full border border-[var(--theme-border-cta)] px-6 py-2.5 text-xs font-semibold tracking-widest text-[var(--theme-ink)] uppercase transition-colors hover:border-[#FF7425] hover:text-[#FF7425]"
-                        >
-                          Live Demo &#8599;
-                        </a>
+                      {selectedProject.liveUrl ? (
+                        <>
+                          <a
+                            href={selectedProject.liveUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            data-cursor="hover"
+                            className={primaryModalBtnClass}
+                          >
+                            Live Site &#8599;
+                          </a>
+                          {selectedProject.githubUrl && (
+                            <a
+                              href={selectedProject.githubUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              data-cursor="hover"
+                              className={`rounded-full border px-6 py-2.5 text-xs font-semibold tracking-widest uppercase transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF7425] ${
+                                isDark
+                                  ? 'border-white/20 text-[#F5F5F5] hover:border-[#FF7425] hover:text-[#FF7425]'
+                                  : 'border-black/20 text-[#111111] hover:border-[#FF7425] hover:text-[#D95B14]'
+                              }`}
+                            >
+                              GitHub Repo &#8599;
+                            </a>
+                          )}
+                        </>
+                      ) : (
+                        selectedProject.githubUrl && (
+                          <a
+                            href={selectedProject.githubUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            data-cursor="hover"
+                            className={primaryModalBtnClass}
+                          >
+                            GitHub Repo &#8599;
+                          </a>
+                        )
                       )}
                     </div>
 

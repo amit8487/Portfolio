@@ -148,7 +148,7 @@ export const PROJECTS_DATA = [
       'Implemented an hourly cleanup task that removes expired and fully-downloaded shares, integrated with a React + Vite frontend.',
     ],
     githubUrl: 'https://github.com/amit8487/ShareLabs',
-    liveUrl: null,
+    liveUrl: 'https://share-labs.vercel.app',
   },
   {
     id: 'automated-x-bot',
