@@ -367,7 +367,11 @@ export default function Projects({ projects = [], githubUrl }) {
                   <img
                     src={project.logoUrl}
                     alt={`${project.title} icon`}
-                    className="relative z-10 h-24 w-24 object-contain transition-all duration-300 ease-out select-none group-hover:-translate-y-1 group-hover:scale-110 group-hover:drop-shadow-[0_0_24px_rgba(255,116,37,0.35)] sm:h-28 sm:w-28 lg:h-20 lg:w-20 xl:h-28 xl:w-28"
+                    className={`relative z-10 h-24 w-24 object-contain transition-all duration-300 ease-out select-none group-hover:-translate-y-1 group-hover:scale-110 group-hover:drop-shadow-[0_0_24px_rgba(255,116,37,0.35)] sm:h-28 sm:w-28 lg:h-20 lg:w-20 xl:h-28 xl:w-28 ${
+                      isDark && project.id === 'heritagesetu'
+                        ? 'brightness-125 drop-shadow-[0_0_12px_rgba(252,245,227,0.16)]'
+                        : ''
+                    }`}
                   />
                 </div>
               )}
@@ -493,12 +497,16 @@ export default function Projects({ projects = [], githubUrl }) {
                         src={selectedProject.logoUrl}
                         alt=""
                         aria-hidden="true"
-                        className="h-8 w-8 shrink-0 rounded-lg border border-[var(--theme-border)] bg-[var(--theme-surface-badge)] object-contain p-1"
+                        className={`h-8 w-8 shrink-0 rounded-lg border border-[var(--theme-border)] bg-[var(--theme-surface-badge)] object-contain p-1 ${
+                          isDark && selectedProject.id === 'heritagesetu'
+                            ? 'brightness-125'
+                            : ''
+                        }`}
                       />
                     )}
                     <h3
                       id="brick4-modal-title"
-                      className="font-display min-w-0 flex-1 text-[clamp(1.3rem,5.5vw,2.1rem)] leading-[1.08] font-extrabold tracking-tight break-words text-[var(--theme-ink)] uppercase"
+                      className="font-display min-w-0 flex-1 text-[clamp(1.05rem,4.4vw,2.1rem)] leading-[1.08] font-extrabold tracking-tight break-words text-[var(--theme-ink)] uppercase"
                     >
                       {selectedProject.title}
                     </h3>

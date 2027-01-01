@@ -151,8 +151,36 @@ export const PROJECTS_DATA = [
     liveUrl: 'https://share-labs.vercel.app',
   },
   {
-    id: 'automated-x-bot',
+    id: 'heritagesetu',
     index: '02',
+    category: 'FULL-STACK & AI',
+    title: 'HeritageSetu',
+    summary:
+      'Digital heritage marketplace connecting Uttar Pradesh artisans directly with buyers via QR provenance and an AI Cultural Guide.',
+    tagline:
+      'Digital heritage marketplace connecting Uttar Pradesh artisans directly with buyers via QR provenance and an AI Cultural Guide.',
+    imageUrl: '',
+    logoUrl: '/heritagesetu-icon.png',
+    problemSolved:
+      'Direct-to-buyer digital marketplace bridging local artisans across Uttar Pradesh with buyers—combining verified craft provenance, district-level discovery, and an AI-powered Cultural Guide.',
+    architecture: '',
+    stack: ['FastAPI', 'React', 'RAG', 'Python', 'SQL', 'Vercel'],
+    metrics: [
+      { label: 'Backend', value: 'FastAPI Modular' },
+      { label: 'Trust', value: 'QR Provenance' },
+      { label: 'AI Guide', value: 'RAG Storytelling' },
+    ],
+    highlights: [
+      'Engineered a modular FastAPI backend powering buyer discovery, district/craft filtering, and multi-image artisan inventory workflows.',
+      'Built role-based seller onboarding, fail-closed approval states, admin evidence review, and scannable QR provenance verification links.',
+      'Integrated a RAG-backed Cultural Guide alongside a responsive React frontend for craft storytelling and seamless catalog exploration.',
+    ],
+    githubUrl: 'https://github.com/amit8487/heritagesetu',
+    liveUrl: 'https://heritagesetu.vercel.app/',
+  },
+  {
+    id: 'automated-x-bot',
+    index: '03',
     category: 'AUTOMATION',
     title: 'Automated X (Twitter) Bot',
     summary: 'Scheduled content ingestion and automated X API publishing.',
@@ -178,7 +206,7 @@ export const PROJECTS_DATA = [
   },
   {
     id: 'atm-cli-systems-suite',
-    index: '03',
+    index: '04',
     category: 'SYSTEMS',
     title: 'ATM & CLI Systems Suite',
     summary: 'Modular OOP state-machine simulation with ledger persistence.',
