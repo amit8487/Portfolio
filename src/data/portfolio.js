@@ -164,7 +164,7 @@ export const PROJECTS_DATA = [
     problemSolved:
       'Direct-to-buyer digital marketplace bridging local artisans across Uttar Pradesh with buyers—combining verified craft provenance, district-level discovery, and an AI-powered Cultural Guide.',
     architecture: '',
-    stack: ['FastAPI', 'React', 'RAG', 'Python', 'SQL', 'Vercel'],
+    stack: ['FastAPI', 'React', 'RAG', 'Python', 'SQL'],
     metrics: [
       { label: 'Backend', value: 'FastAPI Modular' },
       { label: 'Trust', value: 'QR Provenance' },
